@@ -10,33 +10,182 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as FaqRouteImport } from './routes/faq'
+import { Route as InsightsIndexRouteImport } from './routes/insights.index'
+import { Route as InsightsUkCommercialPropertySdltRouteImport } from './routes/insights.uk-commercial-property-sdlt'
+import { Route as InsightsUkTaxResidencyForKoreanExpatsRouteImport } from './routes/insights.uk-tax-residency-for-korean-expats'
+import { Route as ToolsIndexRouteImport } from './routes/tools.index'
+import { Route as ToolsResidencyRouteImport } from './routes/tools.residency'
+import { Route as ToolsSalaryRouteImport } from './routes/tools.salary'
+import { Route as ToolsSdltRouteImport } from './routes/tools.sdlt'
+import { Route as ToolsUkEntryChecklistRouteImport } from './routes/tools.uk-entry-checklist'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InsightsIndexRoute = InsightsIndexRouteImport.update({
+  id: '/insights/',
+  path: '/insights/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InsightsUkCommercialPropertySdltRoute =
+  InsightsUkCommercialPropertySdltRouteImport.update({
+    id: '/insights/uk-commercial-property-sdlt',
+    path: '/insights/uk-commercial-property-sdlt',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const InsightsUkTaxResidencyForKoreanExpatsRoute =
+  InsightsUkTaxResidencyForKoreanExpatsRouteImport.update({
+    id: '/insights/uk-tax-residency-for-korean-expats',
+    path: '/insights/uk-tax-residency-for-korean-expats',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ToolsIndexRoute = ToolsIndexRouteImport.update({
+  id: '/tools/',
+  path: '/tools/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToolsResidencyRoute = ToolsResidencyRouteImport.update({
+  id: '/tools/residency',
+  path: '/tools/residency',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToolsSalaryRoute = ToolsSalaryRouteImport.update({
+  id: '/tools/salary',
+  path: '/tools/salary',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToolsSdltRoute = ToolsSdltRouteImport.update({
+  id: '/tools/sdlt',
+  path: '/tools/sdlt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToolsUkEntryChecklistRoute = ToolsUkEntryChecklistRouteImport.update({
+  id: '/tools/uk-entry-checklist',
+  path: '/tools/uk-entry-checklist',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/faq': typeof FaqRoute
+  '/insights/uk-commercial-property-sdlt': typeof InsightsUkCommercialPropertySdltRoute
+  '/insights/uk-tax-residency-for-korean-expats': typeof InsightsUkTaxResidencyForKoreanExpatsRoute
+  '/tools/residency': typeof ToolsResidencyRoute
+  '/tools/salary': typeof ToolsSalaryRoute
+  '/tools/sdlt': typeof ToolsSdltRoute
+  '/tools/uk-entry-checklist': typeof ToolsUkEntryChecklistRoute
+  '/insights/': typeof InsightsIndexRoute
+  '/tools/': typeof ToolsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/faq': typeof FaqRoute
+  '/insights/uk-commercial-property-sdlt': typeof InsightsUkCommercialPropertySdltRoute
+  '/insights/uk-tax-residency-for-korean-expats': typeof InsightsUkTaxResidencyForKoreanExpatsRoute
+  '/tools/residency': typeof ToolsResidencyRoute
+  '/tools/salary': typeof ToolsSalaryRoute
+  '/tools/sdlt': typeof ToolsSdltRoute
+  '/tools/uk-entry-checklist': typeof ToolsUkEntryChecklistRoute
+  '/insights': typeof InsightsIndexRoute
+  '/tools': typeof ToolsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/faq': typeof FaqRoute
+  '/insights/uk-commercial-property-sdlt': typeof InsightsUkCommercialPropertySdltRoute
+  '/insights/uk-tax-residency-for-korean-expats': typeof InsightsUkTaxResidencyForKoreanExpatsRoute
+  '/tools/residency': typeof ToolsResidencyRoute
+  '/tools/salary': typeof ToolsSalaryRoute
+  '/tools/sdlt': typeof ToolsSdltRoute
+  '/tools/uk-entry-checklist': typeof ToolsUkEntryChecklistRoute
+  '/insights/': typeof InsightsIndexRoute
+  '/tools/': typeof ToolsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/faq'
+    | '/insights/uk-commercial-property-sdlt'
+    | '/insights/uk-tax-residency-for-korean-expats'
+    | '/tools/residency'
+    | '/tools/salary'
+    | '/tools/sdlt'
+    | '/tools/uk-entry-checklist'
+    | '/insights/'
+    | '/tools/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/faq'
+    | '/insights/uk-commercial-property-sdlt'
+    | '/insights/uk-tax-residency-for-korean-expats'
+    | '/tools/residency'
+    | '/tools/salary'
+    | '/tools/sdlt'
+    | '/tools/uk-entry-checklist'
+    | '/insights'
+    | '/tools'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/faq'
+    | '/insights/uk-commercial-property-sdlt'
+    | '/insights/uk-tax-residency-for-korean-expats'
+    | '/tools/residency'
+    | '/tools/salary'
+    | '/tools/sdlt'
+    | '/tools/uk-entry-checklist'
+    | '/insights/'
+    | '/tools/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  ContactRoute: typeof ContactRoute
+  FaqRoute: typeof FaqRoute
+  InsightsUkCommercialPropertySdltRoute: typeof InsightsUkCommercialPropertySdltRoute
+  InsightsUkTaxResidencyForKoreanExpatsRoute: typeof InsightsUkTaxResidencyForKoreanExpatsRoute
+  ToolsResidencyRoute: typeof ToolsResidencyRoute
+  ToolsSalaryRoute: typeof ToolsSalaryRoute
+  ToolsSdltRoute: typeof ToolsSdltRoute
+  ToolsUkEntryChecklistRoute: typeof ToolsUkEntryChecklistRoute
+  InsightsIndexRoute: typeof InsightsIndexRoute
+  ToolsIndexRoute: typeof ToolsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +197,100 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/insights/': {
+      id: '/insights/'
+      path: '/insights'
+      fullPath: '/insights/'
+      preLoaderRoute: typeof InsightsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/insights/uk-commercial-property-sdlt': {
+      id: '/insights/uk-commercial-property-sdlt'
+      path: '/insights/uk-commercial-property-sdlt'
+      fullPath: '/insights/uk-commercial-property-sdlt'
+      preLoaderRoute: typeof InsightsUkCommercialPropertySdltRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/insights/uk-tax-residency-for-korean-expats': {
+      id: '/insights/uk-tax-residency-for-korean-expats'
+      path: '/insights/uk-tax-residency-for-korean-expats'
+      fullPath: '/insights/uk-tax-residency-for-korean-expats'
+      preLoaderRoute: typeof InsightsUkTaxResidencyForKoreanExpatsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools/': {
+      id: '/tools/'
+      path: '/tools'
+      fullPath: '/tools/'
+      preLoaderRoute: typeof ToolsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools/residency': {
+      id: '/tools/residency'
+      path: '/tools/residency'
+      fullPath: '/tools/residency'
+      preLoaderRoute: typeof ToolsResidencyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools/salary': {
+      id: '/tools/salary'
+      path: '/tools/salary'
+      fullPath: '/tools/salary'
+      preLoaderRoute: typeof ToolsSalaryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools/sdlt': {
+      id: '/tools/sdlt'
+      path: '/tools/sdlt'
+      fullPath: '/tools/sdlt'
+      preLoaderRoute: typeof ToolsSdltRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools/uk-entry-checklist': {
+      id: '/tools/uk-entry-checklist'
+      path: '/tools/uk-entry-checklist'
+      fullPath: '/tools/uk-entry-checklist'
+      preLoaderRoute: typeof ToolsUkEntryChecklistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  ContactRoute: ContactRoute,
+  FaqRoute: FaqRoute,
+  InsightsUkCommercialPropertySdltRoute: InsightsUkCommercialPropertySdltRoute,
+  InsightsUkTaxResidencyForKoreanExpatsRoute:
+    InsightsUkTaxResidencyForKoreanExpatsRoute,
+  ToolsResidencyRoute: ToolsResidencyRoute,
+  ToolsSalaryRoute: ToolsSalaryRoute,
+  ToolsSdltRoute: ToolsSdltRoute,
+  ToolsUkEntryChecklistRoute: ToolsUkEntryChecklistRoute,
+  InsightsIndexRoute: InsightsIndexRoute,
+  ToolsIndexRoute: ToolsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

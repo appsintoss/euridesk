@@ -1,0 +1,108 @@
+export const B = "https://www.brabners.com";
+export const KOREA_DESK = B + "/services/legal-solutions-for-expanding-international-businesses/korea-desk";
+export const PUBLISHED = "2026.11.16";
+export const PUBLISHED_ISO = "2026-11-16";
+export type QA = [string, string];
+
+export const FAQ: QA[] = [
+  ["영국에 한국 법인을 세우려면 지점과 자회사 중 무엇이 좋나요?", "사업 규모, 책임 범위, 세무 처리, 한국 본사와의 거래 구조에 따라 달라집니다. 자회사는 별도 법인으로 책임이 분리되고, 지점은 본사의 일부로 취급됩니다. 진출 전에 두 형태의 세무와 설립 절차를 비교해 보는 것이 좋습니다."],
+  ["영국 주재원은 한국과 영국에서 이중으로 세금을 내나요?", "영국 거주자 여부와 한국 거주자 여부, 소득의 종류에 따라 달라집니다. 한영 조세조약과 외국납부세액 공제로 이중과세를 줄일 수 있는 경우가 많으나 개별 확인이 필요합니다."],
+  ["영국 세무연도는 언제인가요?", "매년 4월 6일부터 다음 해 4월 5일까지입니다."],
+  ["영국 상업용 부동산 매수 시 SDLT는 얼마인가요?", "비주거용은 £150,000까지 0%, £150,001~£250,000 2%, £250,000 초과분 5%입니다. 자세한 예시는 Insights의 SDLT 글을 참고하세요."],
+  ["HMRC로부터 서신을 받으면 어떻게 해야 하나요?", "서신의 종류와 회신 기한을 먼저 확인하고, 기한 내에 대응할 수 있도록 전문가 검토를 받는 것이 안전합니다. 기한 도과는 불이익으로 이어질 수 있습니다."],
+  ["영국 회사를 인수할 때 세무 실사에서는 무엇을 보나요?", "세무 구조, 미납 세금과 HMRC 조사 이력, VAT와 법인세 신고, 고용세와 주식 보상, 관계회사 거래(이전가격), 인수 후 구조조정 가능성 등을 주로 검토합니다."],
+  ["영국과 한국에 자산이 있는 경우 상속은 어떻게 되나요?", "자산 위치, 상속인과 피상속인의 거주지, 국적에 따라 양국의 상속·증여 과세가 달라질 수 있습니다. 두 나라 규정을 함께 보는 검토가 필요합니다."],
+  ["한국어로 상담받을 수 있나요?", "네. Brabners Korea Desk를 통해 한국어로 영국 법률·세무 문의를 안내받을 수 있습니다."],
+];
+
+export const ENTRY: [string, string][] = [
+  ["진출 형태를 정했다 (지점, 자회사, JV 중)", "진출 형태에 따라 영국 세무 취급과 책임 범위가 달라집니다."],
+  ["영국 법인 설립 절차와 일정을 파악했다", "등록 절차, 이사 및 주주 요건, 등록 주소 등을 확인하세요."],
+  ["법인세와 VAT 등록 필요 여부를 검토했다", "사업 규모와 활동에 따라 등록 시점이 달라질 수 있습니다."],
+  ["직원 고용과 급여 처리 체계를 준비했다", "고용 계약, 급여 원천징수, 연금 등 고용 의무를 확인하세요."],
+  ["한국 파견 직원의 비자와 세무를 검토했다", "세무 거주자 여부와 이중과세를 함께 보세요."],
+  ["한국 본사와의 거래(이전가격)를 검토했다", "관계회사 거래는 가격 근거와 문서화가 필요할 수 있습니다."],
+  ["한영 조세조약 적용을 확인했다", "배당, 이자, 사용료 송금 시 세무 부담에 영향을 줍니다."],
+  ["영국 현지 회계·법률 자문 체계를 정했다", "초기에 담당 전문가를 정해 두면 의사결정이 빨라집니다."],
+];
+
+export const TOOLS = [
+  { to: "/tools/salary", t: "영국 급여 실수령액 계산기", d: "연봉에서 소득세와 NI를 뺀 대략적인 실수령액" },
+  { to: "/tools/sdlt", t: "상업용 부동산 SDLT 계산기", d: "매매가 기준 SDLT 세액 추정" },
+  { to: "/tools/residency", t: "영국 세무 거주자 초기 점검", d: "체류일과 이력으로 보는 거주자 가능성" },
+  { to: "/tools/uk-entry-checklist", t: "영국 진출 체크리스트", d: "준비 항목 점검과 추가 확인 사항" },
+] as const;
+
+export const COLUMNS = {
+  residency: {
+    to: "/insights/uk-tax-residency-for-korean-expats" as const,
+    t: "영국 주재원은 영국에서 세금을 내야 하나요? 세무 거주자 판단 기준",
+    s: "주재원 · 글로벌 모빌리티",
+    desc: "영국 Statutory Residence Test(SRT) 3단계와 183일 기준, 한영 조세조약까지 한국 주재원의 영국 세무 거주자 판단을 정리했습니다.",
+    ans: "영국 세금은 먼저 “영국 세무 거주자인가”로 갈립니다. 영국은 Statutory Residence Test(SRT)라는 3단계 기준으로 판단하며, 한 세무연도(4월 6일~다음 해 4월 5일) 동안 영국에 183일 이상 머물면 원칙적으로 거주자로 봅니다. 그보다 짧게 머물러도 가족, 주거, 근무 등의 연결고리에 따라 거주자가 될 수 있습니다.",
+    ap: "적용 기준: 2026/27 세무연도 · 영국 세법 기준",
+    faq: [
+      ["영국에 183일 미만 머물면 비거주자인가요?", "아닙니다. 183일 미만이어도 가족, 주거, 근무 연결고리에 따라 거주자가 될 수 있습니다."],
+      ["세무연도는 언제 시작하나요?", "매년 4월 6일에 시작해 다음 해 4월 5일에 끝납니다."],
+      ["파견 중 한국 급여도 영국에서 과세되나요?", "근무지, 거주 여부, 조세조약에 따라 달라집니다. 개별 사안 검토가 필요합니다."],
+    ] as QA[],
+    src: [
+      ["HMRC Statutory Residence Test guidance (RDR3)", "https://www.gov.uk/government/publications/rdr3-statutory-residence-test-srt"],
+      ["Brabners: Managing Tax Risks for Internationally Mobile Employees", B + "/insights/corporate/managing-tax-risks-for-internationally-mobile-employees-6-practical-steps-for-employers"],
+    ] as [string, string][],
+  },
+  sdlt: {
+    to: "/insights/uk-commercial-property-sdlt" as const,
+    t: "영국 상업용 부동산을 사면 SDLT는 얼마인가요? 세율과 계산 예시",
+    s: "부동산 · 세금",
+    desc: "잉글랜드·북아일랜드 상업용 부동산 SDLT 세율(0%/2%/5%)과 £1,000,000 매입 계산 예시, 한국 투자자 확인 사항.",
+    ans: "잉글랜드와 북아일랜드에서 상업용(비주거용·혼합용) 부동산을 사면 Stamp Duty Land Tax(SDLT)가 구간별로 부과됩니다. 현재 세율은 15만 파운드까지 0%, 15만 파운드 초과~25만 파운드 2%, 25만 파운드 초과분 5%이며, 각 구간 금액에 해당 세율을 적용합니다. 취득일(완료일)부터 14일 안에 신고·납부합니다.",
+    ap: "적용 기준: 2026/27 · 잉글랜드·북아일랜드 · 비주거용 부동산 매매",
+    faq: [
+      ["SDLT는 누가 내나요?", "원칙적으로 매수인이 부담하며, 신고·납부 기한은 완료일로부터 14일입니다."],
+      ["혼합용 부동산은 어떤 세율인가요?", "주거용과 비주거용이 섞인 경우 비주거용(혼합용) 세율 대상이 될 수 있어 구조에 따른 확인이 필요합니다."],
+      ["SDLT가 영국 전역에 적용되나요?", "아닙니다. 잉글랜드와 북아일랜드 대상이며, 스코틀랜드와 웨일스는 별도 세목이 있습니다."],
+    ] as QA[],
+    src: [["GOV.UK: SDLT non-residential and mixed rates", "https://www.gov.uk/stamp-duty-land-tax/nonresidential-and-mixed-rates"]] as [string, string][],
+  },
+};
+export type Column = (typeof COLUMNS)[keyof typeof COLUMNS];
+
+export const BRABNERS_POSTS = [
+  ["Cross-Border Executive Appointments: Key UK Tax & Corporate Considerations", "2026.3.16", "/insights/corporate/cross-border-executive-appointments-key-uk-tax-corporate-considerations"],
+  ["BlueCrest Supreme Court Judgment: LLP Salaried Member Rules", "2026.7.13", "/insights/corporate-tax/bluecrest-supreme-court-judgment-what-llps-need-to-know-about-the-salaried-member-rules"],
+  ["Employment-Related Securities Returns Explained", "2026.4.15", "/insights/corporate/employment-related-securities-returns-explained"],
+  ["Managing Tax Risks for Internationally Mobile Employees", "2026.3.9", "/insights/corporate/managing-tax-risks-for-internationally-mobile-employees-6-practical-steps-for-employers"],
+  ["Autumn Budget 2025: What International Businesses Need to Know", "2026.3.2", "/insights/corporate/autumn-budget-2025-what-international-businesses-need-to-know-about-uk-tax-changes"],
+];
+
+export const PERSON_LD = {
+  "@type": "Person",
+  name: "Euri Yoon",
+  alternateName: "윤유리",
+  jobTitle: "Solicitor, Tax Partner",
+  worksFor: { "@type": "Organization", name: "Brabners", url: B },
+  sameAs: [B + "/people/euri-yoon", "https://uk.linkedin.com/in/euri-yoon-bba2b740", "https://www.instagram.com/euriyoon/"],
+};
+
+export const faqLd = (f: QA[]) => ({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: f.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+});
+
+export function pageHead(title: string, description: string, path: string, scripts: object[] = []) {
+  return {
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: path },
+      { name: "twitter:card", content: "summary" },
+    ],
+    links: [{ rel: "canonical", href: path }],
+    scripts: scripts.map((o) => ({ type: "application/ld+json", children: JSON.stringify(o) })),
+  };
+}
