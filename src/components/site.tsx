@@ -1,13 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { Menu, X, ArrowRight } from "lucide-react";
-import { KOREA_DESK, PUBLISHED, type QA } from "@/lib/content";
+import { KOREA_DESK, PUBLISHED, DISCLAIMER_KO, DISCLAIMER_EN, type QA } from "@/lib/content";
 
 const NAV = [
   { to: "/about", label: "소개" },
   { to: "/insights", label: "Insights" },
   { to: "/faq", label: "FAQ" },
   { to: "/tools", label: "Tools" },
+  { to: "/speaking", label: "Speaking" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
@@ -91,8 +92,8 @@ export function Faqs({ items }: { items: QA[] }) {
 export function Disclaimer() {
   return (
     <div className="mt-8 rounded-lg bg-warn p-4 text-sm text-warn-foreground">
-      <p className="mb-2">이 정보와 결과는 일반적인 참고용이며 법률·세무 자문이 아닙니다. 개인 사정에 따라 달라질 수 있습니다.</p>
-      <p lang="en">This tool provides an indicative estimate for general information purposes only. It does not constitute legal or tax advice and should not be relied upon. Outcomes depend on individual circumstances; please seek professional advice before acting.</p>
+      <p className="mb-2">{DISCLAIMER_KO}</p>
+      <p lang="en">{DISCLAIMER_EN}</p>
     </div>
   );
 }

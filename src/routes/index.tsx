@@ -1,17 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Wrap, Section, grid, cardLink, btn, btnGhost, Ext } from "@/components/site";
-import { COLUMNS, TOOLS, KOREA_DESK, B, PUBLISHED, pageHead } from "@/lib/content";
+import { COLUMNS, TOOLS, KOREA_DESK, B, PUBLISHED, ACTIVITY_NOTICE, pageHead } from "@/lib/content";
 
 export const Route = createFileRoute("/")({
   head: () => pageHead("윤유리 | 영국 변호사 · 한영 국제 법률·세무", "영국 로펌 Brabners의 Solicitor·Tax Partner 윤유리. 한국 기업의 영국 진출, 주재원 세무, 영국 부동산 SDLT, HMRC 대응을 한국어로 안내합니다.", "/"),
   component: Home,
 });
-
-const EVENTS = [
-  { tag: "다가오는 세미나", t: "2026년 12월 KOCHAM(재영한국경제인협회) 영국 세무 세미나 초청 강연 예정", d: "영국 진출 한국 기업 대상 세법 개정안 및 주재원 세무 이슈 특강" },
-  { tag: "저서 출간", t: "저서 『어번던스 코드』(2026) 출간 및 북콘서트", d: "MBN 출간 보도와 북콘서트 소식", href: "https://v.daum.net/v/20260325005926226" },
-  { tag: "로펌 소식", t: "Brabners Korea Desk 한영 비즈니스 원스톱 솔루션", d: "법인 설립부터 세무·고용·부동산까지 한국어로 지원", href: KOREA_DESK },
-];
 
 const AREAS = [
   { t: "영국 진출과 투자", d: "법인 설립, 지점·자회사 선택, 인수합병과 구조조정", to: "/tools/uk-entry-checklist" as const },
@@ -35,14 +29,10 @@ function Home() {
       </Wrap>
       <div className="border-y bg-card">
         <Wrap>
-          <Section title="최신 활동 & 세미나 소식" lead="Updates & Events">
-            <div className="grid gap-3.5 md:grid-cols-3">
-              {EVENTS.map((e) => {
-                const inner = (<><div className="mb-1 text-xs font-medium text-muted-foreground">[{e.tag}]</div><h3 className="mb-1 text-base font-semibold">{e.t}</h3><p className="text-sm text-muted-foreground">{e.d}</p></>);
-                return e.href ? <Ext key={e.t} href={e.href} className={cardLink}>{inner}</Ext> : <div key={e.t} className="card">{inner}</div>;
-              })}
-            </div>
-          </Section>
+          <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 py-4 text-sm">
+            <p>{ACTIVITY_NOTICE}</p>
+            <Link to="/speaking" className="shrink-0 font-medium underline underline-offset-4">강연 주제 보기 →</Link>
+          </div>
         </Wrap>
       </div>
       <Wrap>

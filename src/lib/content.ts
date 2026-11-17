@@ -2,6 +2,48 @@ export const B = "https://www.brabners.com";
 export const KOREA_DESK = B + "/services/legal-solutions-for-expanding-international-businesses/korea-desk";
 export const PUBLISHED = "2026.11.16";
 export const PUBLISHED_ISO = "2026-11-16";
+export const SITE_URL = "https://euridesk.lovable.app";
+export const ACTIVITY_NOTICE = "주영한국대사관·법무부·KOTRA 및 한영 비즈니스 포럼 강연·자문 활동";
+export const SPEAKER_ACTIVITY = "2026년 12월 3일 주영한국대사관·법무부·KOTRA 주최 한영 세미나 연사 참여 예정";
+export const DISCLAIMER_KO = "본 사이트의 정보와 계산 결과는 일반 참고용이며, Brabners의 공식 수임·선임(Official Engagement) 절차를 거치지 않은 법률·세무 자문이 아닙니다. 개별 사안은 전문가 및 Brabners Korea Desk를 통해 상담하시기 바랍니다.";
+export const DISCLAIMER_EN = "The information and calculation results on this site are indicative and for general reference only. They do not constitute legal or tax advice provided under Brabners’ Official Engagement procedures and should not be relied upon as such. Outcomes depend on individual circumstances; please consult a professional and Brabners Korea Desk before acting. Accessing this site or using its tools does not establish a solicitor–client relationship.";
+
+export const SPEAKING_TOPICS = [
+  {
+    id: "A", title: "영국 법인 vs 지사, 설립 전 반드시 체크할 세무·지배구조 5가지", minutes: 45,
+    audience: "예비 진출 기업·스타트업·VC",
+    points: [
+      "① 법인(자회사)과 지사의 선택: 책임 범위와 영국 과세는 어떻게 달라지나요?",
+      "② 설립 전 지배구조: 이사·주주 구성과 의사결정 권한은 어떻게 정하나요?",
+      "③ 법인세·VAT 등록과 ④ 본사 거래·이전가격: 무엇을 미리 준비해야 하나요?",
+      "⑤ 투자·이익 송금 구조: 배당·이자·사용료와 한영 조세조약 적용 시 확인할 사항은 무엇인가요?",
+    ],
+  },
+  {
+    id: "B", title: "영국 주재원·원격근무자 세금과 한영 이중과세 함정", minutes: 45,
+    audience: "주재원·HR 담당자",
+    points: [
+      "183일 미만 체류해도 영국 세무 거주자가 될 수 있나요? SRT와 연결고리 테스트",
+      "한국 급여와 영국 원격근무 소득은 어디에서 과세되나요? 근무지와 거주지의 구분",
+      "양국에서 과세되는 경우 한영 조세조약과 외국납부세액 공제는 어떻게 검토하나요?",
+      "파견 전 HR이 확인할 PAYE·National Insurance·급여 패키지와 기록 관리 항목은 무엇인가요?",
+    ],
+  },
+  {
+    id: "C", title: "영국 상업용 부동산(SDLT·VAT) 및 기업 인수 시 세무 실사 포인트", minutes: 60,
+    audience: "투자·부동산 담당자·자산가",
+    points: [
+      "상업용·혼합용 부동산 매입 시 SDLT 구간 세율과 신고 기한은 어떻게 적용되나요?",
+      "VAT 부과 여부와 매입 법인 구조는 총 취득 비용과 임대 수익 과세에 어떤 영향을 주나요?",
+      "기업 인수 전 미납 세금·HMRC 조사·VAT·고용세·이전가격 위험을 어떻게 점검하나요?",
+      "실사 결과를 인수 계약의 세무 보장·보상과 인수 후 구조조정에 어떻게 반영하나요?",
+    ],
+  },
+] as const;
+
+export function speakingOutline(topic: (typeof SPEAKING_TOPICS)[number]) {
+  return [`주제 ${topic.id}: ${topic.title}`, `연사: 윤유리 영국 변호사 · Brabners 세무 파트너`, `권장 시간: ${topic.minutes}분`, `추천 대상: ${topic.audience}`, "핵심 질문·내용:", ...topic.points.map((point) => `- ${point}`), `강연·세미나 섭외 문의: ${KOREA_DESK}`].join("\n");
+}
 export type QA = [string, string];
 
 export const FAQ: QA[] = [
@@ -99,10 +141,10 @@ export function pageHead(title: string, description: string, path: string, scrip
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: path },
+      { property: "og:url", content: new URL(path, SITE_URL).href },
       { name: "twitter:card", content: "summary" },
     ],
-    links: [{ rel: "canonical", href: path }],
+    links: [{ rel: "canonical", href: new URL(path, SITE_URL).href }],
     scripts: scripts.map((o) => ({ type: "application/ld+json", children: JSON.stringify(o) })),
   };
 }

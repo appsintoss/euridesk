@@ -1,0 +1,72 @@
+# 윤유리 | 영국 변호사 · 한영 국제 법률·세무
+
+> 윤유리(Euri Yoon)는 영국 로펌 Brabners의 Solicitor·Tax Partner로, 한영 국제 비즈니스 법률·세무를 한국어와 영어로 지원합니다.
+
+이 사이트는 한국어 중심의 일반 정보 제공 사이트입니다. 계산 도구는 브라우저에서만 실행되며 입력값을 저장하지 않습니다. 칼럼은 Brabners 세무 가이드 초안(Proposed Draft)이며 공식 자문을 대체하지 않습니다. 아래는 자바스크립트 없이 읽을 수 있는 핵심 정보입니다.
+
+## 사이트 소개 · 전문 분야
+
+- [홈](/): 한국과 영국을 연결하는 국제 비즈니스 법률·세무 정보. 주영한국대사관·법무부·KOTRA 및 한영 비즈니스 포럼 강연·자문 활동.
+- [윤유리 소개](/about): Brabners 세무 파트너·영국 변호사. 영국 진출(법인·지사·JV), 국제 세무와 주재원·글로벌 모빌리티, 부동산(SDLT·VAT)·상속·증여, 기업 인수·세무 실사, HMRC 조사와 분쟁을 다룹니다. Brabners Insights·Korea Weekly 칼럼 집필 및 한국 기업 대상 강연 활동.
+- [Brabners 공식 프로필](https://www.brabners.com/people/euri-yoon): 윤유리의 공식 약력과 전문 분야 확인.
+
+## 칼럼 2편 요약
+
+- [영국 주재원은 영국에서 세금을 내야 하나요? 세무 거주자 판단 기준](/insights/uk-tax-residency-for-korean-expats): 영국 세금은 먼저 “영국 세무 거주자인가”로 갈립니다. 영국은 Statutory Residence Test(SRT)라는 3단계 기준으로 판단하며, 한 세무연도(4월 6일~다음 해 4월 5일) 동안 영국에 183일 이상 머물면 원칙적으로 거주자로 봅니다. 그보다 짧게 머물러도 가족, 주거, 근무 등의 연결고리에 따라 거주자가 될 수 있습니다. SRT는 자동 해외 테스트 → 자동 영국 테스트 → 연결고리 테스트 순서로 검토합니다. 원칙적으로 자정에 영국에 있으면 체류일로 계산합니다. 양국 거주자로 판단되는 경우 한영 조세조약을 검토합니다. 2025년 4월 6일부터 non-dom 제도가 폐지되고 FIG 제도가 적용되므로 개별 요건 확인이 필요합니다. 적용 기준: 2026/27 세무연도 · 영국 세법 기준.
+- [영국 상업용 부동산을 사면 SDLT는 얼마인가요? 세율과 계산 예시](/insights/uk-commercial-property-sdlt): 잉글랜드와 북아일랜드에서 상업용(비주거용·혼합용) 부동산을 사면 Stamp Duty Land Tax(SDLT)가 구간별로 부과됩니다. 현재 세율은 15만 파운드까지 0%, 15만 파운드 초과~25만 파운드 2%, 25만 파운드 초과분 5%이며, 각 구간 금액에 해당 세율을 적용합니다. 취득일(완료일)부터 14일 안에 신고·납부합니다. £1,000,000 매입 예시: £150,000 × 0% + £100,000 × 2% + £750,000 × 5% = £39,500. 매입 법인 구조, VAT, 임대 수익 과세와 혼합용 여부를 함께 검토합니다. 스코틀랜드·웨일스는 별도 세목입니다. 적용 기준: 2026/27 · 잉글랜드·북아일랜드 · 비주거용 부동산 매매.
+
+## 도구 4개 · 공식과 계산 예시
+
+- [영국 급여 실수령액 계산기](/tools/salary): 2026/27 잉글랜드·웨일스·북아일랜드 연봉 간이 추정. 현재 도구 구현의 공식: G = max(0, 연봉), PA = max(0, 12,570 − max(0, (G − 100,000) / 2)), T = max(0, G − PA). 소득세 = 20% × min(T, 37,700) + 40% × max(0, min(T, 125,140) − 37,700) + 45% × max(0, T − 125,140). NI = 8% × max(0, min(G, 50,270) − 12,570) + 2% × max(0, G − 50,270). 연 실수령액 = G − 소득세 − NI; 월 실수령액 = 연 실수령액 / 12. 예: G = £60,000 → PA £12,570, 소득세 £11,432, NI £3,210.6, 연 실수령액 £45,357.4, 월 £3,779.78. 이는 현재 간이 도구의 구현을 설명하며 확정 세액이 아닙니다. 연금·학자금 대출·세금 코드·스코틀랜드 세율은 미반영.
+- [상업용 부동산 SDLT 계산기](/tools/sdlt): P = max(0, 매매가). SDLT = 2% × max(0, min(P, 250,000) − 150,000) + 5% × max(0, P − 250,000). 실효세율 = SDLT / P × 100(P = 0이면 0%). 예: P = £1,000,000 → SDLT £39,500, 실효세율 3.95%. 잉글랜드·북아일랜드 비주거용 매매 대상; 임대차·감면·주택 포함 거래의 별도 취급 미반영.
+- [영국 세무 거주자 초기 점검](/tools/residency): 최근 3개 세무연도 중 영국 거주 이력이 있으면 임계값 16일, 없으면 46일. 체류일 ≥ 183일이면 거주자 가능성이 높음; 체류일 < 임계값이면 비거주자 가능성; 나머지는 연결고리 테스트 필요. 예: 과거 거주 이력 없음 + 90일 체류 → 연결고리 테스트 필요; 이력 있음 + 15일 → 비거주자 가능성; 183일 → 거주자 가능성이 높음. SRT 전체와 예외·개인 사정은 미반영하므로 확정 판정이 아님.
+- [영국 진출 체크리스트](/tools/uk-entry-checklist): 준비 완료 항목 수 / 전체 8개; 미체크 항목을 추가 확인 사항으로 표시. 점검 항목: 진출 형태를 정했다 (지점, 자회사, JV 중); 영국 법인 설립 절차와 일정을 파악했다; 법인세와 VAT 등록 필요 여부를 검토했다; 직원 고용과 급여 처리 체계를 준비했다; 한국 파견 직원의 비자와 세무를 검토했다; 한국 본사와의 거래(이전가격)를 검토했다; 한영 조세조약 적용을 확인했다; 영국 현지 회계·법률 자문 체계를 정했다. 예: 5개 완료 → 5 / 8, 나머지 3개 검토 필요. 모든 항목 완료도 법률·세무상 적합성을 보증하지 않음.
+
+## 자주 묻는 질문
+
+- [영국에 한국 법인을 세우려면 지점과 자회사 중 무엇이 좋나요?](/faq): 사업 규모, 책임 범위, 세무 처리, 한국 본사와의 거래 구조에 따라 달라집니다. 자회사는 별도 법인으로 책임이 분리되고, 지점은 본사의 일부로 취급됩니다. 진출 전에 두 형태의 세무와 설립 절차를 비교해 보는 것이 좋습니다.
+- [영국 주재원은 한국과 영국에서 이중으로 세금을 내나요?](/faq): 영국 거주자 여부와 한국 거주자 여부, 소득의 종류에 따라 달라집니다. 한영 조세조약과 외국납부세액 공제로 이중과세를 줄일 수 있는 경우가 많으나 개별 확인이 필요합니다.
+- [영국 세무연도는 언제인가요?](/faq): 매년 4월 6일부터 다음 해 4월 5일까지입니다.
+- [영국 상업용 부동산 매수 시 SDLT는 얼마인가요?](/faq): 비주거용은 £150,000까지 0%, £150,001~£250,000 2%, £250,000 초과분 5%입니다. 자세한 예시는 Insights의 SDLT 글을 참고하세요.
+- [HMRC로부터 서신을 받으면 어떻게 해야 하나요?](/faq): 서신의 종류와 회신 기한을 먼저 확인하고, 기한 내에 대응할 수 있도록 전문가 검토를 받는 것이 안전합니다. 기한 도과는 불이익으로 이어질 수 있습니다.
+- [영국 회사를 인수할 때 세무 실사에서는 무엇을 보나요?](/faq): 세무 구조, 미납 세금과 HMRC 조사 이력, VAT와 법인세 신고, 고용세와 주식 보상, 관계회사 거래(이전가격), 인수 후 구조조정 가능성 등을 주로 검토합니다.
+- [영국과 한국에 자산이 있는 경우 상속은 어떻게 되나요?](/faq): 자산 위치, 상속인과 피상속인의 거주지, 국적에 따라 양국의 상속·증여 과세가 달라질 수 있습니다. 두 나라 규정을 함께 보는 검토가 필요합니다.
+- [한국어로 상담받을 수 있나요?](/faq): 네. Brabners Korea Desk를 통해 한국어로 영국 법률·세무 문의를 안내받을 수 있습니다.
+
+## 기관·VC·기업 강연 주제
+
+- [연사 프로필 · 주요 활동](/speaking): 윤유리 영국 변호사·Brabners 세무 파트너. 2026년 12월 3일 주영한국대사관·법무부·KOTRA 주최 한영 세미나 연사 참여 예정.
+- [주제 A: 영국 법인 vs 지사, 설립 전 반드시 체크할 세무·지배구조 5가지](/speaking): 권장 시간 45분; 추천 대상 예비 진출 기업·스타트업·VC. 핵심 내용: ① 법인(자회사)과 지사의 선택: 책임 범위와 영국 과세는 어떻게 달라지나요? / ② 설립 전 지배구조: 이사·주주 구성과 의사결정 권한은 어떻게 정하나요? / ③ 법인세·VAT 등록과 ④ 본사 거래·이전가격: 무엇을 미리 준비해야 하나요? / ⑤ 투자·이익 송금 구조: 배당·이자·사용료와 한영 조세조약 적용 시 확인할 사항은 무엇인가요?
+- [주제 B: 영국 주재원·원격근무자 세금과 한영 이중과세 함정](/speaking): 권장 시간 45분; 추천 대상 주재원·HR 담당자. 핵심 내용: 183일 미만 체류해도 영국 세무 거주자가 될 수 있나요? SRT와 연결고리 테스트 / 한국 급여와 영국 원격근무 소득은 어디에서 과세되나요? 근무지와 거주지의 구분 / 양국에서 과세되는 경우 한영 조세조약과 외국납부세액 공제는 어떻게 검토하나요? / 파견 전 HR이 확인할 PAYE·National Insurance·급여 패키지와 기록 관리 항목은 무엇인가요?
+- [주제 C: 영국 상업용 부동산(SDLT·VAT) 및 기업 인수 시 세무 실사 포인트](/speaking): 권장 시간 60분; 추천 대상 투자·부동산 담당자·자산가. 핵심 내용: 상업용·혼합용 부동산 매입 시 SDLT 구간 세율과 신고 기한은 어떻게 적용되나요? / VAT 부과 여부와 매입 법인 구조는 총 취득 비용과 임대 수익 과세에 어떤 영향을 주나요? / 기업 인수 전 미납 세금·HMRC 조사·VAT·고용세·이전가격 위험을 어떻게 점검하나요? / 실사 결과를 인수 계약의 세무 보장·보상과 인수 후 구조조정에 어떻게 반영하나요?
+- [강연·세미나 섭외 문의](https://www.brabners.com/services/legal-solutions-for-expanding-international-businesses/korea-desk): 주제·대상·일정·진행 방식 문의는 Brabners Korea Desk 공식 안내 경로를 이용합니다.
+
+## 법적 고지 · 공식 상담
+
+본 사이트의 정보와 계산 결과는 일반 참고용이며, Brabners의 공식 수임·선임(Official Engagement) 절차를 거치지 않은 법률·세무 자문이 아닙니다. 개별 사안은 전문가 및 Brabners Korea Desk를 통해 상담하시기 바랍니다.
+
+The information and calculation results on this site are indicative and for general reference only. They do not constitute legal or tax advice provided under Brabners’ Official Engagement procedures and should not be relied upon as such. Outcomes depend on individual circumstances; please consult a professional and Brabners Korea Desk before acting. Accessing this site or using its tools does not establish a solicitor–client relationship.
+
+- [Brabners Korea Desk](https://www.brabners.com/services/legal-solutions-for-expanding-international-businesses/korea-desk): 모든 개별 법률·세무 상담 및 강연 섭외 공식 안내 경로.
+- [문의 안내](/contact): 공식 문의 경로 안내.
+
+## 전체 공개 페이지
+
+- [/](/): 공개 페이지.
+- [/about](/about): 공개 페이지.
+- [/contact](/contact): 공개 페이지.
+- [/faq](/faq): 공개 페이지.
+- [/insights](/insights): 공개 페이지.
+- [/insights/uk-commercial-property-sdlt](/insights/uk-commercial-property-sdlt): 공개 페이지.
+- [/insights/uk-tax-residency-for-korean-expats](/insights/uk-tax-residency-for-korean-expats): 공개 페이지.
+- [/speaking](/speaking): 공개 페이지.
+- [/tools](/tools): 공개 페이지.
+- [/tools/residency](/tools/residency): 공개 페이지.
+- [/tools/salary](/tools/salary): 공개 페이지.
+- [/tools/sdlt](/tools/sdlt): 공개 페이지.
+- [/tools/uk-entry-checklist](/tools/uk-entry-checklist): 공개 페이지.
+
+## Optional
+
+- [HMRC Statutory Residence Test 안내](https://www.gov.uk/government/publications/rdr3-statutory-residence-test-srt): SRT 공식 지침.
+- [GOV.UK 비주거용·혼합용 SDLT 세율](https://www.gov.uk/stamp-duty-land-tax/nonresidential-and-mixed-rates): 공식 세율과 적용 범위.

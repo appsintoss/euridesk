@@ -22,12 +22,6 @@ function Insights() {
           {BRABNERS_POSTS.map(([t, d, u]) => <Ext key={u} href={B + u} className={cardLink}><div className="mb-1 text-xs text-muted-foreground">Brabners · {d}</div><h3 className="text-base font-semibold">{t}</h3></Ext>)}
         </div>
       </Section>
-      <Section title="미디어">
-        <ul className="list-disc space-y-1 pl-5">
-          <li><Ext href="https://v.daum.net/v/20260325005926226" className="underline">MBN: 윤유리 변호사 『어번던스 코드』 출간 (2026.3.25)</Ext></li>
-          <li><Ext href="https://healing-news.com/ko-kr/articles/4800" className="underline">힐링뉴스: 윤유리 작가 북콘서트 (2026.1.18)</Ext></li>
-        </ul>
-      </Section>
     </Wrap>
   );
 }

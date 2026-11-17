@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as SpeakingRouteImport } from './routes/speaking'
 import { Route as InsightsIndexRouteImport } from './routes/insights.index'
 import { Route as InsightsUkCommercialPropertySdltRouteImport } from './routes/insights.uk-commercial-property-sdlt'
 import { Route as InsightsUkTaxResidencyForKoreanExpatsRouteImport } from './routes/insights.uk-tax-residency-for-korean-expats'
@@ -40,6 +41,11 @@ const ContactRoute = ContactRouteImport.update({
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SpeakingRoute = SpeakingRouteImport.update({
+  id: '/speaking',
+  path: '/speaking',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InsightsIndexRoute = InsightsIndexRouteImport.update({
@@ -90,6 +96,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/speaking': typeof SpeakingRoute
   '/insights/uk-commercial-property-sdlt': typeof InsightsUkCommercialPropertySdltRoute
   '/insights/uk-tax-residency-for-korean-expats': typeof InsightsUkTaxResidencyForKoreanExpatsRoute
   '/tools/residency': typeof ToolsResidencyRoute
@@ -104,6 +111,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/speaking': typeof SpeakingRoute
   '/insights/uk-commercial-property-sdlt': typeof InsightsUkCommercialPropertySdltRoute
   '/insights/uk-tax-residency-for-korean-expats': typeof InsightsUkTaxResidencyForKoreanExpatsRoute
   '/tools/residency': typeof ToolsResidencyRoute
@@ -119,6 +127,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/speaking': typeof SpeakingRoute
   '/insights/uk-commercial-property-sdlt': typeof InsightsUkCommercialPropertySdltRoute
   '/insights/uk-tax-residency-for-korean-expats': typeof InsightsUkTaxResidencyForKoreanExpatsRoute
   '/tools/residency': typeof ToolsResidencyRoute
@@ -135,6 +144,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/faq'
+    | '/speaking'
     | '/insights/uk-commercial-property-sdlt'
     | '/insights/uk-tax-residency-for-korean-expats'
     | '/tools/residency'
@@ -149,6 +159,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/faq'
+    | '/speaking'
     | '/insights/uk-commercial-property-sdlt'
     | '/insights/uk-tax-residency-for-korean-expats'
     | '/tools/residency'
@@ -163,6 +174,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/faq'
+    | '/speaking'
     | '/insights/uk-commercial-property-sdlt'
     | '/insights/uk-tax-residency-for-korean-expats'
     | '/tools/residency'
@@ -178,6 +190,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
+  SpeakingRoute: typeof SpeakingRoute
   InsightsUkCommercialPropertySdltRoute: typeof InsightsUkCommercialPropertySdltRoute
   InsightsUkTaxResidencyForKoreanExpatsRoute: typeof InsightsUkTaxResidencyForKoreanExpatsRoute
   ToolsResidencyRoute: typeof ToolsResidencyRoute
@@ -216,6 +229,13 @@ declare module '@tanstack/react-router' {
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/speaking': {
+      id: '/speaking'
+      path: '/speaking'
+      fullPath: '/speaking'
+      preLoaderRoute: typeof SpeakingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/insights/': {
@@ -282,6 +302,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,
+  SpeakingRoute: SpeakingRoute,
   InsightsUkCommercialPropertySdltRoute: InsightsUkCommercialPropertySdltRoute,
   InsightsUkTaxResidencyForKoreanExpatsRoute:
     InsightsUkTaxResidencyForKoreanExpatsRoute,
