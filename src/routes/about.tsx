@@ -24,6 +24,7 @@ function About() {
           <li><Ext href={B + "/people/euri-yoon"}>Brabners 프로필</Ext></li>
           <li><Ext href="https://uk.linkedin.com/in/euri-yoon-bba2b740">LinkedIn</Ext></li>
           <li><Ext href="https://www.instagram.com/euriyoon/">Instagram</Ext></li>
+          <li><Ext href="https://www.youtube.com/@solicitoreuriyoon9135">YouTube</Ext></li>
         </ul>
       </article>
     </Wrap>

@@ -124,7 +124,7 @@ export const PERSON_LD = {
   alternateName: "윤유리",
   jobTitle: "Solicitor, Tax Partner",
   worksFor: { "@type": "Organization", name: "Brabners", url: B },
-  sameAs: [B + "/people/euri-yoon", "https://uk.linkedin.com/in/euri-yoon-bba2b740", "https://www.instagram.com/euriyoon/"],
+  sameAs: [B + "/people/euri-yoon", "https://uk.linkedin.com/in/euri-yoon-bba2b740", "https://www.instagram.com/euriyoon/", "https://www.youtube.com/@solicitoreuriyoon9135"],
 };
 
 export const faqLd = (f: QA[]) => ({
