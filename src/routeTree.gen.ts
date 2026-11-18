@@ -12,8 +12,11 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as EnRouteImport } from './routes/en'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as SpeakingRouteImport } from './routes/speaking'
+import { Route as EnIndexRouteImport } from './routes/en.index'
+import { Route as EnKoreaEntryChecklistRouteImport } from './routes/en.korea-entry-checklist'
 import { Route as InsightsIndexRouteImport } from './routes/insights.index'
 import { Route as InsightsUkCommercialPropertySdltRouteImport } from './routes/insights.uk-commercial-property-sdlt'
 import { Route as InsightsUkTaxResidencyForKoreanExpatsRouteImport } from './routes/insights.uk-tax-residency-for-korean-expats'
@@ -38,6 +41,11 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnRoute = EnRouteImport.update({
+  id: '/en',
+  path: '/en',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
@@ -47,6 +55,16 @@ const SpeakingRoute = SpeakingRouteImport.update({
   id: '/speaking',
   path: '/speaking',
   getParentRoute: () => rootRouteImport,
+} as any)
+const EnIndexRoute = EnIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnKoreaEntryChecklistRoute = EnKoreaEntryChecklistRouteImport.update({
+  id: '/korea-entry-checklist',
+  path: '/korea-entry-checklist',
+  getParentRoute: () => EnRoute,
 } as any)
 const InsightsIndexRoute = InsightsIndexRouteImport.update({
   id: '/insights/',
@@ -95,14 +113,17 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/en': typeof EnRouteWithChildren
   '/faq': typeof FaqRoute
   '/speaking': typeof SpeakingRoute
+  '/en/korea-entry-checklist': typeof EnKoreaEntryChecklistRoute
   '/insights/uk-commercial-property-sdlt': typeof InsightsUkCommercialPropertySdltRoute
   '/insights/uk-tax-residency-for-korean-expats': typeof InsightsUkTaxResidencyForKoreanExpatsRoute
   '/tools/residency': typeof ToolsResidencyRoute
   '/tools/salary': typeof ToolsSalaryRoute
   '/tools/sdlt': typeof ToolsSdltRoute
   '/tools/uk-entry-checklist': typeof ToolsUkEntryChecklistRoute
+  '/en/': typeof EnIndexRoute
   '/insights/': typeof InsightsIndexRoute
   '/tools/': typeof ToolsIndexRoute
 }
@@ -112,12 +133,14 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/speaking': typeof SpeakingRoute
+  '/en/korea-entry-checklist': typeof EnKoreaEntryChecklistRoute
   '/insights/uk-commercial-property-sdlt': typeof InsightsUkCommercialPropertySdltRoute
   '/insights/uk-tax-residency-for-korean-expats': typeof InsightsUkTaxResidencyForKoreanExpatsRoute
   '/tools/residency': typeof ToolsResidencyRoute
   '/tools/salary': typeof ToolsSalaryRoute
   '/tools/sdlt': typeof ToolsSdltRoute
   '/tools/uk-entry-checklist': typeof ToolsUkEntryChecklistRoute
+  '/en': typeof EnIndexRoute
   '/insights': typeof InsightsIndexRoute
   '/tools': typeof ToolsIndexRoute
 }
@@ -126,14 +149,17 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/en': typeof EnRouteWithChildren
   '/faq': typeof FaqRoute
   '/speaking': typeof SpeakingRoute
+  '/en/korea-entry-checklist': typeof EnKoreaEntryChecklistRoute
   '/insights/uk-commercial-property-sdlt': typeof InsightsUkCommercialPropertySdltRoute
   '/insights/uk-tax-residency-for-korean-expats': typeof InsightsUkTaxResidencyForKoreanExpatsRoute
   '/tools/residency': typeof ToolsResidencyRoute
   '/tools/salary': typeof ToolsSalaryRoute
   '/tools/sdlt': typeof ToolsSdltRoute
   '/tools/uk-entry-checklist': typeof ToolsUkEntryChecklistRoute
+  '/en/': typeof EnIndexRoute
   '/insights/': typeof InsightsIndexRoute
   '/tools/': typeof ToolsIndexRoute
 }
@@ -143,14 +169,17 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/en'
     | '/faq'
     | '/speaking'
+    | '/en/korea-entry-checklist'
     | '/insights/uk-commercial-property-sdlt'
     | '/insights/uk-tax-residency-for-korean-expats'
     | '/tools/residency'
     | '/tools/salary'
     | '/tools/sdlt'
     | '/tools/uk-entry-checklist'
+    | '/en/'
     | '/insights/'
     | '/tools/'
   fileRoutesByTo: FileRoutesByTo
@@ -160,12 +189,14 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faq'
     | '/speaking'
+    | '/en/korea-entry-checklist'
     | '/insights/uk-commercial-property-sdlt'
     | '/insights/uk-tax-residency-for-korean-expats'
     | '/tools/residency'
     | '/tools/salary'
     | '/tools/sdlt'
     | '/tools/uk-entry-checklist'
+    | '/en'
     | '/insights'
     | '/tools'
   id:
@@ -173,14 +204,17 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/en'
     | '/faq'
     | '/speaking'
+    | '/en/korea-entry-checklist'
     | '/insights/uk-commercial-property-sdlt'
     | '/insights/uk-tax-residency-for-korean-expats'
     | '/tools/residency'
     | '/tools/salary'
     | '/tools/sdlt'
     | '/tools/uk-entry-checklist'
+    | '/en/'
     | '/insights/'
     | '/tools/'
   fileRoutesById: FileRoutesById
@@ -189,6 +223,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
+  EnRoute: typeof EnRouteWithChildren
   FaqRoute: typeof FaqRoute
   SpeakingRoute: typeof SpeakingRoute
   InsightsUkCommercialPropertySdltRoute: typeof InsightsUkCommercialPropertySdltRoute
@@ -224,6 +259,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en': {
+      id: '/en'
+      path: '/en'
+      fullPath: '/en'
+      preLoaderRoute: typeof EnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/faq': {
       id: '/faq'
       path: '/faq'
@@ -237,6 +279,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/speaking'
       preLoaderRoute: typeof SpeakingRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/en/': {
+      id: '/en/'
+      path: '/'
+      fullPath: '/en/'
+      preLoaderRoute: typeof EnIndexRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/korea-entry-checklist': {
+      id: '/en/korea-entry-checklist'
+      path: '/korea-entry-checklist'
+      fullPath: '/en/korea-entry-checklist'
+      preLoaderRoute: typeof EnKoreaEntryChecklistRouteImport
+      parentRoute: typeof EnRoute
     }
     '/insights/': {
       id: '/insights/'
@@ -297,10 +353,23 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface EnRouteChildren {
+  EnKoreaEntryChecklistRoute: typeof EnKoreaEntryChecklistRoute
+  EnIndexRoute: typeof EnIndexRoute
+}
+
+const EnRouteChildren: EnRouteChildren = {
+  EnKoreaEntryChecklistRoute: EnKoreaEntryChecklistRoute,
+  EnIndexRoute: EnIndexRoute,
+}
+
+const EnRouteWithChildren = EnRoute._addFileChildren(EnRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
+  EnRoute: EnRouteWithChildren,
   FaqRoute: FaqRoute,
   SpeakingRoute: SpeakingRoute,
   InsightsUkCommercialPropertySdltRoute: InsightsUkCommercialPropertySdltRoute,

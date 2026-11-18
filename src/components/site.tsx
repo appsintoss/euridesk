@@ -1,7 +1,8 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { Menu, X, ArrowRight } from "lucide-react";
-import { KOREA_DESK, PUBLISHED, DISCLAIMER_KO, DISCLAIMER_EN, type QA } from "@/lib/content";
+import { KOREA_DESK, PUBLISHED, PROFILE_SLOTS, PROFILE_SLOTS_EN, DISCLAIMER_KO, DISCLAIMER_EN, type QA } from "@/lib/content";
+import { Button } from "@/components/ui/button";
 
 const NAV = [
   { to: "/about", label: "소개" },
@@ -18,25 +19,34 @@ export function Ext({ href, children, className }: { href: string; children: Rea
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const english = useRouterState({ select: (state) => state.location.pathname === "/en" || state.location.pathname.startsWith("/en/") });
+  const nav = english ? [{ to: "/en", label: "About" }, { to: "/en/korea-entry-checklist", label: "Korea entry" }] as const : NAV;
   const linkCls = "text-sm text-muted-foreground hover:text-foreground";
   const active = { className: "text-sm font-medium text-foreground" };
   return (
     <header className="sticky top-0 z-20 border-b bg-card">
       <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-3">
-        <Link to="/" className="font-serif text-xl font-bold tracking-wide" onClick={() => setOpen(false)}>
+        <Link to={english ? "/en" : "/"} className="font-serif text-xl font-bold tracking-wide" onClick={() => setOpen(false)}>
           Euri Yoon
           <small className="block font-sans text-xs font-normal tracking-normal text-muted-foreground">Solicitor · Brabners</small>
         </Link>
         <nav className="hidden gap-6 md:flex">
-          {NAV.map((n) => <Link key={n.to} to={n.to} className={linkCls} activeProps={active}>{n.label}</Link>)}
+          {nav.map((n) => <Link key={n.to} to={n.to} className={linkCls} activeProps={active}>{n.label}</Link>)}
         </nav>
-        <button className="md:hidden rounded-md border p-2" aria-label="메뉴 열기" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <div className="flex shrink-0 items-center gap-2">
+          <nav aria-label={english ? "Language" : "언어 선택"} className="flex items-center gap-0.5">
+            <Button asChild size="sm" variant={english ? "ghost" : "secondary"}><Link to="/" lang="ko" aria-current={!english ? "page" : undefined} onClick={() => setOpen(false)}>KO</Link></Button>
+            <span className="text-muted-foreground" aria-hidden="true">/</span>
+            <Button asChild size="sm" variant={english ? "secondary" : "ghost"}><Link to="/en" lang="en" aria-current={english ? "page" : undefined} onClick={() => setOpen(false)}>EN</Link></Button>
+          </nav>
+        <Button variant="outline" size="icon" className="md:hidden" aria-label={english ? "Open menu" : "메뉴 열기"} aria-expanded={open} onClick={() => setOpen(!open)}>
           {open ? <X size={18} /> : <Menu size={18} />}
-        </button>
+        </Button>
+        </div>
       </div>
       {open && (
         <nav className="flex flex-col border-t px-5 py-2 md:hidden">
-          {NAV.map((n) => <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="py-2.5 text-muted-foreground" activeProps={{ className: "py-2.5 font-medium text-foreground" }}>{n.label}</Link>)}
+          {nav.map((n) => <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="py-2.5 text-muted-foreground" activeProps={{ className: "py-2.5 font-medium text-foreground" }}>{n.label}</Link>)}
         </nav>
       )}
     </header>
@@ -44,11 +54,13 @@ export function Header() {
 }
 
 export function Footer() {
+  const english = useRouterState({ select: (state) => state.location.pathname === "/en" || state.location.pathname.startsWith("/en/") });
   return (
     <footer className="mt-16 border-t bg-card">
       <div className="mx-auto max-w-5xl px-5 py-8 text-sm text-muted-foreground">
-        <p>본 사이트의 내용은 일반적인 정보 제공 목적이며 법률·세무 자문이 아닙니다. 개별 사안은 전문가와 상담하세요.</p>
-        <p className="mt-2">© 2026 Euri Yoon · <Ext href={KOREA_DESK} className="underline">Brabners Korea Desk</Ext> · 최종 업데이트 {PUBLISHED}</p>
+        <p>{english ? "This site provides general information, not legal or tax advice. Consult a professional about your individual circumstances." : "본 사이트의 내용은 일반적인 정보 제공 목적이며 법률·세무 자문이 아닙니다. 개별 사안은 전문가와 상담하세요."}</p>
+        <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1">{(english ? PROFILE_SLOTS_EN : PROFILE_SLOTS).map((slot) => <li key={slot}>{slot}</li>)}</ul>
+        <p className="mt-2">© 2026 Euri Yoon · <Ext href={KOREA_DESK} className="underline">Brabners Korea Desk</Ext> · {english ? "Updated" : "최종 업데이트"} {PUBLISHED}</p>
       </div>
     </footer>
   );

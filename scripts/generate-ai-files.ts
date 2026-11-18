@@ -1,5 +1,5 @@
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { ACTIVITY_NOTICE, COLUMNS, DISCLAIMER_EN, DISCLAIMER_KO, ENTRY, FAQ, KOREA_DESK, SITE_URL, SPEAKER_ACTIVITY, SPEAKING_TOPICS, TOOLS } from "../src/lib/content";
+import { ACTIVITY_NOTICE, COLUMNS, DISCLAIMER_EN, DISCLAIMER_KO, ENTRY, FAQ, KOREA_DESK, KOREA_ENTRY, PRACTICE_AREAS, PROFILE_SLOTS, SITE_URL, SPEAKER_ACTIVITY, SPEAKING_TOPICS, TOOLS, languageAlternates } from "../src/lib/content";
 import { salary, sdltNonResidential } from "../src/lib/calc";
 
 // Build-time utility only: static public assets require no runtime server.
@@ -12,7 +12,7 @@ const paths = readdirSync("src/routes")
     return [id === "/" ? "/" : id.replace(/\/$/, "")];
   });
 const unique = [...new Set(paths)].sort();
-const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${unique.map((path) => `  <url><loc>${SITE_URL}${path}</loc></url>`).join("\n")}\n</urlset>\n`;
+const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${unique.map((path) => `  <url><loc>${SITE_URL}${path}</loc>${languageAlternates(path).map(([lang, alternate]) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${SITE_URL}${alternate}"/>`).join("")}</url>`).join("\n")}\n</urlset>\n`;
 writeFileSync("public/sitemap.xml", xml);
 
 const money = (value: number) => `£${value.toLocaleString("en-GB", { maximumFractionDigits: 2 })}`;
@@ -30,6 +30,15 @@ const markdown = [
   "- [홈](/): 한국과 영국을 연결하는 국제 비즈니스 법률·세무 정보. " + ACTIVITY_NOTICE + ".",
   "- [윤유리 소개](/about): Brabners 세무 파트너·영국 변호사. 영국 진출(법인·지사·JV), 국제 세무와 주재원·글로벌 모빌리티, 부동산(SDLT·VAT)·상속·증여, 기업 인수·세무 실사, HMRC 조사와 분쟁을 다룹니다. Brabners Insights·Korea Weekly 칼럼 집필 및 한국 기업 대상 강연 활동.",
   `- [Brabners 공식 프로필](https://www.brabners.com/people/euri-yoon): 윤유리의 공식 약력과 전문 분야 확인.`,
+  `- 자격·직함·등록 정보 슬롯: ${PROFILE_SLOTS.join("; ")}.`,
+  ...PRACTICE_AREAS.map((area) => `- [${area.title}](${area.to}): ${area.summary}. [확인 후 기재: 상세 업무 범위].`),
+  "",
+  "## English pages · Korea entry overview",
+  "",
+  "- [Euri Yoon](/en): Brabners’ official profile identifies Euri as a Partner in its corporate team, a Solicitor and an expert in English tax law, leading Korea Desk. Exact credential wording and service scope: [To be confirmed].",
+  "- [Korea entry checklist](/en/korea-entry-checklist): Introductory planning topics for UK and global businesses; not Korean-law advice or a complete compliance checklist.",
+  ...KOREA_ENTRY.map(([title, detail]) => `- ${title}: ${detail}`),
+  "- Applicable thresholds, deadlines, fees, sector-specific requirements and local advisory scope: [To be confirmed].",
   "",
   "## 칼럼 2편 요약",
   "",

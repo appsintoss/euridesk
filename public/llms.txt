@@ -6,9 +6,28 @@
 
 ## 사이트 소개 · 전문 분야
 
-- [홈](/): 한국과 영국을 연결하는 국제 비즈니스 법률·세무 정보. 주영한국대사관·법무부·KOTRA 및 한영 비즈니스 포럼 강연·자문 활동.
+- [홈](/): 한국과 영국을 연결하는 국제 비즈니스 법률·세무 정보. 한영 비즈니스·세무 강연 및 자문 활동.
 - [윤유리 소개](/about): Brabners 세무 파트너·영국 변호사. 영국 진출(법인·지사·JV), 국제 세무와 주재원·글로벌 모빌리티, 부동산(SDLT·VAT)·상속·증여, 기업 인수·세무 실사, HMRC 조사와 분쟁을 다룹니다. Brabners Insights·Korea Weekly 칼럼 집필 및 한국 기업 대상 강연 활동.
 - [Brabners 공식 프로필](https://www.brabners.com/people/euri-yoon): 윤유리의 공식 약력과 전문 분야 확인.
+- 자격·직함·등록 정보 슬롯: [확인 후 기재: SRA 등록 번호]; [공식 직함]; [전문 분야].
+- [영국 진출 기업 법률](/tools/uk-entry-checklist): 법인·지점 선택, 설립 및 지배구조 관련 확인 항목. [확인 후 기재: 상세 업무 범위].
+- [영국 세무 / 국제조세](/insights/uk-tax-residency-for-korean-expats): 세무 거주자, 주재원 및 한영 이중과세 관련 확인 항목. [확인 후 기재: 상세 업무 범위].
+- [영국 부동산 법률·세무](/insights/uk-commercial-property-sdlt): 부동산 거래 구조, SDLT 및 VAT 관련 확인 항목. [확인 후 기재: 상세 업무 범위].
+- [한영 Cross-border 자문](/contact): 국경 간 투자·거래 및 전문가 협업 관련 확인 항목. [확인 후 기재: 상세 업무 범위].
+
+## English pages · Korea entry overview
+
+- [Euri Yoon](/en): Brabners’ official profile identifies Euri as a Partner in its corporate team, a Solicitor and an expert in English tax law, leading Korea Desk. Exact credential wording and service scope: [To be confirmed].
+- [Korea entry checklist](/en/korea-entry-checklist): Introductory planning topics for UK and global businesses; not Korean-law advice or a complete compliance checklist.
+- Business model and market access: Identify your proposed activities, customers and sector. Confirm whether licences, approvals or foreign-investment restrictions require local review.
+- Entity, branch or liaison office: Compare the intended activities, liability, governance and registration requirements of potential structures with Korean advisers; do not assume every structure can conduct the same activities.
+- Investment, registration and banking: Review any applicable foreign-investment or foreign-exchange reporting, company registration and bank onboarding requirements before transferring funds.
+- Tax, VAT and cross-border payments: Assess corporate tax, VAT, withholding tax, permanent-establishment exposure and transfer pricing. Check treaty eligibility for your circumstances rather than assuming relief applies.
+- People, immigration and payroll: Review local employment terms, payroll, social insurance and immigration requirements for local hires and overseas secondees.
+- Contracts, intellectual property and data: Review customer and supplier terms, IP protection and Korean privacy requirements, including any cross-border data transfers.
+- Premises, imports and operations: Check leases, zoning or permits where relevant, and customs and product requirements for any goods imported into Korea.
+- Local advisers and ongoing compliance: Identify Korean legal, tax and accounting advisers and map filing responsibilities. Confirm the scope of any Brabners involvement through Korea Desk and formal engagement.
+- Applicable thresholds, deadlines, fees, sector-specific requirements and local advisory scope: [To be confirmed].
 
 ## 칼럼 2편 요약
 
@@ -35,7 +54,7 @@
 
 ## 기관·VC·기업 강연 주제
 
-- [연사 프로필 · 주요 활동](/speaking): 윤유리 영국 변호사·Brabners 세무 파트너. 2026년 12월 3일 주영한국대사관·법무부·KOTRA 주최 한영 세미나 연사 참여 예정.
+- [연사 프로필 · 주요 활동](/speaking): 윤유리 영국 변호사·Brabners 세무 파트너. 2026년 12월 3일 [확인 필요: 행사명 및 주최] 한영 세미나 — 참여 여부 및 세부 일정 확인 필요.
 - [주제 A: 영국 법인 vs 지사, 설립 전 반드시 체크할 세무·지배구조 5가지](/speaking): 권장 시간 45분; 추천 대상 예비 진출 기업·스타트업·VC. 핵심 내용: ① 법인(자회사)과 지사의 선택: 책임 범위와 영국 과세는 어떻게 달라지나요? / ② 설립 전 지배구조: 이사·주주 구성과 의사결정 권한은 어떻게 정하나요? / ③ 법인세·VAT 등록과 ④ 본사 거래·이전가격: 무엇을 미리 준비해야 하나요? / ⑤ 투자·이익 송금 구조: 배당·이자·사용료와 한영 조세조약 적용 시 확인할 사항은 무엇인가요?
 - [주제 B: 영국 주재원·원격근무자 세금과 한영 이중과세 함정](/speaking): 권장 시간 45분; 추천 대상 주재원·HR 담당자. 핵심 내용: 183일 미만 체류해도 영국 세무 거주자가 될 수 있나요? SRT와 연결고리 테스트 / 한국 급여와 영국 원격근무 소득은 어디에서 과세되나요? 근무지와 거주지의 구분 / 양국에서 과세되는 경우 한영 조세조약과 외국납부세액 공제는 어떻게 검토하나요? / 파견 전 HR이 확인할 PAYE·National Insurance·급여 패키지와 기록 관리 항목은 무엇인가요?
 - [주제 C: 영국 상업용 부동산(SDLT·VAT) 및 기업 인수 시 세무 실사 포인트](/speaking): 권장 시간 60분; 추천 대상 투자·부동산 담당자·자산가. 핵심 내용: 상업용·혼합용 부동산 매입 시 SDLT 구간 세율과 신고 기한은 어떻게 적용되나요? / VAT 부과 여부와 매입 법인 구조는 총 취득 비용과 임대 수익 과세에 어떤 영향을 주나요? / 기업 인수 전 미납 세금·HMRC 조사·VAT·고용세·이전가격 위험을 어떻게 점검하나요? / 실사 결과를 인수 계약의 세무 보장·보상과 인수 후 구조조정에 어떻게 반영하나요?
@@ -55,6 +74,8 @@ The information and calculation results on this site are indicative and for gene
 - [/](/): 공개 페이지.
 - [/about](/about): 공개 페이지.
 - [/contact](/contact): 공개 페이지.
+- [/en](/en): 공개 페이지.
+- [/en/korea-entry-checklist](/en/korea-entry-checklist): 공개 페이지.
 - [/faq](/faq): 공개 페이지.
 - [/insights](/insights): 공개 페이지.
 - [/insights/uk-commercial-property-sdlt](/insights/uk-commercial-property-sdlt): 공개 페이지.

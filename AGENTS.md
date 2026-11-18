@@ -32,3 +32,5 @@ use the editor.
 - Site copy/data lives in src/lib/content.ts and calculator math in src/lib/calc.ts (tested in calc.test.ts) — keeps pages thin and formulas verifiable.
 - Public AI files are static assets in public/; regenerate with `bun scripts/generate-ai-files.ts` after route, content or calculator changes so crawlers can read the same information without JavaScript.
 - Speaking outlines use shared content and client-side clipboard access with a manual-copy fallback; no server or storage is needed.
+- English content uses independent leaf routes with the shared shell selecting its language from the pathname; hreflang pairs only equivalent home introductions, not opposite-direction entry guides.
+- Practice-area slots, confirmation slots and the Korea entry guide use shared content; the shared Article wrapper supplies author details to every local column.

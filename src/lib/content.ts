@@ -3,8 +3,27 @@ export const KOREA_DESK = B + "/services/legal-solutions-for-expanding-internati
 export const PUBLISHED = "2026.11.16";
 export const PUBLISHED_ISO = "2026-11-16";
 export const SITE_URL = "https://euridesk.lovable.app";
-export const ACTIVITY_NOTICE = "주영한국대사관·법무부·KOTRA 및 한영 비즈니스 포럼 강연·자문 활동";
-export const SPEAKER_ACTIVITY = "2026년 12월 3일 주영한국대사관·법무부·KOTRA 주최 한영 세미나 연사 참여 예정";
+export const ACTIVITY_NOTICE = "한영 비즈니스·세무 강연 및 자문 활동";
+export const SPEAKER_ACTIVITY = "2026년 12월 3일 [확인 필요: 행사명 및 주최] 한영 세미나 — 참여 여부 및 세부 일정 확인 필요";
+export const PROFILE_URL = B + "/people/euri-yoon";
+export const PROFILE_SLOTS = ["[확인 후 기재: SRA 등록 번호]", "[공식 직함]", "[전문 분야]"] as const;
+export const PROFILE_SLOTS_EN = ["SRA registration number: [To be confirmed]", "Official title: [To be confirmed]", "Practice areas: [To be confirmed]"] as const;
+export const PRACTICE_AREAS = [
+  { title: "영국 진출 기업 법률", en: "UK business entry", summary: "법인·지점 선택, 설립 및 지배구조 관련 확인 항목", to: "/tools/uk-entry-checklist" },
+  { title: "영국 세무 / 국제조세", en: "UK and international tax", summary: "세무 거주자, 주재원 및 한영 이중과세 관련 확인 항목", to: "/insights/uk-tax-residency-for-korean-expats" },
+  { title: "영국 부동산 법률·세무", en: "UK property law and tax", summary: "부동산 거래 구조, SDLT 및 VAT 관련 확인 항목", to: "/insights/uk-commercial-property-sdlt" },
+  { title: "한영 Cross-border 자문", en: "UK–Korea cross-border matters", summary: "국경 간 투자·거래 및 전문가 협업 관련 확인 항목", to: "/contact" },
+] as const;
+export const KOREA_ENTRY = [
+  ["Business model and market access", "Identify your proposed activities, customers and sector. Confirm whether licences, approvals or foreign-investment restrictions require local review."],
+  ["Entity, branch or liaison office", "Compare the intended activities, liability, governance and registration requirements of potential structures with Korean advisers; do not assume every structure can conduct the same activities."],
+  ["Investment, registration and banking", "Review any applicable foreign-investment or foreign-exchange reporting, company registration and bank onboarding requirements before transferring funds."],
+  ["Tax, VAT and cross-border payments", "Assess corporate tax, VAT, withholding tax, permanent-establishment exposure and transfer pricing. Check treaty eligibility for your circumstances rather than assuming relief applies."],
+  ["People, immigration and payroll", "Review local employment terms, payroll, social insurance and immigration requirements for local hires and overseas secondees."],
+  ["Contracts, intellectual property and data", "Review customer and supplier terms, IP protection and Korean privacy requirements, including any cross-border data transfers."],
+  ["Premises, imports and operations", "Check leases, zoning or permits where relevant, and customs and product requirements for any goods imported into Korea."],
+  ["Local advisers and ongoing compliance", "Identify Korean legal, tax and accounting advisers and map filing responsibilities. Confirm the scope of any Brabners involvement through Korea Desk and formal engagement."],
+] as const;
 export const DISCLAIMER_KO = "본 사이트의 정보와 계산 결과는 일반 참고용이며, Brabners의 공식 수임·선임(Official Engagement) 절차를 거치지 않은 법률·세무 자문이 아닙니다. 개별 사안은 전문가 및 Brabners Korea Desk를 통해 상담하시기 바랍니다.";
 export const DISCLAIMER_EN = "The information and calculation results on this site are indicative and for general reference only. They do not constitute legal or tax advice provided under Brabners’ Official Engagement procedures and should not be relied upon as such. Outcomes depend on individual circumstances; please consult a professional and Brabners Korea Desk before acting. Accessing this site or using its tools does not establish a solicitor–client relationship.";
 
@@ -144,7 +163,16 @@ export function pageHead(title: string, description: string, path: string, scrip
       { property: "og:url", content: new URL(path, SITE_URL).href },
       { name: "twitter:card", content: "summary" },
     ],
-    links: [{ rel: "canonical", href: new URL(path, SITE_URL).href }],
+    links: [
+      { rel: "canonical", href: new URL(path, SITE_URL).href },
+      ...languageAlternates(path).map(([hrefLang, alternatePath]) => ({ rel: "alternate", hrefLang, href: new URL(alternatePath, SITE_URL).href })),
+    ],
     scripts: scripts.map((o) => ({ type: "application/ld+json", children: JSON.stringify(o) })),
   };
+}
+
+export function languageAlternates(path: string): [string, string][] {
+  if (path === "/" || path === "/en") return [["ko", "/"], ["en", "/en"], ["x-default", "/"]];
+  if (path.startsWith("/en/")) return [["en", path]];
+  return [["ko", path]];
 }

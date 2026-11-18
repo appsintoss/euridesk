@@ -1,18 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Wrap, Section, grid, cardLink, btn, btnGhost, Ext } from "@/components/site";
-import { COLUMNS, TOOLS, KOREA_DESK, B, PUBLISHED, ACTIVITY_NOTICE, pageHead } from "@/lib/content";
+import { COLUMNS, TOOLS, KOREA_DESK, B, PUBLISHED, ACTIVITY_NOTICE, PRACTICE_AREAS, pageHead } from "@/lib/content";
 
 export const Route = createFileRoute("/")({
   head: () => pageHead("윤유리 | 영국 변호사 · 한영 국제 법률·세무", "영국 로펌 Brabners의 Solicitor·Tax Partner 윤유리. 한국 기업의 영국 진출, 주재원 세무, 영국 부동산 SDLT, HMRC 대응을 한국어로 안내합니다.", "/"),
   component: Home,
 });
-
-const AREAS = [
-  { t: "영국 진출과 투자", d: "법인 설립, 지점·자회사 선택, 인수합병과 구조조정", to: "/tools/uk-entry-checklist" as const },
-  { t: "국제 세무와 글로벌 모빌리티", d: "주재원, 해외 근무자, 이중과세", to: COLUMNS.residency.to },
-  { t: "부동산과 자산", d: "영국 부동산 투자, SDLT, VAT, 상속·증여", to: COLUMNS.sdlt.to },
-  { t: "HMRC 대응", d: "세무조사와 분쟁, 서신 대응", to: "/faq" as const },
-];
 
 function Home() {
   return (
@@ -38,7 +31,7 @@ function Home() {
       <Wrap>
         <Section title="전문 분야">
           <div className={grid}>
-            {AREAS.map((a) => <Link key={a.t} to={a.to} className={cardLink}><h3 className="mb-1 text-lg font-semibold">{a.t}</h3><p className="text-sm text-muted-foreground">{a.d}</p></Link>)}
+            {PRACTICE_AREAS.map((a) => <Link key={a.title} to={a.to} className={cardLink}><h3 className="mb-1 text-lg font-semibold">{a.title}</h3><p className="text-sm text-muted-foreground">{a.summary}</p><p className="mt-3 text-xs text-muted-foreground">[확인 후 기재: 상세 업무 범위]</p></Link>)}
           </div>
         </Section>
         <Section title="최근 칼럼" lead="영국 세무와 법률 이슈를 한국어로 풀어 씁니다.">

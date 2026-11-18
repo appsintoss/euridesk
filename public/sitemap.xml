@@ -1,16 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://euridesk.lovable.app/</loc></url>
-  <url><loc>https://euridesk.lovable.app/about</loc></url>
-  <url><loc>https://euridesk.lovable.app/contact</loc></url>
-  <url><loc>https://euridesk.lovable.app/faq</loc></url>
-  <url><loc>https://euridesk.lovable.app/insights</loc></url>
-  <url><loc>https://euridesk.lovable.app/insights/uk-commercial-property-sdlt</loc></url>
-  <url><loc>https://euridesk.lovable.app/insights/uk-tax-residency-for-korean-expats</loc></url>
-  <url><loc>https://euridesk.lovable.app/speaking</loc></url>
-  <url><loc>https://euridesk.lovable.app/tools</loc></url>
-  <url><loc>https://euridesk.lovable.app/tools/residency</loc></url>
-  <url><loc>https://euridesk.lovable.app/tools/salary</loc></url>
-  <url><loc>https://euridesk.lovable.app/tools/sdlt</loc></url>
-  <url><loc>https://euridesk.lovable.app/tools/uk-entry-checklist</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://euridesk.lovable.app/</loc><xhtml:link rel="alternate" hreflang="ko" href="https://euridesk.lovable.app/"/><xhtml:link rel="alternate" hreflang="en" href="https://euridesk.lovable.app/en"/><xhtml:link rel="alternate" hreflang="x-default" href="https://euridesk.lovable.app/"/></url>
+  <url><loc>https://euridesk.lovable.app/about</loc><xhtml:link rel="alternate" hreflang="ko" href="https://euridesk.lovable.app/about"/></url>
+  <url><loc>https://euridesk.lovable.app/contact</loc><xhtml:link rel="alternate" hreflang="ko" href="https://euridesk.lovable.app/contact"/></url>
+  <url><loc>https://euridesk.lovable.app/en</loc><xhtml:link rel="alternate" hreflang="ko" href="https://euridesk.lovable.app/"/><xhtml:link rel="alternate" hreflang="en" href="https://euridesk.lovable.app/en"/><xhtml:link rel="alternate" hreflang="x-default" href="https://euridesk.lovable.app/"/></url>
+  <url><loc>https://euridesk.lovable.app/en/korea-entry-checklist</loc><xhtml:link rel="alternate" hreflang="en" href="https://euridesk.lovable.app/en/korea-entry-checklist"/></url>
+  <url><loc>https://euridesk.lovable.app/faq</loc><xhtml:link rel="alternate" hreflang="ko" href="https://euridesk.lovable.app/faq"/></url>
+  <url><loc>https://euridesk.lovable.app/insights</loc><xhtml:link rel="alternate" hreflang="ko" href="https://euridesk.lovable.app/insights"/></url>
+  <url><loc>https://euridesk.lovable.app/insights/uk-commercial-property-sdlt</loc><xhtml:link rel="alternate" hreflang="ko" href="https://euridesk.lovable.app/insights/uk-commercial-property-sdlt"/></url>
+  <url><loc>https://euridesk.lovable.app/insights/uk-tax-residency-for-korean-expats</loc><xhtml:link rel="alternate" hreflang="ko" href="https://euridesk.lovable.app/insights/uk-tax-residency-for-korean-expats"/></url>
+  <url><loc>https://euridesk.lovable.app/speaking</loc><xhtml:link rel="alternate" hreflang="ko" href="https://euridesk.lovable.app/speaking"/></url>
+  <url><loc>https://euridesk.lovable.app/tools</loc><xhtml:link rel="alternate" hreflang="ko" href="https://euridesk.lovable.app/tools"/></url>
+  <url><loc>https://euridesk.lovable.app/tools/residency</loc><xhtml:link rel="alternate" hreflang="ko" href="https://euridesk.lovable.app/tools/residency"/></url>
+  <url><loc>https://euridesk.lovable.app/tools/salary</loc><xhtml:link rel="alternate" hreflang="ko" href="https://euridesk.lovable.app/tools/salary"/></url>
+  <url><loc>https://euridesk.lovable.app/tools/sdlt</loc><xhtml:link rel="alternate" hreflang="ko" href="https://euridesk.lovable.app/tools/sdlt"/></url>
+  <url><loc>https://euridesk.lovable.app/tools/uk-entry-checklist</loc><xhtml:link rel="alternate" hreflang="ko" href="https://euridesk.lovable.app/tools/uk-entry-checklist"/></url>
 </urlset>

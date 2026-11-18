@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -111,8 +112,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const english = useRouterState({ select: (state) => state.location.pathname === "/en" || state.location.pathname.startsWith("/en/") });
   return (
-    <html lang="ko">
+    <html lang={english ? "en" : "ko"}>
       <head>
         <HeadContent />
       </head>
