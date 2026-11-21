@@ -1,0 +1,12 @@
+export type Qid = "q1" | "q2" | "q3" | "q4" | "q5";
+export type OptionId = "A" | "B" | "C" | "D";
+export type Answers = Partial<Record<Qid, OptionId>>;
+export type CompleteAnswers = Record<Qid, OptionId>;
+export type StructureKey = "ltd" | "branch" | "none";
+export type GradeKey = "A" | "B" | "C";
+export type Opt = { id: OptionId; label: string; note: string; points: number; report: string };
+export type Q = { id: Qid; max: number; title: string; helper: string; options: Opt[] };
+export type FlagCode = "F1" | "F2" | "F3" | "F4" | "F5" | "F6";
+export type Flag = { code: FlagCode; cap: boolean; title: string; body: string; action: string; test: (a: CompleteAnswers) => boolean };
+export type Card = { code: string; title: string; body: string; action: string };
+export type ChecklistRow = { id: string; order: number; title: string; done: string };

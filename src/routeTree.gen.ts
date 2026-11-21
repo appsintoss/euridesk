@@ -15,6 +15,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EnRouteImport } from './routes/en'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as SpeakingRouteImport } from './routes/speaking'
+import { Route as UkEntryCheckRouteImport } from './routes/uk-entry-check'
 import { Route as EnIndexRouteImport } from './routes/en.index'
 import { Route as EnKoreaEntryChecklistRouteImport } from './routes/en.korea-entry-checklist'
 import { Route as InsightsIndexRouteImport } from './routes/insights.index'
@@ -54,6 +55,11 @@ const FaqRoute = FaqRouteImport.update({
 const SpeakingRoute = SpeakingRouteImport.update({
   id: '/speaking',
   path: '/speaking',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UkEntryCheckRoute = UkEntryCheckRouteImport.update({
+  id: '/uk-entry-check',
+  path: '/uk-entry-check',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EnIndexRoute = EnIndexRouteImport.update({
@@ -116,6 +122,7 @@ export interface FileRoutesByFullPath {
   '/en': typeof EnRouteWithChildren
   '/faq': typeof FaqRoute
   '/speaking': typeof SpeakingRoute
+  '/uk-entry-check': typeof UkEntryCheckRoute
   '/en/korea-entry-checklist': typeof EnKoreaEntryChecklistRoute
   '/insights/uk-commercial-property-sdlt': typeof InsightsUkCommercialPropertySdltRoute
   '/insights/uk-tax-residency-for-korean-expats': typeof InsightsUkTaxResidencyForKoreanExpatsRoute
@@ -133,6 +140,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/speaking': typeof SpeakingRoute
+  '/uk-entry-check': typeof UkEntryCheckRoute
   '/en/korea-entry-checklist': typeof EnKoreaEntryChecklistRoute
   '/insights/uk-commercial-property-sdlt': typeof InsightsUkCommercialPropertySdltRoute
   '/insights/uk-tax-residency-for-korean-expats': typeof InsightsUkTaxResidencyForKoreanExpatsRoute
@@ -152,6 +160,7 @@ export interface FileRoutesById {
   '/en': typeof EnRouteWithChildren
   '/faq': typeof FaqRoute
   '/speaking': typeof SpeakingRoute
+  '/uk-entry-check': typeof UkEntryCheckRoute
   '/en/korea-entry-checklist': typeof EnKoreaEntryChecklistRoute
   '/insights/uk-commercial-property-sdlt': typeof InsightsUkCommercialPropertySdltRoute
   '/insights/uk-tax-residency-for-korean-expats': typeof InsightsUkTaxResidencyForKoreanExpatsRoute
@@ -172,6 +181,7 @@ export interface FileRouteTypes {
     | '/en'
     | '/faq'
     | '/speaking'
+    | '/uk-entry-check'
     | '/en/korea-entry-checklist'
     | '/insights/uk-commercial-property-sdlt'
     | '/insights/uk-tax-residency-for-korean-expats'
@@ -189,6 +199,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faq'
     | '/speaking'
+    | '/uk-entry-check'
     | '/en/korea-entry-checklist'
     | '/insights/uk-commercial-property-sdlt'
     | '/insights/uk-tax-residency-for-korean-expats'
@@ -207,6 +218,7 @@ export interface FileRouteTypes {
     | '/en'
     | '/faq'
     | '/speaking'
+    | '/uk-entry-check'
     | '/en/korea-entry-checklist'
     | '/insights/uk-commercial-property-sdlt'
     | '/insights/uk-tax-residency-for-korean-expats'
@@ -226,6 +238,7 @@ export interface RootRouteChildren {
   EnRoute: typeof EnRouteWithChildren
   FaqRoute: typeof FaqRoute
   SpeakingRoute: typeof SpeakingRoute
+  UkEntryCheckRoute: typeof UkEntryCheckRoute
   InsightsUkCommercialPropertySdltRoute: typeof InsightsUkCommercialPropertySdltRoute
   InsightsUkTaxResidencyForKoreanExpatsRoute: typeof InsightsUkTaxResidencyForKoreanExpatsRoute
   ToolsResidencyRoute: typeof ToolsResidencyRoute
@@ -278,6 +291,13 @@ declare module '@tanstack/react-router' {
       path: '/speaking'
       fullPath: '/speaking'
       preLoaderRoute: typeof SpeakingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/uk-entry-check': {
+      id: '/uk-entry-check'
+      path: '/uk-entry-check'
+      fullPath: '/uk-entry-check'
+      preLoaderRoute: typeof UkEntryCheckRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/en/': {
@@ -372,6 +392,7 @@ const rootRouteChildren: RootRouteChildren = {
   EnRoute: EnRouteWithChildren,
   FaqRoute: FaqRoute,
   SpeakingRoute: SpeakingRoute,
+  UkEntryCheckRoute: UkEntryCheckRoute,
   InsightsUkCommercialPropertySdltRoute: InsightsUkCommercialPropertySdltRoute,
   InsightsUkTaxResidencyForKoreanExpatsRoute:
     InsightsUkTaxResidencyForKoreanExpatsRoute,

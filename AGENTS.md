@@ -34,3 +34,5 @@ use the editor.
 - Speaking outlines use shared content and client-side clipboard access with a manual-copy fallback; no server or storage is needed.
 - English content uses independent leaf routes with the shared shell selecting its language from the pathname; hreflang pairs only equivalent home introductions, not opposite-direction entry guides.
 - Practice-area slots, confirmation slots and the Korea entry guide use shared content; the shared Article wrapper supplies author details to every local column.
+- The UK-entry diagnostic lives in src/features/uk-entry-check with a TanStack leaf route; isolate its styles and browser-only storage so existing pages and SSR stay unchanged.
+- Diagnostic booking URLs contain summaries but never raw answers or emails; this resolves the brief's conflicting URL-prefill and privacy requirements in favour of data minimisation.
