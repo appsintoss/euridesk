@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { ACTIVITY_NOTICE, COLUMNS, DISCLAIMER_EN, DISCLAIMER_KO, ENTRY, FAQ, KOREA_DESK, KOREA_ENTRY, PRACTICE_AREAS, PROFILE_SLOTS, SITE_URL, SPEAKER_ACTIVITY, SPEAKING_TOPICS, TOOLS, languageAlternates } from "../src/lib/content";
 import { salary, sdltNonResidential } from "../src/lib/calc";
+import { AS_OF_LABEL, QUESTIONS, GRADES, COSTS, FLAG_DISPLAY_ORDER } from "../src/features/uk-entry-check/data";
 
 // Build-time utility only: static public assets require no runtime server.
 const paths = readdirSync("src/routes")
@@ -23,7 +24,7 @@ const markdown = [
   "",
   "> 윤유리(Euri Yoon)는 영국 로펌 Brabners의 Solicitor·Tax Partner로, 한영 국제 비즈니스 법률·세무를 한국어와 영어로 지원합니다.",
   "",
-  "이 사이트는 한국어 중심의 일반 정보 제공 사이트입니다. 계산 도구는 브라우저에서만 실행되며 입력값을 저장하지 않습니다. 칼럼은 Brabners 세무 가이드 초안(Proposed Draft)이며 공식 자문을 대체하지 않습니다. 아래는 자바스크립트 없이 읽을 수 있는 핵심 정보입니다.",
+  "이 사이트는 한국어 중심의 일반 정보 제공 사이트입니다. 계산 도구는 브라우저에서만 실행됩니다. 영국 진출 준비도 진단은 답변과 진행 상황을 이용자의 기기에만 저장합니다. 칼럼은 Brabners 세무 가이드 초안(Proposed Draft)이며 공식 자문을 대체하지 않습니다. 아래는 자바스크립트 없이 읽을 수 있는 핵심 정보입니다.",
   "",
   "## 사이트 소개 · 전문 분야",
   "",
@@ -51,6 +52,15 @@ const markdown = [
   `- [${TOOLS[1].t}](${TOOLS[1].to}): P = max(0, 매매가). SDLT = 2% × max(0, min(P, 250,000) − 150,000) + 5% × max(0, P − 250,000). 실효세율 = SDLT / P × 100(P = 0이면 0%). 예: P = £1,000,000 → SDLT ${money(sdlt.tax)}, 실효세율 ${sdlt.effective.toFixed(2)}%. 잉글랜드·북아일랜드 비주거용 매매 대상; 임대차·감면·주택 포함 거래의 별도 취급 미반영.`,
   `- [${TOOLS[2].t}](${TOOLS[2].to}): 최근 3개 세무연도 중 영국 거주 이력이 있으면 임계값 16일, 없으면 46일. 체류일 ≥ 183일이면 거주자 가능성이 높음; 체류일 < 임계값이면 비거주자 가능성; 나머지는 연결고리 테스트 필요. 예: 과거 거주 이력 없음 + 90일 체류 → 연결고리 테스트 필요; 이력 있음 + 15일 → 비거주자 가능성; 183일 → 거주자 가능성이 높음. SRT 전체와 예외·개인 사정은 미반영하므로 확정 판정이 아님.`,
   `- [${TOOLS[3].t}](${TOOLS[3].to}): 준비 완료 항목 수 / 전체 ${ENTRY.length}개; 미체크 항목을 추가 확인 사항으로 표시. 점검 항목: ${ENTRY.map(([text]) => text).join("; ")}. 예: 5개 완료 → 5 / 8, 나머지 3개 검토 필요. 모든 항목 완료도 법률·세무상 적합성을 보증하지 않음.`,
+  "",
+  "## 영국 진출 준비도 진단",
+  "",
+  `- [영국 진출 준비도 진단](/uk-entry-check): 다섯 문항으로 점수, 추천 법인 형태, 리스크와 실행 체크리스트를 정리합니다. 정보 제공용 진단이며 자문이나 결과 보장이 아닙니다. 기준일 ${AS_OF_LABEL}.`,
+  ...QUESTIONS.map(q => `- ${q.title} 배점: ${q.options.map(o => `${o.id} ${o.points}점`).join(" / ")}.`),
+  `- 점수는 다섯 문항 배점의 합입니다. 75점 이상 ${GRADES.A.name}, 50~74점 ${GRADES.B.name}, 0~49점 ${GRADES.C.name}. 상한 플래그 F1·F2·F4가 있으면 A등급을 B등급으로 제한하며 점수는 유지합니다.`,
+  `- 리스크 표시 순서: ${FLAG_DISPLAY_ORDER.join(" → ")}. 최대 4장, 3장 미만이면 공통 카드로 채웁니다.`,
+  ...COSTS.map(c => `- ${c.item}: ${c.amount}. ${c.kind}. 기준일 ${AS_OF_LABEL}.`),
+  "- 예약 및 개인정보 처리 안내 주소는 확인 중입니다. 결과는 PDF로 저장할 수 있으며 현재 담당자에게 자동 전달되지 않습니다.",
   "",
   "## 자주 묻는 질문",
   "",
