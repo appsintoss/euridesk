@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, Youtube } from "lucide-react";
 import { Wrap, Section, grid, cardLink, btn, btnGhost, Ext } from "@/components/site";
-import { COLUMNS, TOOLS, KOREA_DESK, B, PUBLISHED, ACTIVITY_NOTICE, PRACTICE_AREAS, pageHead } from "@/lib/content";
+import { COLUMNS, TOOLS, KOREA_DESK, B, YOUTUBE, PUBLISHED, ACTIVITY_NOTICE, PRACTICE_AREAS, pageHead } from "@/lib/content";
+import euriPortrait from "@/assets/euri-yoon.webp";
 
 export const Route = createFileRoute("/")({
   head: () => pageHead("윤유리 | 영국 변호사 · 한영 국제 법률·세무", "영국 로펌 Brabners의 Solicitor·Tax Partner 윤유리. 한국 기업의 영국 진출, 주재원 세무, 영국 부동산 SDLT, HMRC 대응을 한국어로 안내합니다.", "/"),
@@ -17,6 +19,7 @@ function Home() {
           <div className="flex flex-wrap gap-2">
             <Link to="/insights" className={btn}>전문 칼럼 보기</Link>
             <Link to="/contact" className={btnGhost}>문의하기</Link>
+            <Ext href={YOUTUBE} className={`${btnGhost} items-center`}><Youtube size={17} aria-hidden="true" /> 유튜브 채널</Ext>
           </div>
         </div>
       </Wrap>
@@ -47,9 +50,42 @@ function Home() {
             {TOOLS.map((t) => <Link key={t.to} to={t.to} className={cardLink}><h3 className="mb-1 text-base font-semibold">{t.t}</h3><p className="text-sm text-muted-foreground">{t.d}</p></Link>)}
           </div>
         </Section>
-        <Section title="Brabners Korea Desk" lead="한국 기업의 영국 진출과 한영 국제 비즈니스를 위한 한국어 지원 창구입니다.">
-          <Ext href={KOREA_DESK} className={btn}>Korea Desk 공식 페이지</Ext>
-        </Section>
+      </Wrap>
+      <Wrap>
+        <section className="py-8">
+          <div className="kd-panel">
+            <svg className="kd-lines" viewBox="0 0 600 420" fill="none" aria-hidden="true">
+              <g stroke="currentColor" strokeWidth="1.1">
+                <path d="M-40 420 C 140 290 400 260 640 60" />
+                <path d="M40 420 C 200 310 450 280 660 90" />
+                <path d="M120 440 C 260 350 500 310 700 140" />
+              </g>
+            </svg>
+            <div className="kd-grid">
+              <div>
+                <p className="kd-eyebrow">Brabners Korea Desk</p>
+                <h2 className="kd-title">한국과 영국을 잇는<br />한국어 지원 창구</h2>
+                <p className="kd-lead">한국 기업·투자자·개인의 영국 진출과, 영국 기업의 한국 진출을 Brabners의 법률·세무·회계 전문성으로 연결합니다.</p>
+                <ul className="kd-points">
+                  <li>20년 이상 한국 기업·투자자 자문 경험</li>
+                  <li>한국어·영어 구사</li>
+                  <li>영국 법률·세무·회계 통합 자문</li>
+                </ul>
+                <Ext href={KOREA_DESK} className="kd-btn">Korea Desk 공식 페이지 <ArrowRight size={15} aria-hidden="true" /></Ext>
+              </div>
+              <div className="kd-stage">
+                <div className="kd-plate" aria-hidden="true" />
+                <figure className="kd-photo">
+                  <img src={euriPortrait} alt="윤유리 변호사 — Brabners Korea Desk" width={760} height={893} loading="lazy" />
+                </figure>
+                <div className="kd-badge">
+                  <span className="kd-badge-dot" aria-hidden="true" />
+                  <span><strong>Euri Yoon</strong><small>Partner · Korea Desk</small></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
       </Wrap>
     </>
   );

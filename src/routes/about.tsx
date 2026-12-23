@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Wrap, Ext } from "@/components/site";
-import { B, PROFILE_SLOTS, pageHead } from "@/lib/content";
+import { B, PROFILE_SLOTS, YOUTUBE, pageHead } from "@/lib/content";
 
 export const Route = createFileRoute("/about")({
   head: () => pageHead("소개 | 윤유리 Solicitor · Brabners Tax Partner", "영국 로펌 Brabners의 세무(Tax) 파트너 윤유리 Solicitor. 칼럼 집필, KOCHAM 강연, 저서 『어번던스 코드』(2026).", "/about"),
@@ -27,7 +27,7 @@ function About() {
           <li><Ext href={B + "/people/euri-yoon"}>Brabners 프로필</Ext></li>
           <li><Ext href="https://uk.linkedin.com/in/euri-yoon-bba2b740">LinkedIn</Ext></li>
           <li><Ext href="https://www.instagram.com/euriyoon/">Instagram</Ext></li>
-          <li><Ext href="https://www.youtube.com/@solicitoreuriyoon9135">YouTube</Ext></li>
+          <li><Ext href={YOUTUBE}>YouTube</Ext></li>
         </ul>
       </article>
     </Wrap>

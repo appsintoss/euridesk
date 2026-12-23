@@ -234,3 +234,57 @@
   .entry-report [class*="mt-"], .entry-report [class*="mb-"] { margin-top: 6pt; margin-bottom: 4pt; }
   .entry-report .space-y-4 > * + * { margin-top: 6pt; }
 }
+
+/* Home — Brabners Korea Desk feature panel */
+.kd-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 1.6rem;
+  padding: 2.1rem 1.35rem 2.4rem;
+  color: #f2f0ea;
+  background:
+    radial-gradient(90% 100% at 100% 0%, oklch(0.44 0.1 265 / 0.75) 0%, transparent 55%),
+    linear-gradient(152deg, oklch(0.3 0.07 265) 0%, oklch(0.2 0.05 265) 55%, oklch(0.15 0.035 265) 100%);
+  box-shadow:
+    0 34px 60px -34px oklch(0.16 0.05 265 / 0.7),
+    inset 0 1px 0 oklch(1 0 0 / 0.1);
+}
+@media (min-width: 768px) {
+  .kd-panel { padding: 2.9rem 2.6rem; border-radius: 1.9rem; }
+}
+.kd-lines { position: absolute; top: -32%; right: -12%; width: 74%; min-width: 320px; color: #f3eee6; opacity: 0.22; pointer-events: none; z-index: 0; }
+.kd-grid { position: relative; z-index: 1; display: grid; gap: 2.4rem; align-items: center; }
+@media (min-width: 860px) {
+  .kd-grid { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 1.2rem; }
+}
+.kd-eyebrow { margin-bottom: 0.6rem; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: oklch(0.84 0.06 85); }
+.kd-title { margin-bottom: 0.75rem; font-size: clamp(1.6rem, 3.6vw, 2.1rem); line-height: 1.28; font-weight: 700; color: #fff; }
+.kd-lead { margin-bottom: 1.05rem; max-width: 31em; font-size: 0.97rem; line-height: 1.65; color: oklch(0.88 0.015 265); }
+.kd-points { display: grid; gap: 0.5rem; margin: 0 0 1.5rem; font-size: 0.9rem; color: oklch(0.87 0.015 265); }
+.kd-points li { display: flex; align-items: flex-start; gap: 0.6rem; }
+.kd-points li::before { content: ""; flex: none; width: 0.36rem; height: 0.36rem; margin-top: 0.58rem; border-radius: 999px; background: oklch(0.84 0.09 85); box-shadow: 0 0 0 4px oklch(0.84 0.09 85 / 0.16); }
+.kd-btn { display: inline-flex; align-items: center; gap: 0.4rem; border-radius: 999px; padding: 0.62rem 1.15rem; font-size: 0.9rem; font-weight: 600; color: oklch(0.23 0.055 265); background: linear-gradient(180deg, #fff 0%, #eae4d6 100%); box-shadow: 0 14px 26px -14px oklch(0 0 0 / 0.8), inset 0 -1px 0 oklch(0 0 0 / 0.14); transition: transform 0.22s ease, box-shadow 0.22s ease; }
+.kd-btn:hover { transform: translateY(-2px); box-shadow: 0 18px 30px -14px oklch(0 0 0 / 0.85), inset 0 -1px 0 oklch(0 0 0 / 0.14); }
+.kd-stage { position: relative; display: flex; justify-content: center; perspective: 1200px; padding: 0.4rem 0 1.9rem; }
+.kd-stage::before { content: ""; position: absolute; inset: 8% 12% 0; background: radial-gradient(circle at 55% 45%, oklch(0.76 0.08 85 / 0.3), transparent 68%); filter: blur(26px); z-index: 0; }
+.kd-plate { position: absolute; top: 0; left: 50%; width: min(74%, 286px); aspect-ratio: 4 / 5; border-radius: 1.15rem; border: 1px solid oklch(1 0 0 / 0.24); background: linear-gradient(155deg, oklch(1 0 0 / 0.14), oklch(1 0 0 / 0.02)); transform: translateX(-34%) translateY(20px) rotate(4deg); z-index: 1; }
+.kd-photo { position: relative; z-index: 2; width: min(74%, 286px); margin: 0; overflow: hidden; border-radius: 1.15rem; background: #141c2f; transform: rotateY(-15deg) rotateX(4deg) rotateZ(1.2deg); transform-style: preserve-3d; transition: transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1); box-shadow: 26px 32px 52px -20px oklch(0.05 0.02 265 / 0.85), 0 0 0 1px oklch(1 0 0 / 0.22), 0 0 0 7px oklch(1 0 0 / 0.05); }
+.kd-panel:hover .kd-photo { transform: rotateY(-4deg) rotateX(1deg) rotateZ(0deg); }
+.kd-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; }
+.kd-badge { position: absolute; z-index: 3; bottom: 0.1rem; left: 50%; transform: translateX(-78%); display: flex; align-items: center; gap: 0.55rem; padding: 0.5rem 0.85rem; border-radius: 0.8rem; background: oklch(1 0 0 / 0.95); color: oklch(0.25 0.06 265); box-shadow: 0 20px 32px -16px oklch(0.05 0.02 265 / 0.8); font-size: 0.78rem; line-height: 1.25; }
+.kd-badge strong { display: block; font-size: 0.82rem; font-weight: 700; }
+.kd-badge small { display: block; font-size: 0.7rem; color: oklch(0.5 0.04 265); }
+.kd-badge-dot { flex: none; width: 0.5rem; height: 0.5rem; border-radius: 999px; background: oklch(0.68 0.13 70); box-shadow: 0 0 0 4px oklch(0.68 0.13 70 / 0.18); }
+@media (max-width: 859px) {
+  .kd-photo { transform: rotateY(-9deg) rotateX(2.5deg); }
+  .kd-panel:hover .kd-photo { transform: rotateY(-3deg) rotateX(1deg); }
+  .kd-badge { transform: translateX(-85%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kd-photo, .kd-btn { transition: none; }
+  .kd-panel:hover .kd-photo { transform: rotateY(-15deg) rotateX(4deg) rotateZ(1.2deg); }
+}
+@media (max-width: 859px) and (prefers-reduced-motion: reduce) {
+  .kd-panel:hover .kd-photo { transform: rotateY(-9deg) rotateX(2.5deg); }
+}
