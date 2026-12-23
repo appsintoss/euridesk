@@ -2,10 +2,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ToolShell, Disclaimer, Cta, btn, field, label } from "@/components/site";
 import { sdltNonResidential, gbp } from "@/lib/calc";
-import { pageHead } from "@/lib/content";
+import { breadcrumbLd, pageHead } from "@/lib/content";
 
 export const Route = createFileRoute("/tools/sdlt")({
-  head: () => pageHead("상업용 부동산 SDLT 계산기 | 잉글랜드·북아일랜드", "영국 비주거용·혼합용 부동산 매매가(£)로 SDLT 세액과 실효세율을 추정합니다. 0% / 2% / 5% 구간 세율 적용.", "/tools/sdlt"),
+  head: () => pageHead("상업용 부동산 SDLT 계산기 | 잉글랜드·북아일랜드", "영국 비주거용·혼합용 부동산 매매가(£)로 SDLT 세액과 실효세율을 추정합니다. 0% / 2% / 5% 구간 세율 적용.", "/tools/sdlt", [breadcrumbLd([["홈", "/"], ["Tools", "/tools"], ["상업용 부동산 SDLT 계산기", "/tools/sdlt"]])]),
   component: Page,
 });
 
@@ -13,7 +13,7 @@ function Page() {
   const [p, setP] = useState("1000000");
   const [r, setR] = useState<ReturnType<typeof sdltNonResidential> | null>(null);
   return (
-    <ToolShell title="상업용 부동산 SDLT 계산기" sub="잉글랜드·북아일랜드 · 비주거용 매매 · 일반 구간 세율" note="임대차, 주택 포함 거래, 감면은 반영하지 않았습니다.">
+    <ToolShell title="상업용 부동산 SDLT 계산기" sub="잉글랜드·북아일랜드 · 비주거용 매매 · 일반 구간 세율" note="임대차, 주택 포함 거래, 감면은 반영하지 않았습니다." related={{ to: "/insights/uk-commercial-property-sdlt", label: "영국 상업용 부동산을 사면 SDLT는 얼마인가요? 세율과 계산 예시" }}>
       <label className={label} htmlFor="p">매매가 (£)</label>
       <input id="p" type="number" min={0} step={10000} value={p} onChange={(e) => setP(e.target.value)} className={field} />
       <button className={`${btn} mt-4`} onClick={() => setR(sdltNonResidential(+p))}>계산하기</button>

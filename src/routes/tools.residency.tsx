@@ -2,16 +2,16 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowLeft, ChevronDown, RotateCcw } from "lucide-react";
 import { Wrap, Ext, Crumb, Disclaimer, btn } from "@/components/site";
-import { KOREA_DESK, pageHead } from "@/lib/content";
+import { KOREA_DESK, breadcrumbLd, pageHead } from "@/lib/content";
 import { PHASE_LABEL, type SrtId, type SrtQuestion } from "@/features/srt/questions";
 import { answerQuestion, nextStep, totalQuestions, type SrtAnswers } from "@/features/srt/logic";
 
 export const Route = createFileRoute("/tools/residency")({
-  head: () => pageHead("영국 세무 거주자 자가진단 (SRT) | 윤유리", "HMRC RDR3의 자동 해외 거주·자동 영국 거주·충분한 유대 관계 테스트를 질문으로 간이 점검합니다. 일반 정보이며 법률·세무 자문이 아닙니다.", "/tools/residency"),
+  head: () => pageHead("영국 세무 거주자 자가진단 (SRT) | 윤유리", "HMRC RDR3의 자동 해외 거주·자동 영국 거주·충분한 유대 관계 테스트를 질문으로 간이 점검합니다. 일반 정보이며 법률·세무 자문이 아닙니다.", "/tools/residency", [breadcrumbLd([["홈", "/"], ["Tools", "/tools"], ["영국 세무 거주자 자가진단 (SRT)", "/tools/residency"]])]),
   component: Page,
 });
 
-function NumberQuestion({ q, initial, onNext }: { q: SrtQuestion; initial?: number; onNext: (n: number) => void }) {
+function NumberQuestion({ q, initial, onNext }: { q: SrtQuestion; initial?: number | undefined; onNext: (n: number) => void }) {
   const [value, setValue] = useState(initial != null ? String(initial) : "");
   const min = q.min ?? 0;
   const max = q.max ?? 366;
@@ -94,7 +94,8 @@ function Page() {
       <div className="py-10">
         <Crumb to="/tools" label="Tools" current="세무 거주자 자가진단" />
         <h1 className="mb-2 text-3xl font-bold">영국 세무 거주자 자가진단</h1>
-        <p className="mb-6 text-muted-foreground">HMRC RDR3의 3단계 테스트(자동 해외 거주 · 자동 영국 거주 · 충분한 유대 관계)를 질문으로 간이 점검합니다.</p>
+        <p className="mb-3 text-muted-foreground">HMRC RDR3의 3단계 테스트(자동 해외 거주 · 자동 영국 거주 · 충분한 유대 관계)를 질문으로 간이 점검합니다.</p>
+        <p className="mb-6 inline-flex items-center gap-1.5 rounded-full bg-soft px-3 py-1 text-xs font-medium text-muted-foreground">입력한 답변은 저장되지 않습니다 · 이 화면에서만 사용</p>
 
         {view === "welcome" && (
           <div className="card p-6">

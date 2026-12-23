@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ToolShell, Disclaimer, Cta, Ext, btn } from "@/components/site";
-import { ENTRY, KOREA_DESK, pageHead } from "@/lib/content";
+import { ENTRY, KOREA_DESK, breadcrumbLd, pageHead } from "@/lib/content";
 
 export const Route = createFileRoute("/tools/uk-entry-checklist")({
-  head: () => pageHead("영국 진출 체크리스트 | 한국 기업 영국 법인 설립 준비", "진출 형태, 법인 설립, 법인세·VAT, 고용, 파견 직원 세무, 이전가격, 조세조약 등 8가지 준비 항목을 점검하세요.", "/tools/uk-entry-checklist"),
+  head: () => pageHead("영국 진출 체크리스트 | 한국 기업 영국 법인 설립 준비", "진출 형태, 법인 설립, 법인세·VAT, 고용, 파견 직원 세무, 이전가격, 조세조약 등 8가지 준비 항목을 점검하세요.", "/tools/uk-entry-checklist", [breadcrumbLd([["홈", "/"], ["Tools", "/tools"], ["영국 진출 체크리스트", "/tools/uk-entry-checklist"]])]),
   component: Page,
 });
 
@@ -13,7 +13,7 @@ function Page() {
   const [shown, setShown] = useState(false);
   const todo = ENTRY.filter((_, i) => !on.includes(i));
   return (
-    <ToolShell title="영국 진출 체크리스트" sub="준비를 마친 항목에 체크하세요">
+    <ToolShell title="영국 진출 체크리스트" sub="준비를 마친 항목에 체크하세요" related={{ to: "/faq", label: "영국 법률·세무 자주 묻는 질문 8가지" }}>
       <div className="space-y-2">
         {ENTRY.map(([t], i) => (
           <label key={t} className="flex cursor-pointer items-start gap-3 rounded-md border p-3 hover:bg-soft">

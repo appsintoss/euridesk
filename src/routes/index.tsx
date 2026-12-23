@@ -1,69 +1,251 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Youtube } from "lucide-react";
-import { Wrap, Section, grid, cardLink, Ext } from "@/components/site";
-import { COLUMNS, TOOLS, KOREA_DESK, B, YOUTUBE, PUBLISHED, ACTIVITY_NOTICE, PRACTICE_AREAS, pageHead } from "@/lib/content";
+import { useEffect, useRef, useState } from "react";
+import { ArrowRight, ArrowUpRight, Building, Building2, ClipboardCheck, Globe2, Home as HomeIcon, Landmark, ListChecks, Wallet, Youtube, type LucideIcon } from "lucide-react";
+import { Wrap, Section, Ext, cardLink } from "@/components/site";
+import { salary, gbp } from "@/lib/calc";
+import { COLUMNS, TOOLS, KOREA_DESK, B, YOUTUBE, PUBLISHED, PRACTICE_AREAS, TRUST_STATS, TRUST_MEDIA, SPEAKER_ACTIVITY, SPEAKING_TOPICS, KOREA_DESK_LD, pageHead, publicPath } from "@/lib/content";
 import euriPortrait from "@/assets/euri-yoon.webp";
 import euriHeroBg from "@/assets/euri-hero-bg.webp";
+import euriHeroBg640 from "@/assets/euri-hero-bg-640.webp";
 
 export const Route = createFileRoute("/")({
-  head: () => pageHead("윤유리 | 영국 변호사 · 한영 국제 법률·세무", "영국 로펌 Brabners의 Solicitor·Tax Partner 윤유리. 한국 기업의 영국 진출, 주재원 세무, 영국 부동산 SDLT, HMRC 대응을 한국어로 안내합니다.", "/"),
+  head: () => pageHead("윤유리 | 영국 변호사 · 한영 국제 법률·세무", "영국 로펌 Brabners의 Solicitor·Tax Partner 윤유리. 한국 기업의 영국 진출, 주재원 세무, 영국 부동산 SDLT, HMRC 대응을 한국어로 안내합니다.", "/", [KOREA_DESK_LD]),
   component: Home,
 });
 
+const PRACTICE_ICONS: Record<(typeof PRACTICE_AREAS)[number]["icon"], LucideIcon> = {
+  building: Building2,
+  tax: Landmark,
+  property: HomeIcon,
+  globe: Globe2,
+};
+
+const TOOL_ICONS: Record<(typeof TOOLS)[number]["icon"], LucideIcon> = {
+  salary: Wallet,
+  sdlt: Building,
+  residency: ClipboardCheck,
+  checklist: ListChecks,
+};
+
+function CountUp({ value, suffix }: { value: number; suffix: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+      el.textContent = String(value);
+      return;
+    }
+    el.textContent = "0";
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        io.unobserve(entry.target);
+        const start = performance.now();
+        const duration = 900;
+        const tick = (now: number) => {
+          const p = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = String(Math.round(eased * value));
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+    }, { threshold: 0.4 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [value]);
+  return <span className="stat-num"><span ref={ref}>{value}</span><small>{suffix}</small></span>;
+}
+
+function MiniSalary() {
+  const [gross, setGross] = useState(60000);
+  const r = salary(gross);
+  return (
+    <div className="card mb-4 p-5 md:p-6">
+      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between md:gap-8">
+        <div className="flex-1">
+          <label htmlFor="mini-gross" className="text-sm font-semibold">
+            세전 연봉 <span className="ml-1 text-primary">£{gross.toLocaleString("en-GB")}</span>
+          </label>
+          <input
+            id="mini-gross"
+            type="range"
+            min={20000}
+            max={200000}
+            step={1000}
+            value={gross}
+            onChange={(e) => setGross(Number(e.target.value))}
+            aria-valuetext={`${gross.toLocaleString("en-GB")}파운드`}
+            className="mt-2 w-full accent-[var(--navy-700)]"
+          />
+          <div className="flex justify-between text-xs text-muted-foreground"><span>£20k</span><span>£200k</span></div>
+        </div>
+        <div className="md:w-64 md:text-right">
+          <p className="text-xs text-muted-foreground">2026/27 연 실수령액(추정)</p>
+          <p className="font-serif text-3xl font-bold text-primary">{gbp(r.net)}</p>
+          <p className="text-xs text-muted-foreground">월 약 {gbp(r.monthly)} · 소득세+NI {gbp(r.tax + r.ni)}</p>
+          <Link to="/tools/salary" className="more mt-2 md:justify-end">자세히 계산하기 <ArrowRight size={15} className="arrow" aria-hidden="true" /></Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Home() {
+  const featured = COLUMNS.residency;
+  const second = COLUMNS.sdlt;
   return (
     <>
-      <section className="hero-bleed">
-        <img id="heroBg" className="hero-bg" src={euriHeroBg} alt="" aria-hidden="true" width={1276} height={1233} />
+      <section id="hero" className="hero-bleed">
+        <img
+          id="heroBg"
+          className="hero-bg"
+          src={euriHeroBg}
+          srcSet={`${euriHeroBg640} 640w, ${euriHeroBg} 1276w`}
+          sizes="100vw"
+          alt=""
+          aria-hidden="true"
+          width={1276}
+          height={1233}
+          fetchPriority="high"
+          decoding="async"
+        />
         <div className="hero-veil" aria-hidden="true" />
-        <div className="hero-content mx-auto w-full max-w-5xl px-5">
+        <div className="hero-content mx-auto w-full max-w-[1120px] px-5">
           <p className="hero-eyebrow">Brabners · Solicitor · Korea Desk</p>
-          <h1 className="hero-title">Connecting Korea and the UK.<br />Enabling International Business.</h1>
-          <p className="hero-lead">한국과 영국을 잇는 법률·세무 전문성으로 기업과 개인의 국경 간 비즈니스를 지원하는 영국 변호사 윤유리입니다.</p>
+          <h1 className="hero-title">한국과 영국을 잇는<br />법률·세무 파트너</h1>
+          <p className="hero-sub" lang="en">Connecting Korea and the UK. Enabling International Business.</p>
+          <p className="hero-lead">법률·세무·회계를 함께 보는 관점으로, 기업과 개인의 국경 간 비즈니스를 지원하는 영국 변호사 윤유리입니다.</p>
           <div className="hero-actions">
-            <Link to="/insights" className="hero-btn hero-btn-primary">전문 칼럼 보기</Link>
-            <Ext href={YOUTUBE} className="hero-btn hero-btn-ghost"><Youtube size={15} aria-hidden="true" /> 유튜브 채널</Ext>
-            <Link to="/contact" className="hero-btn hero-btn-ghost">문의하기</Link>
+            <Link to="/contact" className="hero-btn hero-btn-primary">문의하기 <ArrowRight size={17} aria-hidden="true" /></Link>
+            <Link to="/insights" className="hero-link">전문 칼럼 보기 <ArrowRight size={15} aria-hidden="true" /></Link>
+            <Ext href={YOUTUBE} className="hero-link"><Youtube size={16} aria-hidden="true" /> 유튜브 채널</Ext>
           </div>
         </div>
       </section>
-      <div className="border-y bg-card">
+
+      <section className="trust-band" aria-labelledby="trust-title">
         <Wrap>
-          <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 py-4 text-sm">
-            <p>{ACTIVITY_NOTICE}</p>
-            <Link to="/speaking" className="shrink-0 font-medium underline underline-offset-4">강연 주제 보기 →</Link>
+          <div className="trust-inner">
+            <p className="eyebrow mb-5">Trust &amp; Experience</p>
+            <h2 id="trust-title" className="sr-only">신뢰 요소</h2>
+            <div className="trust-stats">
+              {TRUST_STATS.map((stat) => (
+                <div key={stat.label}>
+                  <CountUp value={stat.value} suffix={stat.suffix} />
+                  <p className="stat-label">{stat.label}</p>
+                  <p className="stat-note">{stat.note}</p>
+                </div>
+              ))}
+            </div>
+            <div className="trust-media" aria-label="기관·매체">
+              <span className="text-xs tracking-[0.22em] text-muted-foreground">기관·매체</span>
+              {TRUST_MEDIA.map((name) => <span key={name}>{name}</span>)}
+            </div>
+            <div className="speaking-box">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">Speaking</p>
+                <p className="mt-1 text-[15px] font-medium">{SPEAKER_ACTIVITY}</p>
+                <p className="mt-0.5 text-sm text-muted-foreground">{SPEAKING_TOPICS.map((topic) => topic.title).join(" · ")}</p>
+              </div>
+              <Link to="/speaking" className="inline-flex min-h-11 shrink-0 items-center gap-1 text-[15px] font-semibold text-primary underline underline-offset-4">
+                강연 주제 보기 <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </Wrap>
-      </div>
+      </section>
+
       <Wrap>
-        <div data-reveal>
-          <Section title="전문 분야">
-            <div className={grid}>
-              {PRACTICE_AREAS.map((a) => <Link key={a.title} to={a.to} className={cardLink}><h3 className="mb-1 text-lg font-semibold">{a.title}</h3><p className="text-sm text-muted-foreground">{a.summary}</p><p className="mt-3 text-xs text-muted-foreground">[확인 후 기재: 상세 업무 범위]</p></Link>)}
+        <div className="reveal" data-reveal>
+          <Section eyebrow="Practice Areas" title="전문 분야" lead="영국 진출부터 세무, 부동산, 국경 간 자문까지. 각 분야의 확인 항목을 정리했습니다.">
+            <div className="grid gap-4 sm:grid-cols-2">
+              {PRACTICE_AREAS.map((a) => {
+                const Icon = PRACTICE_ICONS[a.icon];
+                return (
+                  <Link key={a.title} to={a.to} className={`${cardLink} practice-tile`}>
+                    <span className="practice-icon" aria-hidden="true"><Icon size={22} strokeWidth={1.7} /></span>
+                    <h3 className="mb-1 text-lg font-semibold">{a.title}</h3>
+                    <p className="text-sm text-muted-foreground">{a.summary}</p>
+                    <span className="more">자세히 <ArrowRight size={15} className="arrow" aria-hidden="true" /></span>
+                  </Link>
+                );
+              })}
             </div>
           </Section>
         </div>
-        <div data-reveal>
-          <Section title="최근 칼럼" lead="영국 세무와 법률 이슈를 한국어로 풀어 씁니다.">
-            <div className="grid gap-3.5 md:grid-cols-3">
-              {[COLUMNS.residency, COLUMNS.sdlt].map((c) => (
-                <Link key={c.to} to={c.to} className={cardLink}><div className="mb-1 text-xs text-muted-foreground">{c.s} · {PUBLISHED}</div><h3 className="mb-1 text-base font-semibold">{c.t}</h3><p className="text-sm text-muted-foreground">{c.ans.slice(0, 80)}…</p></Link>
-              ))}
-              <Ext href={B + "/insights/corporate/cross-border-executive-appointments-key-uk-tax-corporate-considerations"} className={cardLink}><div className="mb-1 text-xs text-muted-foreground">Brabners · 2026.3.16</div><h3 className="mb-1 text-base font-semibold">Cross-Border Executive Appointments</h3><p className="text-sm text-muted-foreground">국제 임원 선임 시 영국 세무·기업법 고려사항</p></Ext>
+
+        <div className="reveal" data-reveal>
+          <Section eyebrow="Insights" title="최근 칼럼" lead="영국 세무와 법률 이슈를 한국어로 풀어 씁니다.">
+            <Link to={featured.to} className={`${cardLink} featured-card overflow-hidden p-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`}>
+              <div className="grid md:grid-cols-[1.05fr_1fr]">
+                <div className="aspect-[16/9] overflow-hidden bg-soft md:aspect-auto md:h-full">
+                  <img src={publicPath(featured.og)} alt="" loading="lazy" width={1200} height={630} className="h-full w-full object-cover" />
+                </div>
+                <div className="flex flex-col p-5 md:p-7">
+                  <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                    <span className={`chip chip-${featured.tone}`}>{featured.chip}</span>
+                    <time dateTime="2026-11-16">{PUBLISHED}</time>
+                  </div>
+                  <h3 className="mb-2 text-xl font-bold leading-snug md:text-2xl">{featured.t}</h3>
+                  <p className="text-sm text-muted-foreground md:text-[15px]">{featured.summary}</p>
+                  <span className="more mt-4">읽어보기 <ArrowRight size={15} className="arrow" aria-hidden="true" /></span>
+                </div>
+              </div>
+            </Link>
+            <div className="mt-4 grid gap-4 md:grid-cols-2">
+              <Link to={second.to} className={cardLink}>
+                <div className="mb-3 aspect-[16/9] overflow-hidden rounded-xl bg-soft">
+                  <img src={publicPath(second.og)} alt="" loading="lazy" width={1200} height={630} className="h-full w-full object-cover" />
+                </div>
+                <div className="mb-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                  <span className={`chip chip-${second.tone}`}>{second.chip}</span>
+                  <time dateTime="2026-11-16">{PUBLISHED}</time>
+                </div>
+                <h3 className="mb-1 text-base font-semibold">{second.t}</h3>
+                <p className="text-sm text-muted-foreground">{second.summary}</p>
+                <span className="more mt-3">읽어보기 <ArrowRight size={15} className="arrow" aria-hidden="true" /></span>
+              </Link>
+              <Ext href={B + "/insights/corporate/cross-border-executive-appointments-key-uk-tax-corporate-considerations"} className={cardLink}>
+                <div className="mb-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                  <span className="chip chip-soft">Brabners</span>
+                  <time>2026.3.16</time>
+                </div>
+                <h3 className="mb-1 text-base font-semibold">Cross-Border Executive Appointments</h3>
+                <p className="text-sm text-muted-foreground">국제 임원 선임 시 영국 세무·기업법 고려사항</p>
+                <span className="more mt-3">Brabners 원문 <ArrowUpRight size={15} className="arrow" aria-hidden="true" /></span>
+              </Ext>
             </div>
           </Section>
         </div>
-        <div data-reveal>
-          <Section title="직접 계산해 보세요">
-            <div className={grid}>
-              {TOOLS.map((t) => <Link key={t.to} to={t.to} className={cardLink}><h3 className="mb-1 text-base font-semibold">{t.t}</h3><p className="text-sm text-muted-foreground">{t.d}</p></Link>)}
+
+        <div className="reveal" data-reveal>
+          <Section eyebrow="Tools" title="직접 계산해 보세요" lead="입력값은 브라우저에서만 사용하며 저장되지 않습니다.">
+            <MiniSalary />
+            <div className="grid gap-4 sm:grid-cols-2">
+              {TOOLS.map((t) => {
+                const Icon = TOOL_ICONS[t.icon];
+                return (
+                  <Link key={t.to} to={t.to} className={`${cardLink} p-5`}>
+                    <div className="mb-3 flex items-center justify-between gap-3">
+                      <span className="practice-icon mb-0" aria-hidden="true"><Icon size={22} strokeWidth={1.7} /></span>
+                      <span className="chip chip-soft">{t.time}</span>
+                    </div>
+                    <h3 className="mb-1 text-base font-semibold">{t.t}</h3>
+                    <p className="text-sm text-muted-foreground">{t.d}</p>
+                    <span className="more mt-4">{t.action} <ArrowRight size={15} className="arrow" aria-hidden="true" /></span>
+                  </Link>
+                );
+              })}
             </div>
           </Section>
         </div>
       </Wrap>
+
       <Wrap>
-        <div data-reveal>
-          <section className="py-8">
+        <div className="reveal" data-reveal>
+          <section className="py-8 md:py-12">
             <div className="kd-panel">
               <svg className="kd-lines" viewBox="0 0 600 420" fill="none" aria-hidden="true">
                 <g stroke="currentColor" strokeWidth="1.1">

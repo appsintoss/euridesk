@@ -2,22 +2,38 @@ export const B = "https://www.brabners.com";
 export const KOREA_DESK = B + "/services/legal-solutions-for-expanding-international-businesses/korea-desk";
 export const PUBLISHED = "2026.11.16";
 export const PUBLISHED_ISO = "2026-11-16";
-export const SITE_URL = "https://appsintoss.github.io/euridesk";
+const ENV_SITE_URL =
+  (typeof import.meta !== "undefined" && (import.meta as unknown as { env?: Record<string, string | undefined> }).env?.["VITE_SITE_URL"]) ||
+  (typeof process !== "undefined" ? process.env?.["SITE_URL"] : undefined) ||
+  "";
+export const SITE_URL = (ENV_SITE_URL || "https://appsintoss.github.io/euridesk").replace(/\/+$/, "");
 export const siteUrl = (path: string) => {
   const p = path.startsWith("/") ? path : `/${path}`;
   return SITE_URL + (p.endsWith("/") ? p : `${p}/`);
 };
+export const assetUrl = (path: string) => `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
+/** public/ 정적 파일을 하위 경로(base) 기준으로 참조한다. */
+export const publicPath = (path: string) => {
+  const base = (typeof import.meta !== "undefined" && (import.meta as unknown as { env?: Record<string, string | undefined> }).env?.["BASE_URL"]) || "/";
+  return `${base.replace(/\/+$/, "")}/${path.replace(/^\/+/, "")}`;
+};
+export const OG_DEFAULT = "/og/default.jpg";
+export const OG_WIDTH = 1200;
+export const OG_HEIGHT = 630;
+export const OG_DEFAULT_ALT_KO = "윤유리 · 영국 변호사 · Brabners Korea Desk";
+export const OG_DEFAULT_ALT_EN = "Euri Yoon · UK Solicitor · Brabners Korea Desk";
 export const ACTIVITY_NOTICE = "한영 비즈니스·세무 강연 및 자문 활동";
 export const SPEAKER_ACTIVITY = "2026년 12월 3일 한영 세미나에서 강연 — 강연 뒤 상담 문의가 이어졌습니다";
 export const PROFILE_URL = B + "/people/euri-yoon";
 export const YOUTUBE = "https://www.youtube.com/@solicitoreuriyoon9135";
-export const PROFILE_SLOTS = ["[확인 후 기재: SRA 등록 번호]", "[공식 직함]", "[전문 분야]"] as const;
-export const PROFILE_SLOTS_EN = ["SRA registration number: [To be confirmed]", "Official title: [To be confirmed]", "Practice areas: [To be confirmed]"] as const;
+// 값이 확인되기 전까지는 빈 값으로 두고, 렌더링하지 않는다(수정 지시서 P0-1).
+export const PROFILE_SLOTS: string[] = [];
+export const PROFILE_SLOTS_EN: string[] = [];
 export const PRACTICE_AREAS = [
-  { title: "영국 진출 기업 법률", en: "UK business entry", summary: "법인·지점 선택, 설립 및 지배구조 관련 확인 항목", to: "/tools/uk-entry-checklist" },
-  { title: "영국 세무 / 국제조세", en: "UK and international tax", summary: "세무 거주자, 주재원 및 한영 이중과세 관련 확인 항목", to: "/insights/uk-tax-residency-for-korean-expats" },
-  { title: "영국 부동산 법률·세무", en: "UK property law and tax", summary: "부동산 거래 구조, SDLT 및 VAT 관련 확인 항목", to: "/insights/uk-commercial-property-sdlt" },
-  { title: "한영 Cross-border 자문", en: "UK–Korea cross-border matters", summary: "국경 간 투자·거래 및 전문가 협업 관련 확인 항목", to: "/contact" },
+  { icon: "building", title: "영국 진출 기업 법률", en: "UK business entry", summary: "법인·지점 선택, 설립 및 지배구조 관련 확인 항목", to: "/tools/uk-entry-checklist" },
+  { icon: "tax", title: "영국 세무 / 국제조세", en: "UK and international tax", summary: "세무 거주자, 주재원 및 한영 이중과세 관련 확인 항목", to: "/insights/uk-tax-residency-for-korean-expats" },
+  { icon: "property", title: "영국 부동산 법률·세무", en: "UK property law and tax", summary: "부동산 거래 구조, SDLT 및 VAT 관련 확인 항목", to: "/insights/uk-commercial-property-sdlt" },
+  { icon: "globe", title: "한영 Cross-border 자문", en: "UK–Korea cross-border matters", summary: "국경 간 투자·거래 및 전문가 협업 관련 확인 항목", to: "/contact" },
 ] as const;
 export const KOREA_ENTRY = [
   ["Business model and market access", "Identify your proposed activities, customers and sector. Confirm whether licences, approvals or foreign-investment restrictions require local review."],
@@ -93,10 +109,10 @@ export const ENTRY: [string, string][] = [
 ];
 
 export const TOOLS = [
-  { to: "/tools/salary", t: "영국 급여 실수령액 계산기", d: "연봉에서 소득세와 NI를 뺀 대략적인 실수령액" },
-  { to: "/tools/sdlt", t: "상업용 부동산 SDLT 계산기", d: "매매가 기준 SDLT 세액 추정" },
-  { to: "/tools/residency", t: "영국 세무 거주자 자가진단 (SRT)", d: "자동 해외 거주·자동 영국 거주·유대 관계 3단계 점검" },
-  { to: "/tools/uk-entry-checklist", t: "영국 진출 체크리스트", d: "준비 항목 점검과 추가 확인 사항" },
+  { to: "/tools/salary", icon: "salary", t: "영국 급여 실수령액 계산기", d: "연봉에서 소득세와 NI를 뺀 대략적인 실수령액", time: "약 1분", action: "계산하기", detail: "세전 연봉만 넣으면 2026/27 소득세, National Insurance, Personal Allowance를 반영한 연·월 실수령액을 추정합니다.", related: "/insights/uk-tax-residency-for-korean-expats", relatedLabel: "영국 주재원 세무 거주자 판단 기준" },
+  { to: "/tools/sdlt", icon: "sdlt", t: "상업용 부동산 SDLT 계산기", d: "매매가 기준 SDLT 세액 추정", time: "약 1분", action: "계산하기", detail: "매매가(£)로 잉글랜드·북아일랜드 비주거용 부동산 SDLT 세액과 실효세율을 추정합니다.", related: "/insights/uk-commercial-property-sdlt", relatedLabel: "영국 상업용 부동산 SDLT 세율과 계산 예시" },
+  { to: "/tools/residency", icon: "residency", t: "영국 세무 거주자 자가진단 (SRT)", d: "자동 해외 거주·자동 영국 거주·유대 관계 3단계 점검", time: "약 3분", action: "진단하기", detail: "HMRC RDR3의 3단계 테스트를 질문으로 간이 점검합니다. 답변은 브라우저에서만 사용하며 저장하지 않습니다.", related: "/insights/uk-tax-residency-for-korean-expats", relatedLabel: "영국 주재원 세무 거주자 판단 기준" },
+  { to: "/tools/uk-entry-checklist", icon: "checklist", t: "영국 진출 체크리스트", d: "준비 항목 점검과 추가 확인 사항", time: "약 2분", action: "점검하기", detail: "진출 형태, 법인 설립, 법인세·VAT, 고용, 파견 직원 세무 등 8개 항목을 점검하고 남은 확인 사항을 정리합니다.", related: "/faq", relatedLabel: "자주 묻는 질문" },
 ] as const;
 
 export const COLUMNS = {
@@ -104,6 +120,10 @@ export const COLUMNS = {
     to: "/insights/uk-tax-residency-for-korean-expats" as const,
     t: "영국 주재원은 영국에서 세금을 내야 하나요? 세무 거주자 판단 기준",
     s: "주재원 · 글로벌 모빌리티",
+    chip: "주재원 · 글로벌 모빌리티",
+    tone: "navy",
+    og: "/og/residency.jpg",
+    summary: "SRT 3단계와 183일 기준, 연결고리 테스트까지 한국 주재원의 영국 세무 거주자 판단을 정리했습니다.",
     desc: "영국 Statutory Residence Test(SRT) 3단계와 183일 기준, 한영 조세조약까지 한국 주재원의 영국 세무 거주자 판단을 정리했습니다.",
     ans: "영국 세금은 먼저 “영국 세무 거주자인가”로 갈립니다. 영국은 Statutory Residence Test(SRT)라는 3단계 기준으로 판단하며, 한 세무연도(4월 6일~다음 해 4월 5일) 동안 영국에 183일 이상 머물면 원칙적으로 거주자로 봅니다. 그보다 짧게 머물러도 가족, 주거, 근무 등의 연결고리에 따라 거주자가 될 수 있습니다.",
     ap: "적용 기준: 2026/27 세무연도 · 영국 세법 기준",
@@ -121,6 +141,10 @@ export const COLUMNS = {
     to: "/insights/uk-commercial-property-sdlt" as const,
     t: "영국 상업용 부동산을 사면 SDLT는 얼마인가요? 세율과 계산 예시",
     s: "부동산 · 세금",
+    chip: "부동산 · 세금",
+    tone: "gold",
+    og: "/og/sdlt.jpg",
+    summary: "잉글랜드·북아일랜드 상업용 부동산 SDLT 세율(0%/2%/5%)과 £1,000,000 매입 계산 예시.",
     desc: "잉글랜드·북아일랜드 상업용 부동산 SDLT 세율(0%/2%/5%)과 £1,000,000 매입 계산 예시, 한국 투자자 확인 사항.",
     ans: "잉글랜드와 북아일랜드에서 상업용(비주거용·혼합용) 부동산을 사면 Stamp Duty Land Tax(SDLT)가 구간별로 부과됩니다. 현재 세율은 15만 파운드까지 0%, 15만 파운드 초과~25만 파운드 2%, 25만 파운드 초과분 5%이며, 각 구간 금액에 해당 세율을 적용합니다. 취득일(완료일)부터 14일 안에 신고·납부합니다.",
     ap: "적용 기준: 2026/27 · 잉글랜드·북아일랜드 · 비주거용 부동산 매매",
@@ -142,14 +166,49 @@ export const BRABNERS_POSTS = [
   ["Autumn Budget 2025: What International Businesses Need to Know", "2026.3.2", "/insights/corporate/autumn-budget-2025-what-international-businesses-need-to-know-about-uk-tax-changes"],
 ];
 
+export const PERSON_ID = assetUrl("/#person");
 export const PERSON_LD = {
   "@type": "Person",
+  "@id": PERSON_ID,
   name: "Euri Yoon",
   alternateName: "윤유리",
+  url: siteUrl("/"),
+  image: assetUrl("/og/profile.jpg"),
   jobTitle: "Solicitor, Tax Partner",
+  knowsLanguage: ["ko", "en"],
+  knowsAbout: ["UK tax", "Statutory Residence Test", "SDLT", "UK market entry", "Korea–UK double taxation", "UK corporate tax"],
   worksFor: { "@type": "Organization", name: "Brabners", url: B },
   sameAs: [B + "/people/euri-yoon", "https://uk.linkedin.com/in/euri-yoon-bba2b740", "https://www.instagram.com/euriyoon/", "https://www.youtube.com/@solicitoreuriyoon9135"],
 };
+
+// Brabners Korea Desk 공식 페이지(brabners.com)에 게시된 값만 사용한다.
+export const KOREA_DESK_LD = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": assetUrl("/#korea-desk"),
+  name: "Brabners Korea Desk",
+  url: KOREA_DESK,
+  parentOrganization: { "@type": "Organization", name: "Brabners", url: B },
+  areaServed: [{ "@type": "Country", name: "United Kingdom" }, { "@type": "Country", name: "South Korea" }],
+  availableLanguage: ["Korean", "English"],
+  telephone: "+44 333 004 4488",
+  email: "hello@brabners.com",
+  sameAs: [KOREA_DESK, B + "/people/euri-yoon"],
+};
+
+export const breadcrumbLd = (items: [string, string][]) => ({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: items.map(([name, path], index) => ({ "@type": "ListItem", position: index + 1, name, item: siteUrl(path) })),
+});
+
+/** 사실 확인이 필요한 수치·기관·강연 정보. 사이트와 Brabners 공식 Korea Desk 페이지에 있는 값만 둔다. */
+export const TRUST_STATS = [
+  { value: 20, suffix: "+년", label: "한국 기업·투자자 자문 경험", note: "Brabners Korea Desk 공식 페이지 기준" },
+  { value: 4, suffix: "개", label: "무료 계산·점검 도구", note: "브라우저에서만 계산" },
+  { value: 3, suffix: "개", label: "기관·VC·기업 강연 주제", note: "주제 A·B·C" },
+] as const;
+export const TRUST_MEDIA = ["KOCHAM", "Korea Weekly", "Brabners"] as const;
 
 export const faqLd = (f: QA[]) => ({
   "@context": "https://schema.org",
@@ -157,16 +216,36 @@ export const faqLd = (f: QA[]) => ({
   mainEntity: f.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
 });
 
-export function pageHead(title: string, description: string, path: string, scripts: object[] = []) {
+export function pageHead(
+  title: string,
+  description: string,
+  path: string,
+  scripts: object[] = [],
+  opts: { image?: string; imageAlt?: string; type?: "website" | "article"; locale?: string } = {},
+) {
+  const isEnglish = path === "/en" || path.startsWith("/en/");
+  const image = assetUrl(opts.image ?? OG_DEFAULT);
+  const imageAlt = opts.imageAlt ?? (isEnglish ? OG_DEFAULT_ALT_EN : OG_DEFAULT_ALT_KO);
+  const locale = opts.locale ?? (isEnglish ? "en_GB" : "ko_KR");
   return {
     meta: [
       { title },
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
+      { property: "og:type", content: opts.type ?? "website" },
       { property: "og:url", content: siteUrl(path) },
-      { name: "twitter:card", content: "summary" },
+      { property: "og:image", content: image },
+      { property: "og:image:width", content: String(OG_WIDTH) },
+      { property: "og:image:height", content: String(OG_HEIGHT) },
+      { property: "og:image:alt", content: imageAlt },
+      { property: "og:locale", content: locale },
+      { property: "og:locale:alternate", content: isEnglish ? "ko_KR" : "en_GB" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
+      { name: "twitter:image", content: image },
+      { name: "twitter:image:alt", content: imageAlt },
     ],
     links: [
       { rel: "canonical", href: siteUrl(path) },

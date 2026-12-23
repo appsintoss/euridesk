@@ -12,7 +12,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { Header, Footer, SiteEffects } from "../components/site";
+import { Header, Footer, SiteEffects, StickyCta } from "../components/site";
 import { PERSON_LD } from "../lib/content";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -89,17 +89,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "author", content: "Euri Yoon" },
       { property: "og:site_name", content: "Euri Yoon · Solicitor" },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: `${import.meta.env.BASE_URL}favicon.ico`, type: "image/x-icon" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      { rel: "preconnect", href: "https://cdn.jsdelivr.net", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" },
+      { rel: "stylesheet", href: "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" },
     ],
     scripts: [
       { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", ...PERSON_LD }) },
@@ -135,6 +136,7 @@ function RootComponent() {
       <Header />
       <main className="min-h-[60vh]"><Outlet /></main>
       <Footer />
+      <StickyCta />
       <SiteEffects />
     </QueryClientProvider>
   );

@@ -2,10 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { ToolShell, Disclaimer, Cta, btn, field, label } from "@/components/site";
 import { salary, gbp } from "@/lib/calc";
-import { pageHead } from "@/lib/content";
+import { breadcrumbLd, pageHead } from "@/lib/content";
 
 export const Route = createFileRoute("/tools/salary")({
-  head: () => pageHead("영국 급여 실수령액 계산기 (2026/27) | 윤유리", "세전 연봉(£)을 넣으면 2026/27 영국 소득세, National Insurance, Personal Allowance를 반영한 실수령액을 추정합니다.", "/tools/salary"),
+  head: () => pageHead("영국 급여 실수령액 계산기 (2026/27) | 윤유리", "세전 연봉(£)을 넣으면 2026/27 영국 소득세, National Insurance, Personal Allowance를 반영한 실수령액을 추정합니다.", "/tools/salary", [breadcrumbLd([["홈", "/"], ["Tools", "/tools"], ["영국 급여 실수령액 계산기", "/tools/salary"]])]),
   component: Page,
 });
 
@@ -13,7 +13,7 @@ function Page() {
   const [g, setG] = useState("60000");
   const [r, setR] = useState<ReturnType<typeof salary> | null>(null);
   return (
-    <ToolShell title="영국 급여 실수령액 계산기" sub="2026/27 세무연도 · 잉글랜드·웨일스·북아일랜드 · 연봉 기준" note="연금 공제, 학자금 대출, 세금 코드, 스코틀랜드 세율은 반영하지 않았습니다.">
+    <ToolShell title="영국 급여 실수령액 계산기" sub="2026/27 세무연도 · 잉글랜드·웨일스·북아일랜드 · 연봉 기준" note="연금 공제, 학자금 대출, 세금 코드, 스코틀랜드 세율은 반영하지 않았습니다." related={{ to: "/insights/uk-tax-residency-for-korean-expats", label: "영국 주재원은 영국에서 세금을 내야 하나요? 세무 거주자 판단 기준" }}>
       <label className={label} htmlFor="g">세전 연봉 (£)</label>
       <input id="g" type="number" min={0} step={1000} value={g} onChange={(e) => setG(e.target.value)} className={field} />
       <button className={`${btn} mt-4`} onClick={() => setR(salary(+g))}>계산하기</button>

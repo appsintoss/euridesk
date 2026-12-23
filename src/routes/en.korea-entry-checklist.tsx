@@ -18,7 +18,7 @@ function KoreaEntryGuide() {
         <ol className="divide-y border-y">
           {KOREA_ENTRY.map(([title, detail], index) => <li key={title} className="py-6"><h2 className="mb-2 text-xl font-bold">{index + 1}. {title}</h2><p className="text-muted-foreground">{detail}</p></li>)}
         </ol>
-        <p className="mt-5 text-sm text-muted-foreground">Applicable thresholds, deadlines, fees and sector-specific requirements: [To be confirmed] by qualified local advisers for the proposed activities.</p>
+        <p className="mt-5 text-sm text-muted-foreground">Applicable thresholds, deadlines, fees and sector-specific requirements should be reviewed with qualified local advisers for the proposed activities.</p>
         <section className="mt-8 border-t pt-6">
           <h2 className="mb-3 text-2xl font-bold">Discuss your UK–Korea plans</h2>
           <p className="mb-5 text-muted-foreground">Contact Brabners Korea Desk to discuss the scope of support and any need for Korean legal and tax advisers. Advice is provided only following the appropriate Official Engagement procedures.</p>
