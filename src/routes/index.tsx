@@ -7,6 +7,8 @@ import { COLUMNS, TOOLS, KOREA_DESK, B, YOUTUBE, PUBLISHED, PRACTICE_AREAS, TRUS
 import euriPortrait from "@/assets/euri-yoon.webp";
 import euriHeroBg from "@/assets/euri-hero-bg.webp";
 import euriHeroBg640 from "@/assets/euri-hero-bg-640.webp";
+import colResidency from "@/assets/col-residency.webp";
+import colSdlt from "@/assets/col-sdlt.webp";
 
 export const Route = createFileRoute("/")({
   head: () => pageHead("윤유리 | 영국 변호사 · 한영 국제 법률·세무", "영국 로펌 Brabners의 Solicitor·Tax Partner 윤유리. 한국 기업의 영국 진출, 주재원 세무, 영국 부동산 SDLT, HMRC 대응을 한국어로 안내합니다.", "/", [KOREA_DESK_LD]),
@@ -187,21 +189,23 @@ function Home() {
 
         <div className="reveal" data-reveal>
           <Section eyebrow="Insights" title="최근 칼럼" lead="영국 세무와 법률 이슈를 한국어로 풀어 씁니다.">
-            <Link to={featured.to} className={`${cardLink} featured-card overflow-hidden p-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`}>
-              <div>
-                <div className="flex flex-col p-5 md:p-7">
-                  <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                    <span className={`chip chip-${featured.tone}`}>{featured.chip}</span>
-                    <time dateTime="2026-11-16">{PUBLISHED}</time>
-                  </div>
-                  <h3 className="mb-2 text-xl font-bold leading-snug md:text-2xl">{featured.t}</h3>
-                  <p className="text-sm text-muted-foreground md:text-[15px]">{featured.summary}</p>
-                  <span className="more mt-4">읽어보기 <ArrowRight size={15} className="arrow" aria-hidden="true" /></span>
+            <div className="grid gap-4 md:grid-cols-3">
+              <Link to={featured.to} className={cardLink}>
+                <div className="mb-3 aspect-[16/9] overflow-hidden rounded-xl bg-soft">
+                  <img src={colResidency} alt="" className="h-full w-full object-cover" width={1200} height={675} loading="lazy" decoding="async" />
                 </div>
-              </div>
-            </Link>
-            <div className="mt-4 grid gap-4 md:grid-cols-2">
+                <div className="mb-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                  <span className={`chip chip-${featured.tone}`}>{featured.chip}</span>
+                  <time dateTime="2026-11-16">{PUBLISHED}</time>
+                </div>
+                <h3 className="mb-1 text-base font-semibold">{featured.t}</h3>
+                <p className="text-sm text-muted-foreground">{featured.summary}</p>
+                <span className="more mt-3">읽어보기 <ArrowRight size={15} className="arrow" aria-hidden="true" /></span>
+              </Link>
               <Link to={second.to} className={cardLink}>
+                <div className="mb-3 aspect-[16/9] overflow-hidden rounded-xl bg-soft">
+                  <img src={colSdlt} alt="" className="h-full w-full object-cover" width={1200} height={675} loading="lazy" decoding="async" />
+                </div>
                 <div className="mb-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                   <span className={`chip chip-${second.tone}`}>{second.chip}</span>
                   <time dateTime="2026-11-16">{PUBLISHED}</time>

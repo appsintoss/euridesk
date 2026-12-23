@@ -2,6 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Wrap, Section, cardLink, Ext } from "@/components/site";
 import { COLUMNS, BRABNERS_POSTS, B, PUBLISHED, pageHead } from "@/lib/content";
+import colResidency from "@/assets/col-residency.webp";
+import colSdlt from "@/assets/col-sdlt.webp";
 
 export const Route = createFileRoute("/insights/")({
   head: () => pageHead("Insights | 윤유리 영국 세무·법률 칼럼", "영국 주재원 세무 거주자, 상업용 부동산 SDLT 등 한국어 칼럼과 Brabners 게시 글, 미디어 소개.", "/insights"),
@@ -20,6 +22,9 @@ function Insights() {
         <div className="grid gap-4 md:grid-cols-2">
           {[COLUMNS.residency, COLUMNS.sdlt].map((c) => (
             <Link key={c.to} to={c.to} className={`${cardLink} overflow-hidden p-0`}>
+              <div className="aspect-[16/9] overflow-hidden bg-soft">
+                <img src={c.tone === "gold" ? colSdlt : colResidency} alt="" className="h-full w-full object-cover" width={1200} height={675} loading="lazy" decoding="async" />
+              </div>
               <div className="flex flex-1 flex-col p-5">
                 <div className="mb-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                   <span className={`chip chip-${c.tone}`}>{c.chip}</span>
