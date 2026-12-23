@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { Wrap, Section, cardLink, Ext, ColumnThumb } from "@/components/site";
+import { Wrap, Section, cardLink, Ext } from "@/components/site";
 import { COLUMNS, BRABNERS_POSTS, B, PUBLISHED, pageHead } from "@/lib/content";
 
 export const Route = createFileRoute("/insights/")({
@@ -20,9 +20,6 @@ function Insights() {
         <div className="grid gap-4 md:grid-cols-2">
           {[COLUMNS.residency, COLUMNS.sdlt].map((c) => (
             <Link key={c.to} to={c.to} className={`${cardLink} overflow-hidden p-0`}>
-              <div className="aspect-[16/9] overflow-hidden bg-soft">
-                <ColumnThumb tone={c.tone} />
-              </div>
               <div className="flex flex-1 flex-col p-5">
                 <div className="mb-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                   <span className={`chip chip-${c.tone}`}>{c.chip}</span>

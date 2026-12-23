@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, Building, Building2, ClipboardCheck, Globe2, Home as HomeIcon, Landmark, ListChecks, Wallet, Youtube, type LucideIcon } from "lucide-react";
-import { Wrap, Section, Ext, cardLink, ColumnThumb } from "@/components/site";
+import { Wrap, Section, Ext, cardLink } from "@/components/site";
 import { salary, gbp } from "@/lib/calc";
 import { COLUMNS, TOOLS, KOREA_DESK, B, YOUTUBE, PUBLISHED, PRACTICE_AREAS, TRUST_STATS, TRUST_MEDIA, SPEAKER_ACTIVITY, SPEAKING_TOPICS, KOREA_DESK_LD, pageHead } from "@/lib/content";
 import euriPortrait from "@/assets/euri-yoon.webp";
@@ -188,10 +188,7 @@ function Home() {
         <div className="reveal" data-reveal>
           <Section eyebrow="Insights" title="최근 칼럼" lead="영국 세무와 법률 이슈를 한국어로 풀어 씁니다.">
             <Link to={featured.to} className={`${cardLink} featured-card overflow-hidden p-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`}>
-              <div className="grid md:grid-cols-[1.05fr_1fr]">
-                <div className="aspect-[16/9] overflow-hidden rounded-xl bg-soft md:aspect-auto md:h-full md:rounded-none">
-                  <ColumnThumb tone={featured.tone} />
-                </div>
+              <div>
                 <div className="flex flex-col p-5 md:p-7">
                   <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                     <span className={`chip chip-${featured.tone}`}>{featured.chip}</span>
@@ -205,9 +202,6 @@ function Home() {
             </Link>
             <div className="mt-4 grid gap-4 md:grid-cols-2">
               <Link to={second.to} className={cardLink}>
-                <div className="mb-3 aspect-[16/9] overflow-hidden rounded-xl bg-soft">
-                  <ColumnThumb tone={second.tone} />
-                </div>
                 <div className="mb-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                   <span className={`chip chip-${second.tone}`}>{second.chip}</span>
                   <time dateTime="2026-11-16">{PUBLISHED}</time>
