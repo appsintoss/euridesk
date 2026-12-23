@@ -354,7 +354,6 @@ function InfoPage() {
         <div className="mt-4 rounded-2xl bg-soft px-4 py-3 text-sm leading-relaxed text-muted-foreground">
           <p>· 자동 임시 저장은 하지 않아요. 고친 뒤 아래 <strong>저장</strong> 버튼을 눌러 주세요.</p>
           <p>· 같은 링크로 다시 열면 저장해 둔 내용을 불러와 이어서 고칠 수 있어요.</p>
-          <p>· 예상 작성 시간: 약 15분</p>
         </div>
       </div>
 
