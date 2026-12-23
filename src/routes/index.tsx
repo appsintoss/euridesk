@@ -37,23 +37,32 @@ function CountUp({ value, suffix }: { value: number; suffix: string }) {
       return;
     }
     el.textContent = "0";
+    let raf = 0;
+    const run = () => {
+      cancelAnimationFrame(raf);
+      el.textContent = "0";
+      const start = performance.now();
+      const duration = 900;
+      const tick = (now: number) => {
+        const p = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = String(Math.round(eased * value));
+        if (p < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    };
+    // 화면에 들어올 때마다 처음부터 다시 셈 — 한 번 본 뒤 돌아와도 움직이게.
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        io.unobserve(entry.target);
-        const start = performance.now();
-        const duration = 900;
-        const tick = (now: number) => {
-          const p = Math.min(1, (now - start) / duration);
-          const eased = 1 - Math.pow(1 - p, 3);
-          el.textContent = String(Math.round(eased * value));
-          if (p < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
+        if (entry.isIntersecting) run();
+        else {
+          cancelAnimationFrame(raf);
+          el.textContent = "0";
+        }
       });
     }, { threshold: 0.4 });
     io.observe(el);
-    return () => io.disconnect();
+    return () => { io.disconnect(); cancelAnimationFrame(raf); };
   }, [value]);
   return <span className="stat-num"><span ref={ref}>{value}</span><small>{suffix}</small></span>;
 }
