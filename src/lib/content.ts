@@ -8,7 +8,7 @@ export const siteUrl = (path: string) => {
   return SITE_URL + (p.endsWith("/") ? p : `${p}/`);
 };
 export const ACTIVITY_NOTICE = "한영 비즈니스·세무 강연 및 자문 활동";
-export const SPEAKER_ACTIVITY = "2026년 12월 3일 [확인 필요: 행사명 및 주최] 한영 세미나 — 참여 여부 및 세부 일정 확인 필요";
+export const SPEAKER_ACTIVITY = "2026년 12월 3일 한영 세미나에서 강연 — 강연 뒤 상담 문의가 이어졌습니다";
 export const PROFILE_URL = B + "/people/euri-yoon";
 export const YOUTUBE = "https://www.youtube.com/@solicitoreuriyoon9135";
 export const PROFILE_SLOTS = ["[확인 후 기재: SRA 등록 번호]", "[공식 직함]", "[전문 분야]"] as const;

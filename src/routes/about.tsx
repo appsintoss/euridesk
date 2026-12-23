@@ -3,7 +3,7 @@ import { Wrap, Ext } from "@/components/site";
 import { B, PROFILE_SLOTS, YOUTUBE, pageHead } from "@/lib/content";
 
 export const Route = createFileRoute("/about")({
-  head: () => pageHead("소개 | 윤유리 Solicitor · Brabners Tax Partner", "영국 로펌 Brabners의 세무(Tax) 파트너 윤유리 Solicitor. 칼럼 집필, KOCHAM 강연, 저서 『어번던스 코드』(2026).", "/about"),
+  head: () => pageHead("소개 | 윤유리 Solicitor · Brabners Tax Partner", "영국 로펌 Brabners의 세무(Tax) 파트너 윤유리 Solicitor. 칼럼 집필, KOCHAM 강연, 한영 국제 비즈니스 법률·세무 자문.", "/about"),
   component: About,
 });
 
@@ -20,7 +20,6 @@ function About() {
         <ul>
           <li>영국 법률·세무 칼럼 집필 (Brabners Insights, Korea Weekly)</li>
           <li>한국 기업 대상 강연과 세미나 (KOCHAM 강연 등)</li>
-          <li>저서 『어번던스 코드』 (2026)</li>
         </ul>
         <h2>링크</h2>
         <ul>

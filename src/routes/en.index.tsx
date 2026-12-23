@@ -25,7 +25,7 @@ function EnglishHome() {
         <p className="mb-4 max-w-3xl text-muted-foreground">Her published practice includes corporate and commercial tax, UK and cross-border M&A, private equity transactions, corporate reorganisations and property tax structuring. The exact wording of credentials and service scope for this site remains subject to confirmation.</p>
         <ul className="mb-4 space-y-2 text-sm text-muted-foreground">{PROFILE_SLOTS_EN.map((slot) => <li key={slot}>{slot}</li>)}</ul>
         <Ext href={PROFILE_URL} className="text-sm underline underline-offset-4">Brabners official profile ↗</Ext>
-        <p className="mt-4 text-sm text-muted-foreground">Seminar name, organisers, participation and date: [To be confirmed].</p>
+        <p className="mt-4 text-sm text-muted-foreground">Speaker at a Korea–UK seminar on 3 December 2026; several consultation enquiries followed.</p>
       </section>
       <section className="border-t py-8">
         <h2 className="mb-4 text-2xl font-bold">Practice-area overview</h2>

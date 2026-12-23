@@ -3,6 +3,8 @@ import { ArrowRight, Youtube } from "lucide-react";
 import { Wrap, Section, grid, cardLink, btn, btnGhost, Ext } from "@/components/site";
 import { COLUMNS, TOOLS, KOREA_DESK, B, YOUTUBE, PUBLISHED, ACTIVITY_NOTICE, PRACTICE_AREAS, pageHead } from "@/lib/content";
 import euriPortrait from "@/assets/euri-yoon.webp";
+import euriSuit from "@/assets/euri-suit.webp";
+import euriReading from "@/assets/euri-reading.webp";
 
 export const Route = createFileRoute("/")({
   head: () => pageHead("윤유리 | 영국 변호사 · 한영 국제 법률·세무", "영국 로펌 Brabners의 Solicitor·Tax Partner 윤유리. 한국 기업의 영국 진출, 주재원 세무, 영국 부동산 SDLT, HMRC 대응을 한국어로 안내합니다.", "/"),
@@ -13,13 +15,23 @@ function Home() {
   return (
     <>
       <Wrap>
-        <div className="py-14 md:py-20">
-          <h1 className="mb-4 text-[clamp(28px,5.5vw,46px)] font-bold">Connecting Korea and the UK.<br />Enabling International Business.</h1>
-          <p className="mb-7 max-w-[36em] text-muted-foreground">한국과 영국을 잇는 법률·세무 전문성으로 기업과 개인의 국경 간 비즈니스를 지원하는 영국 변호사 윤유리입니다.</p>
-          <div className="flex flex-wrap gap-2">
-            <Link to="/insights" className={btn}>전문 칼럼 보기</Link>
-            <Link to="/contact" className={btnGhost}>문의하기</Link>
-            <Ext href={YOUTUBE} className={`${btnGhost} items-center`}><Youtube size={17} aria-hidden="true" /> 유튜브 채널</Ext>
+        <div className="grid gap-9 py-14 md:grid-cols-[minmax(0,1.08fr)_minmax(0,.92fr)] md:items-center md:gap-8 md:py-20">
+          <div>
+            <h1 className="mb-4 text-[clamp(28px,5.5vw,46px)] font-bold">Connecting Korea and the UK.<br />Enabling International Business.</h1>
+            <p className="mb-7 max-w-[36em] text-muted-foreground">한국과 영국을 잇는 법률·세무 전문성으로 기업과 개인의 국경 간 비즈니스를 지원하는 영국 변호사 윤유리입니다.</p>
+            <div className="flex flex-wrap gap-2">
+              <Link to="/insights" className={btn}>전문 칼럼 보기</Link>
+              <Link to="/contact" className={btnGhost}>문의하기</Link>
+              <Ext href={YOUTUBE} className={`${btnGhost} items-center`}><Youtube size={17} aria-hidden="true" /> 유튜브 채널</Ext>
+            </div>
+          </div>
+          <div className="hero-stack">
+            <figure className="hero-photo hero-photo-main">
+              <img src={euriSuit} alt="윤유리 변호사" width={1069} height={480} />
+            </figure>
+            <figure className="hero-photo hero-photo-sub">
+              <img src={euriReading} alt="윤유리 변호사" width={623} height={490} loading="lazy" />
+            </figure>
           </div>
         </div>
       </Wrap>
