@@ -12,7 +12,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { Header, Footer } from "../components/site";
+import { Header, Footer, SiteEffects } from "../components/site";
 import { PERSON_LD } from "../lib/content";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -135,6 +135,7 @@ function RootComponent() {
       <Header />
       <main className="min-h-[60vh]"><Outlet /></main>
       <Footer />
+      <SiteEffects />
     </QueryClientProvider>
   );
 }

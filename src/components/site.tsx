@@ -1,6 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { useState, type ReactNode } from "react";
-import { Menu, X, ArrowRight } from "lucide-react";
+import { useEffect, useState, type ReactNode } from "react";
+import { Menu, X, ArrowRight, ArrowUp } from "lucide-react";
 import { KOREA_DESK, PUBLISHED, PROFILE_SLOTS, PROFILE_SLOTS_EN, DISCLAIMER_KO, DISCLAIMER_EN, type QA } from "@/lib/content";
 import { Button } from "@/components/ui/button";
 
@@ -143,3 +143,57 @@ export function ToolShell({ title, sub, note, children }: { title: string; sub: 
 
 export const field = "mt-1 w-full rounded-md border bg-background px-3 py-2.5 text-base";
 export const label = "mt-4 block text-sm font-medium first:mt-0";
+
+export function SiteEffects() {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const [showTop, setShowTop] = useState(false);
+
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.documentElement.classList.add("js");
+    const bg = document.getElementById("heroBg");
+    let raf = 0;
+    const onScroll = () => {
+      setShowTop(window.scrollY > 380);
+      if (bg && !reduce && !raf) {
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          bg.style.setProperty("--hero-shift", `${(Math.min(window.scrollY, 500) * 0.2).toFixed(1)}px`);
+        });
+      }
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [pathname]);
+
+  useEffect(() => {
+    const els = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
+    if (!els.length) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+      els.forEach((el) => el.classList.add("is-in"));
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [pathname]);
+
+  const toTop = () => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+
+  return (
+    <button type="button" className={`to-top${showTop ? " is-on" : ""}`} onClick={toTop} aria-label="맨 위로" tabIndex={showTop ? 0 : -1}>
+      <ArrowUp size={18} aria-hidden="true" />
+    </button>
+  );
+}
