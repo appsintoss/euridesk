@@ -28,7 +28,7 @@ function EnglishHome() {
       </section>
       <section className="border-t py-8">
         <h2 className="mb-4 text-2xl font-bold">Practice-area overview</h2>
-        <div className={grid}>{PRACTICE_AREAS.map((area) => <article key={area.en} className="card"><h3 className="mb-1 text-lg font-semibold">{area.en}</h3><p className="text-sm text-muted-foreground">{area.summary}</p></article>)}</div>
+        <div className={grid}>{PRACTICE_AREAS.map((area) => <article key={area.en} className="card"><h3 className="text-lg font-semibold">{area.en}</h3></article>)}</div>
       </section>
       <section className="border-t py-8">
         <h2 className="mb-3 text-2xl font-bold">Brabners Korea Desk</h2>
