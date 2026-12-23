@@ -95,7 +95,7 @@ export const ENTRY: [string, string][] = [
 export const TOOLS = [
   { to: "/tools/salary", t: "영국 급여 실수령액 계산기", d: "연봉에서 소득세와 NI를 뺀 대략적인 실수령액" },
   { to: "/tools/sdlt", t: "상업용 부동산 SDLT 계산기", d: "매매가 기준 SDLT 세액 추정" },
-  { to: "/tools/residency", t: "영국 세무 거주자 초기 점검", d: "체류일과 이력으로 보는 거주자 가능성" },
+  { to: "/tools/residency", t: "영국 세무 거주자 자가진단 (SRT)", d: "자동 해외 거주·자동 영국 거주·유대 관계 3단계 점검" },
   { to: "/tools/uk-entry-checklist", t: "영국 진출 체크리스트", d: "준비 항목 점검과 추가 확인 사항" },
 ] as const;
 
