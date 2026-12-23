@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { Wrap, Section, cardLink, Ext } from "@/components/site";
-import { COLUMNS, BRABNERS_POSTS, B, PUBLISHED, pageHead, publicPath } from "@/lib/content";
+import { Wrap, Section, cardLink, Ext, ColumnThumb } from "@/components/site";
+import { COLUMNS, BRABNERS_POSTS, B, PUBLISHED, pageHead } from "@/lib/content";
 
 export const Route = createFileRoute("/insights/")({
   head: () => pageHead("Insights | 윤유리 영국 세무·법률 칼럼", "영국 주재원 세무 거주자, 상업용 부동산 SDLT 등 한국어 칼럼과 Brabners 게시 글, 미디어 소개.", "/insights"),
@@ -21,7 +21,7 @@ function Insights() {
           {[COLUMNS.residency, COLUMNS.sdlt].map((c) => (
             <Link key={c.to} to={c.to} className={`${cardLink} overflow-hidden p-0`}>
               <div className="aspect-[16/9] overflow-hidden bg-soft">
-                <img src={publicPath(c.og)} alt="" loading="lazy" width={1200} height={630} className="h-full w-full object-cover" />
+                <ColumnThumb tone={c.tone} />
               </div>
               <div className="flex flex-1 flex-col p-5">
                 <div className="mb-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">

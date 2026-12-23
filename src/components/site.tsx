@@ -133,6 +133,11 @@ export function Section({ title, lead, eyebrow, children, id }: { title: string;
 export const grid = "grid gap-4 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(220px,1fr))]";
 export const cardLink = "card card-interactive block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
+// 목록 카드 썸네일: 제목이 들어간 OG 이미지 대신 제목 없는 그라디언트를 쓴다(og:image 메타는 공유용으로 그대로 유지).
+export function ColumnThumb({ tone, className = "" }: { tone?: string; className?: string }) {
+  return <div aria-hidden="true" className={`column-thumb${tone === "gold" ? " is-gold" : ""}${className ? ` ${className}` : ""}`} />;
+}
+
 export function Faqs({ items }: { items: QA[] }) {
   return (
     <div className="divide-y rounded-2xl border bg-card">
@@ -201,7 +206,7 @@ export const label = "mt-4 block text-sm font-medium first:mt-0";
 
 export function StickyCta() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const hidden = pathname === "/contact" || pathname.startsWith("/contact/") || pathname.startsWith("/admin");
+  const hidden = pathname === "/contact" || pathname.startsWith("/contact/") || pathname.startsWith("/admin") || pathname.startsWith("/info");
   const [show, setShow] = useState(false);
 
   useEffect(() => {

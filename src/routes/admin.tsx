@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useCallback, useEffect, useState } from "react";
 import { Wrap, btn, btnGhost, field } from "@/components/site";
 import { listInquiries, updateInquiry, type Inquiry, type InquiryStatus } from "@/lib/contact";
+import { fmtSavedAt, formatProfileSections, profileAdminGet, type ProfileSection } from "@/lib/profile";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
@@ -34,6 +35,12 @@ function AdminPage() {
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState("");
   const [notes, setNotes] = useState<Record<string, string>>({});
+  const [profileData, setProfileData] = useState<unknown>(null);
+  const [profileHasData, setProfileHasData] = useState(false);
+  const [profileSections, setProfileSections] = useState<ProfileSection[]>([]);
+  const [profileUpdatedAt, setProfileUpdatedAt] = useState<string | null>(null);
+  const [profileLoading, setProfileLoading] = useState(false);
+  const [profileErr, setProfileErr] = useState("");
 
   useEffect(() => {
     const saved = typeof sessionStorage !== "undefined" ? sessionStorage.getItem("euridesk_admin_token") : null;
@@ -44,6 +51,28 @@ function AdminPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const loadProfile = useCallback(async (t: string) => {
+    setProfileLoading(true);
+    setProfileErr("");
+    try {
+      const res = await profileAdminGet(t);
+      if (res.data && typeof res.data === "object") {
+        setProfileData(res.data);
+        setProfileSections(formatProfileSections(res.data));
+        setProfileHasData(true);
+      } else {
+        setProfileData(null);
+        setProfileSections([]);
+        setProfileHasData(false);
+      }
+      setProfileUpdatedAt(res.updated_at);
+    } catch {
+      setProfileErr("정보 확인 답변을 불러오지 못했어요.");
+    } finally {
+      setProfileLoading(false);
+    }
+  }, []);
+
   const load = useCallback(async (t: string, f: InquiryStatus | "all") => {
     setLoading(true);
     setErr("");
@@ -52,6 +81,7 @@ function AdminPage() {
       setItems(list);
       setAuthed(true);
       sessionStorage.setItem("euridesk_admin_token", t);
+      void loadProfile(t);
     } catch (e) {
       if ((e as Error).message === "unauthorized") {
         setAuthed(false);
@@ -63,7 +93,7 @@ function AdminPage() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [loadProfile]);
 
   async function changeStatus(it: Inquiry, status: InquiryStatus) {
     try {
@@ -109,7 +139,55 @@ function AdminPage() {
   return (
     <Wrap>
       <div className="py-8">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <section className="mb-10" aria-labelledby="profile-answers">
+          <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+            <h2 id="profile-answers" className="text-2xl font-bold">
+              정보 확인 답변 <span className="text-sm font-normal text-muted-foreground">윤유리 변호사님 · 사이트 /info</span>
+            </h2>
+            <div className="flex flex-wrap items-center gap-2">
+              {profileUpdatedAt && (
+                <span className="text-xs text-muted-foreground">저장 시각 {fmtSavedAt(profileUpdatedAt)}</span>
+              )}
+              <button
+                type="button"
+                onClick={() => void loadProfile(token)}
+                className="whitespace-nowrap rounded-full border px-3 py-1 text-xs hover:bg-soft"
+              >
+                답변 새로고침
+              </button>
+            </div>
+          </div>
+          {profileErr && <p className="mb-3 text-sm text-red-600">{profileErr}</p>}
+          {profileLoading && <p className="text-sm text-muted-foreground">불러오는 중…</p>}
+          {!profileLoading && !profileErr && !profileHasData && (
+            <p className="text-sm text-muted-foreground">아직 작성된 답변이 없어요.</p>
+          )}
+          {!profileLoading && profileHasData && (
+            <div className="grid gap-3">
+              {profileSections.map((sec) => (
+                <article key={sec.title} className="card p-5">
+                  <h2 className="text-base font-bold">{sec.title}</h2>
+                  <dl className="mt-2 divide-y text-sm">
+                    {sec.rows.map(([k, v]) => (
+                      <div key={k} className="grid gap-0.5 py-2 sm:grid-cols-[minmax(0,220px)_minmax(0,1fr)] sm:gap-4">
+                        <dt className="text-muted-foreground">{k}</dt>
+                        <dd className="whitespace-pre-wrap break-words">{v}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </article>
+              ))}
+              <details className="card p-4">
+                <summary className="cursor-pointer text-sm font-medium">원본 JSON 보기</summary>
+                <pre className="mt-2 max-h-80 overflow-auto whitespace-pre-wrap break-all rounded-xl bg-soft p-3 text-xs">
+                  {JSON.stringify(profileData, null, 2)}
+                </pre>
+              </details>
+            </div>
+          )}
+        </section>
+
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-t pt-8">
           <h1 className="text-2xl font-bold">문의 CRM</h1>
           <div className="flex gap-2">
             {(["all", "new", "in_progress", "done"] as const).map((f) => (

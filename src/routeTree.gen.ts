@@ -15,6 +15,7 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EnRouteImport } from './routes/en'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as InfoRouteImport } from './routes/info'
 import { Route as SpeakingRouteImport } from './routes/speaking'
 import { Route as UkEntryCheckRouteImport } from './routes/uk-entry-check'
 import { Route as EnIndexRouteImport } from './routes/en.index'
@@ -56,6 +57,11 @@ const EnRoute = EnRouteImport.update({
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InfoRoute = InfoRouteImport.update({
+  id: '/info',
+  path: '/info',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SpeakingRoute = SpeakingRouteImport.update({
@@ -128,6 +134,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/en': typeof EnRouteWithChildren
   '/faq': typeof FaqRoute
+  '/info': typeof InfoRoute
   '/speaking': typeof SpeakingRoute
   '/uk-entry-check': typeof UkEntryCheckRoute
   '/en/korea-entry-checklist': typeof EnKoreaEntryChecklistRoute
@@ -147,6 +154,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/info': typeof InfoRoute
   '/speaking': typeof SpeakingRoute
   '/uk-entry-check': typeof UkEntryCheckRoute
   '/en/korea-entry-checklist': typeof EnKoreaEntryChecklistRoute
@@ -168,6 +176,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/en': typeof EnRouteWithChildren
   '/faq': typeof FaqRoute
+  '/info': typeof InfoRoute
   '/speaking': typeof SpeakingRoute
   '/uk-entry-check': typeof UkEntryCheckRoute
   '/en/korea-entry-checklist': typeof EnKoreaEntryChecklistRoute
@@ -190,6 +199,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/en'
     | '/faq'
+    | '/info'
     | '/speaking'
     | '/uk-entry-check'
     | '/en/korea-entry-checklist'
@@ -209,6 +219,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/contact'
     | '/faq'
+    | '/info'
     | '/speaking'
     | '/uk-entry-check'
     | '/en/korea-entry-checklist'
@@ -229,6 +240,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/en'
     | '/faq'
+    | '/info'
     | '/speaking'
     | '/uk-entry-check'
     | '/en/korea-entry-checklist'
@@ -250,6 +262,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   EnRoute: typeof EnRouteWithChildren
   FaqRoute: typeof FaqRoute
+  InfoRoute: typeof InfoRoute
   SpeakingRoute: typeof SpeakingRoute
   UkEntryCheckRoute: typeof UkEntryCheckRoute
   InsightsUkCommercialPropertySdltRoute: typeof InsightsUkCommercialPropertySdltRoute
@@ -304,6 +317,13 @@ declare module '@tanstack/react-router' {
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/info': {
+      id: '/info'
+      path: '/info'
+      fullPath: '/info'
+      preLoaderRoute: typeof InfoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/speaking': {
@@ -412,6 +432,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   EnRoute: EnRouteWithChildren,
   FaqRoute: FaqRoute,
+  InfoRoute: InfoRoute,
   SpeakingRoute: SpeakingRoute,
   UkEntryCheckRoute: UkEntryCheckRoute,
   InsightsUkCommercialPropertySdltRoute: InsightsUkCommercialPropertySdltRoute,
