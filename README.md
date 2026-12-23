@@ -78,7 +78,7 @@ Build a bilingual-ready (Korean first) professional website for Euri Yoon, a UK 
 
 This project was built with [Lovable](https://lovable.dev).
 
-**Live app**: https://euridesk.lovable.app
+**Live app**: https://appsintoss.github.io/euridesk/
 
 ## Build with Lovable
 

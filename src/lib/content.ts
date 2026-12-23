@@ -2,7 +2,11 @@ export const B = "https://www.brabners.com";
 export const KOREA_DESK = B + "/services/legal-solutions-for-expanding-international-businesses/korea-desk";
 export const PUBLISHED = "2026.11.16";
 export const PUBLISHED_ISO = "2026-11-16";
-export const SITE_URL = "https://euridesk.lovable.app";
+export const SITE_URL = "https://appsintoss.github.io/euridesk";
+export const siteUrl = (path: string) => {
+  const p = path.startsWith("/") ? path : `/${path}`;
+  return SITE_URL + (p.endsWith("/") ? p : `${p}/`);
+};
 export const ACTIVITY_NOTICE = "한영 비즈니스·세무 강연 및 자문 활동";
 export const SPEAKER_ACTIVITY = "2026년 12월 3일 [확인 필요: 행사명 및 주최] 한영 세미나 — 참여 여부 및 세부 일정 확인 필요";
 export const PROFILE_URL = B + "/people/euri-yoon";
@@ -160,12 +164,12 @@ export function pageHead(title: string, description: string, path: string, scrip
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: new URL(path, SITE_URL).href },
+      { property: "og:url", content: siteUrl(path) },
       { name: "twitter:card", content: "summary" },
     ],
     links: [
-      { rel: "canonical", href: new URL(path, SITE_URL).href },
-      ...languageAlternates(path).map(([hrefLang, alternatePath]) => ({ rel: "alternate", hrefLang, href: new URL(alternatePath, SITE_URL).href })),
+      { rel: "canonical", href: siteUrl(path) },
+      ...languageAlternates(path).map(([hrefLang, alternatePath]) => ({ rel: "alternate", hrefLang, href: siteUrl(alternatePath) })),
     ],
     scripts: scripts.map((o) => ({ type: "application/ld+json", children: JSON.stringify(o) })),
   };

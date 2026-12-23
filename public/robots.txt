@@ -35,4 +35,4 @@ User-agent: *
 Allow: /
 
 # English pages /en and /en/korea-entry-checklist are included in Allow: / above.
-Sitemap: https://euridesk.lovable.app/sitemap.xml
+Sitemap: https://appsintoss.github.io/euridesk/sitemap.xml
