@@ -33,6 +33,7 @@ Allow: /
 
 User-agent: *
 Allow: /
+Disallow: /admin
 
 # English pages /en and /en/korea-entry-checklist are included in Allow: / above.
 Sitemap: https://appsintoss.github.io/euridesk/sitemap.xml
