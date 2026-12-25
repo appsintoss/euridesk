@@ -1,5 +1,5 @@
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { COLUMNS, DISCLAIMER_EN, DISCLAIMER_KO, ENTRY, FAQ, KOREA_DESK, KOREA_ENTRY, PRACTICE_AREAS, SITE_URL, SPEAKER_ACTIVITY, SPEAKING_TOPICS, TOOLS, TRUST_MEDIA, TRUST_STATS, languageAlternates, siteUrl } from "../src/lib/content";
+import { COLUMNS, DISCLAIMER_EN, DISCLAIMER_KO, ENTRY, EXTRA_AREAS, EXTRA_AREAS_OTHER, FAQ, KOREA_DESK, KOREA_DESK_POINTS, KOREA_ENTRY, LAWYER, PRACTICE_AREAS, SITE_URL, SPEAKER_ACTIVITY, SPEAKING_TOPICS, TOOLS, TRUST_MEDIA, TRUST_STATS, languageAlternates, siteUrl } from "../src/lib/content";
 import { salary, sdltNonResidential } from "../src/lib/calc";
 import { AS_OF_LABEL, QUESTIONS, GRADES, COSTS, FLAG_DISPLAY_ORDER } from "../src/features/uk-entry-check/data";
 
@@ -24,20 +24,21 @@ const sdlt = sdltNonResidential(1000000);
 const markdown = [
   "# 윤유리 | 영국 변호사 · 한영 국제 법률·세무",
   "",
-  "> 윤유리(Euri Yoon)는 영국 로펌 Brabners의 Solicitor·Tax Partner로, 한영 국제 비즈니스 법률·세무를 한국어와 영어로 지원합니다.",
+  `> 윤유리(Euri Yoon)는 영국 로펌 Brabners의 ${LAWYER.titleKo}(${LAWYER.titleEn})로, 한영 국제 비즈니스 법률·세무를 한국어와 영어로 지원합니다.`,
   "",
   "이 사이트는 한국어 중심의 일반 정보 제공 사이트입니다. 계산 도구는 브라우저에서만 실행되며 입력값을 저장하지 않습니다. 영국 진출 준비도 진단은 답변과 진행 상황을 이용자의 기기에만 저장합니다. 칼럼은 Brabners 세무 가이드 초안(Proposed Draft)이며 공식 자문을 대체하지 않습니다. 아래는 자바스크립트 없이 읽을 수 있는 핵심 정보입니다.",
   "",
   "## 사이트 소개 · 전문 분야",
   "",
   `- [홈](${abs("/")}): 한국과 영국을 연결하는 국제 비즈니스 법률·세무 정보. 한영 비즈니스·세무 강연 및 자문 활동.`,
-  `- [윤유리 소개](${abs("/about")}): Brabners 세무 파트너·영국 변호사. 영국 진출(법인·지사·JV), 국제 세무와 주재원·글로벌 모빌리티, 부동산(SDLT·VAT)·상속·증여, 기업 인수·세무 실사, HMRC 조사와 분쟁을 다룹니다. Brabners Insights·Korea Weekly 칼럼 집필 및 한국 기업 대상 강연 활동.`,
+  `- [윤유리 소개](${abs("/about")}): Brabners ${LAWYER.titleKo}(${LAWYER.titleEn})·영국 변호사. ${LAWYER.titleShort} · ${LAWYER.credentials}. SRA 번호 ${LAWYER.sraId}. 영국 진출(법인·지사·JV), 국제 세무와 주재원·글로벌 모빌리티, 부동산(SDLT·VAT)·상속·증여, 기업 인수·세무 실사, HMRC 조사와 분쟁을 다룹니다. Brabners Insights·Korea Weekly 칼럼 집필 및 한국 기업 대상 강연 활동.`,
   `- [Brabners 공식 프로필](https://www.brabners.com/people/euri-yoon): 윤유리의 공식 약력과 전문 분야 확인.`,
-  ...PRACTICE_AREAS.map((area) => `- [${area.title}](${abs(area.to)}): ${area.summary}.`),
+  ...PRACTICE_AREAS.map((area) => `- [${area.title}](${abs(area.to)}): ${area.summary}${area.examples ? ` 대표 업무: ${area.examples}.` : ""}`),
+  `- 그 밖의 자문 분야: ${[...EXTRA_AREAS, EXTRA_AREAS_OTHER].join(", ")}.`,
   "",
   "## English pages · Korea entry overview",
   "",
-  `- [Euri Yoon](${abs("/en")}): Brabners’ official profile identifies Euri as a Partner in its corporate team, a Solicitor and an expert in English tax law, leading Korea Desk.`,
+  `- [Euri Yoon](${abs("/en")}): Euri is a Tax Partner and Head of Korea Desk in Brabners’ ${LAWYER.team.toLowerCase()} team, a Solicitor (CTA, ACMA, MBA) and an expert in English tax law, leading Korea Desk.`,
   `- [Korea entry checklist](${abs("/en/korea-entry-checklist")}): Introductory planning topics for UK and global businesses; not Korean-law advice or a complete compliance checklist.`,
   ...KOREA_ENTRY.map(([title, detail]) => `- ${title}: ${detail}`),
   "",
@@ -68,11 +69,13 @@ const markdown = [
   "## 신뢰 요소 · 기관·매체 · 강연",
   "",
   `- ${TRUST_STATS.map((s) => `${s.value}${s.suffix} ${s.label}`).join("; ")}.`,
-  `- 기관·매체: ${TRUST_MEDIA.join(", ")}.`,
+  `- 기관·매체: ${TRUST_MEDIA.map((m) => `${m.name}(${m.relation})`).join(", ")}.`,
+  `- SRA 번호: ${LAWYER.sraId}.`,
+  `- Korea Desk 소개 문구: ${KOREA_DESK_POINTS.join("; ")}.`,
   "",
   "## 기관·VC·기업 강연 주제",
   "",
-  `- [연사 프로필 · 주요 활동](${abs("/speaking")}): 윤유리 영국 변호사·Brabners 세무 파트너. ${SPEAKER_ACTIVITY}.`,
+  `- [연사 프로필 · 주요 활동](${abs("/speaking")}): 윤유리 · Brabners ${LAWYER.titleKo}. ${SPEAKER_ACTIVITY}.`,
   ...SPEAKING_TOPICS.map((topic) => `- [주제 ${topic.id}: ${topic.title}](${abs("/speaking")}): 권장 시간 ${topic.minutes}분; 추천 대상 ${topic.audience}. 핵심 내용: ${topic.points.join(" / ")}`),
   `- [강연·세미나 섭외 문의](${KOREA_DESK}): 주제·대상·일정·진행 방식 문의는 Brabners Korea Desk 공식 안내 경로를 이용합니다.`,
   "",

@@ -29,11 +29,77 @@ export const YOUTUBE = "https://www.youtube.com/@solicitoreuriyoon9135";
 // 값이 확인되기 전까지는 빈 값으로 두고, 렌더링하지 않는다(수정 지시서 P0-1).
 export const PROFILE_SLOTS: string[] = [];
 export const PROFILE_SLOTS_EN: string[] = [];
+
+// 2026-12-23 「정보 확인」 폼에서 윤유리 변호사님이 직접 확인·입력한 값
+// (백업: projects/yoon/euridesk-profile-backup-2026-12-25.json, updated_at 2026-12-23 21:25:41Z).
+// SRA 사무소 번호(officeId)는 내부용이라 사이트에 표시하지 않는다.
+export const LAWYER = {
+  nameKo: "윤유리",
+  nameEn: "Euri Yoon",
+  titleKo: "세무 파트너, 코리아데스크 헤드",
+  titleEn: "Tax Partner, Head of Korea Desk",
+  titleShort: "Solicitor, CTA, ACMA, MBA",
+  team: "Corporate",
+  credentials: "영국 공인 변호사, 세무사, 회계사 자격증 소지자",
+  sraId: "355297",
+  sraUrl: "https://www.sra.org.uk/solicitors-register",
+} as const;
+
+// 히어로 설명 3줄(한국어 2줄 + 영문 태그라인).
+export const HERO_LEAD = [
+  "한국과 영국을 연결하는 법률·세무·비즈니스 전략 전문가",
+  "법률, 세무, 회계 및 기업 경영을 아우르는 전문성을 바탕으로 한국 기업과 투자자의 성공적인 영국 진출과 지속적인 성장을 지원합니다.",
+] as const;
+export const HERO_TAGLINE_EN = "Bridging Korea and the UK through integrated legal, tax and commercial expertise.";
+
+// 홈 「전문 분야」 카드 4개. 이름·업무 범위·대표 업무는 윤 변호사님이 입력한 값.
+// property 분야명은 입력이 비어 있어 기존 이름을 유지한다.
 export const PRACTICE_AREAS = [
-  { icon: "building", title: "영국 진출 기업 법률", en: "UK business entry", summary: "법인·지점 선택, 설립 및 지배구조 관련 확인 항목", to: "/tools/uk-entry-checklist" },
-  { icon: "tax", title: "영국 세무 / 국제조세", en: "UK and international tax", summary: "세무 거주자, 주재원 및 한영 이중과세 관련 확인 항목", to: "/insights/uk-tax-residency-for-korean-expats" },
-  { icon: "property", title: "영국 부동산 법률·세무", en: "UK property law and tax", summary: "부동산 거래 구조, SDLT 및 VAT 관련 확인 항목", to: "/insights/uk-commercial-property-sdlt" },
-  { icon: "globe", title: "한영 Cross-border 자문", en: "UK–Korea cross-border matters", summary: "국경 간 투자·거래 및 전문가 협업 관련 확인 항목", to: "/contact" },
+  {
+    icon: "building",
+    title: "영국 기업 진출 및 투자 자문 UK Market Entry & Business Investment",
+    en: "UK market entry and business investment",
+    summary: "한국 기업의 영국 시장 진출, 투자 및 사업 확장에 필요한 법률·세무 전략과 최적의 사업 및 지배구조 설계를 자문합니다. 브라브너스의 각 분야 전문 변호사들과 협력하여 법인 설립부터 사업 운영 및 성장에 이르기까지 종합적인 법률 서비스를 제공합니다.",
+    examples: "",
+    to: "/tools/uk-entry-checklist",
+  },
+  {
+    icon: "tax",
+    title: "영국 세무 및 국제조세",
+    en: "UK tax and international tax",
+    summary: "다국적 기업과 개인 고객을 대상으로 영국 법인세, 소득세, 부가가치세 및 국제조세 관련 절세 전략과 세무 리스크 관리에 대한 자문을 제공합니다. 한영 이중과세방지협정, 해외 주재원·출장자 및 경영진의 세무, 사회보장세와 국제 자산 관련 세무 문제를 종합적으로 자문합니다.",
+    examples: "국제조세 및 이중과세방지협정, 주재원·출장자 세무, 기업 및 개인 절세 전략",
+    to: "/insights/uk-tax-residency-for-korean-expats",
+  },
+  {
+    icon: "property",
+    title: "영국 부동산 법률·세무",
+    en: "UK property law and tax",
+    summary: "영국 상업용 및 주거용 부동산의 투자, 개발, 보유 및 매각에 따른 법률·세무 문제를 자문하고 세무 효율적인 투자구조를 설계합니다. 부동산 거래세(SDLT), 부가가치세(VAT), 자본이득세(CGT) 및 자본공제(Capital Allowances)를 종합적으로 고려하여 투자자의 세무 부담을 최적화합니다.",
+    examples: "부동산 투자·개발 구조 설계, SDLT 및 VAT 자문, 부동산 보유·매각 관련 절세 전략",
+    to: "/insights/uk-commercial-property-sdlt",
+  },
+  {
+    icon: "globe",
+    title: "기업 인수합병(M&A) 및 기업 구조조정",
+    en: "M&A and corporate restructuring",
+    summary: "영국 및 국제 기업 인수합병, 사모펀드 투자, 기업 구조조정, 기업 분할 및 지분 거래와 관련하여 세무 효율적인 거래구조를 설계하고 자문합니다. 세무 실사, 거래계약상 세무 리스크 관리, 경영진 및 임직원 주식보상제도 등 거래 전반에 걸쳐 전략적인 세무 자문을 제공합니다.",
+    examples: "M&A 거래구조 및 세무 실사, 기업 구조조정 및 지분 거래, 주식보상제도 및 경영진 인센티브",
+    to: "/contact",
+  },
+] as const;
+
+// 추가 분야(체크): 상속·증여, HMRC 조사·분쟁, 기타.
+// 기타 문구는 저장 시 100자 제한에서 '…국제 자산관리 및 영국'이 잘려 있어, 완결된 항목까지만 게시하고 잘린 끝은 뺀다.
+export const EXTRA_AREAS = ["상속·증여", "HMRC 조사·분쟁"] as const;
+export const EXTRA_AREAS_OTHER =
+  "임직원 주식보상제도(EMI, Share Incentive Schemes), 스타트업 및 벤처기업 투자 세제(EIS/SEIS), 기업 승계 및 Exit 전략";
+
+// 홈 Korea Desk 패널의 고정 문구 3개. 첫째·둘째는 그대로, 셋째는 확인 답(영국 공인 변호사, 세무사, 회계사 자격증 소지자)으로 교체.
+export const KOREA_DESK_POINTS = [
+  "20년 이상 한국 기업·투자자 자문 경험",
+  "한국어·영어 구사",
+  LAWYER.credentials,
 ] as const;
 export const KOREA_ENTRY = [
   ["Business model and market access", "Identify your proposed activities, customers and sector. Confirm whether licences, approvals or foreign-investment restrictions require local review."],
@@ -82,7 +148,7 @@ export const SPEAKING_TOPICS = [
 ] as const;
 
 export function speakingOutline(topic: (typeof SPEAKING_TOPICS)[number]) {
-  return [`주제 ${topic.id}: ${topic.title}`, `연사: 윤유리 영국 변호사 · Brabners 세무 파트너`, `권장 시간: ${topic.minutes}분`, `추천 대상: ${topic.audience}`, "핵심 질문·내용:", ...topic.points.map((point) => `- ${point}`), `강연·세미나 섭외 문의: ${KOREA_DESK}`].join("\n");
+  return [`주제 ${topic.id}: ${topic.title}`, `연사: 윤유리 · Brabners ${LAWYER.titleKo}`, `권장 시간: ${topic.minutes}분`, `추천 대상: ${topic.audience}`, "핵심 질문·내용:", ...topic.points.map((point) => `- ${point}`), `강연·세미나 섭외 문의: ${KOREA_DESK}`].join("\n");
 }
 export type QA = [string, string];
 
@@ -174,7 +240,12 @@ export const PERSON_LD = {
   alternateName: "윤유리",
   url: siteUrl("/"),
   image: assetUrl("/og/profile.jpg"),
-  jobTitle: "Solicitor, Tax Partner",
+  jobTitle: LAWYER.titleEn,
+  memberOf: [
+    { "@type": "Organization", name: "The Law Society of England and Wales" },
+    { "@type": "Organization", name: "Chartered Institute of Taxation (CIOT)" },
+    { "@type": "Organization", name: "Chartered Institute of Management Accountants (CIMA)" },
+  ],
   knowsLanguage: ["ko", "en"],
   knowsAbout: ["UK tax", "Statutory Residence Test", "SDLT", "UK market entry", "Korea–UK double taxation", "UK corporate tax"],
   worksFor: { "@type": "Organization", name: "Brabners", url: B },
@@ -208,7 +279,15 @@ export const TRUST_STATS = [
   { value: 4, suffix: "개", label: "무료 계산·점검 도구", note: "브라우저에서만 계산" },
   { value: 3, suffix: "개", label: "기관·VC·기업 강연 주제", note: "주제 A·B·C" },
 ] as const;
-export const TRUST_MEDIA = ["KOCHAM", "Korea Weekly", "Brabners"] as const;
+// 기관·매체 6곳(윤 변호사님 확인). 로고는 쓰지 않고 이름만 글자로 표기한다(KOCHAM은 로고 사용 '확인 필요').
+export const TRUST_MEDIA = [
+  { name: "KOCHAM", relation: "강연" },
+  { name: "Korea Weekly", relation: "칼럼" },
+  { name: "Brabners LLP", relation: "소속" },
+  { name: "The Law Society of England and Wales 잉글랜드 및 웨일스 법률협회", relation: "소속" },
+  { name: "Chartered Institute of Taxation (CIOT) 영국 공인세무사 협회 · CTA", relation: "소속" },
+  { name: "Chartered Institute of Management Accountants (CIMA) 영국 공인관리회계사 협회 · ACMA", relation: "소속" },
+] as const;
 
 export const faqLd = (f: QA[]) => ({
   "@context": "https://schema.org",

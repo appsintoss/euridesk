@@ -1,7 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Menu, X, ArrowRight, ArrowUp, ShieldCheck } from "lucide-react";
-import { KOREA_DESK, PUBLISHED, PROFILE_SLOTS, PROFILE_SLOTS_EN, DISCLAIMER_KO, DISCLAIMER_EN, type QA } from "@/lib/content";
+import { KOREA_DESK, LAWYER, PUBLISHED, PROFILE_SLOTS, PROFILE_SLOTS_EN, DISCLAIMER_KO, DISCLAIMER_EN, type QA } from "@/lib/content";
 import { Button } from "@/components/ui/button";
 
 const NAV = [
@@ -59,7 +59,7 @@ export function Header() {
       <div className="mx-auto flex max-w-[1120px] items-center justify-between px-5 py-3">
         <Link to={english ? "/en" : "/"} className="font-serif text-xl font-bold tracking-wide" onClick={() => setOpen(false)}>
           Euri Yoon
-          <small className="block font-sans text-xs font-normal tracking-normal text-muted-foreground">Solicitor · Brabners</small>
+          <small className="block font-sans text-xs font-normal tracking-normal text-muted-foreground">{LAWYER.titleShort}</small>
         </Link>
         <nav className="hidden gap-6 md:flex" aria-label={english ? "Primary" : "주요 메뉴"}>
           {nav.map((n) => <Link key={n.to} to={n.to} className={linkCls} activeProps={{ className: `${linkCls} is-active` }}>{n.label}</Link>)}
@@ -107,6 +107,9 @@ export function Footer() {
         <p>{english ? "This site provides general information, not legal or tax advice. Consult a professional about your individual circumstances." : "본 사이트의 내용은 일반적인 정보 제공 목적이며 법률·세무 자문이 아닙니다. 개별 사안은 전문가와 상담하세요."}</p>
         {slots.length > 0 && <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1">{slots.map((slot) => <li key={slot}>{slot}</li>)}</ul>}
         <p className="mt-3">© 2026 Euri Yoon · <Ext href={KOREA_DESK} className="underline">Brabners Korea Desk</Ext> · {english ? "Updated" : "최종 업데이트"} {PUBLISHED}</p>
+        <p className="mt-1">
+          <Ext href={LAWYER.sraUrl} className="underline">{english ? `SRA number ${LAWYER.sraId}` : `SRA 번호 ${LAWYER.sraId}`}</Ext>
+        </p>
       </div>
     </footer>
   );

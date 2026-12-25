@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Crumb, DraftBadge, Disclaimer, Ext, Faqs, Wrap, Cta } from "./site";
 import { Link } from "@tanstack/react-router";
-import { PUBLISHED, PROFILE_URL, KOREA_DESK, type Column } from "@/lib/content";
+import { PUBLISHED, LAWYER, PROFILE_URL, KOREA_DESK, type Column } from "@/lib/content";
 import euriPortrait from "@/assets/euri-yoon.webp";
 
 const LINKEDIN = "https://uk.linkedin.com/in/euri-yoon-bba2b740";
@@ -66,7 +66,7 @@ export function Article({ c, children, cta }: { c: Column; children: ReactNode; 
         <Crumb to="/insights" label="Insights" current={c.s} />
         <h1 className="mb-4 text-[clamp(26px,5vw,38px)] font-bold">{c.t}</h1>
         <div className="mb-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-muted-foreground">
-          <span className="font-medium text-foreground">윤유리 Solicitor, Brabners</span>
+          <span className="font-medium text-foreground">{LAWYER.nameKo} {LAWYER.titleShort}</span>
           <span aria-hidden="true">·</span>
           <span>게시 <time dateTime="2026-11-16">{PUBLISHED}</time></span>
           <span aria-hidden="true">·</span>
@@ -90,8 +90,8 @@ export function Article({ c, children, cta }: { c: Column; children: ReactNode; 
           <div className="flex flex-col gap-4 sm:flex-row">
             <img src={euriPortrait} alt="윤유리 변호사" width={760} height={893} loading="lazy" className="h-20 w-20 shrink-0 rounded-full object-cover object-top" />
             <div>
-              <h2 className="mb-1 text-lg font-bold">윤유리 Solicitor · Brabners Tax Partner</h2>
-              <p className="text-sm text-muted-foreground">영국 로펌 Brabners의 Solicitor·Tax Partner로, 한국 기업의 영국 진출, 국제 세무와 주재원, 부동산·상업 세무를 다룹니다. Brabners 공식 프로필에 소개된 업무는 기업·상업 세무, 국경 간 M&A, 부동산 세무 및 국제 이동 근로자 세무입니다. 개별 업무 범위와 수임 여부는 공식 문의를 통해 확인해 주세요.</p>
+              <h2 className="mb-1 text-lg font-bold">윤유리 · Brabners {LAWYER.titleKo}</h2>
+              <p className="text-sm text-muted-foreground">영국 로펌 Brabners의 세무 파트너(Tax Partner), 코리아데스크(Korea Desk) 헤드로, 한국 기업의 영국 진출, 국제 세무와 주재원, 부동산·상업 세무를 다룹니다. Brabners 공식 프로필에 소개된 업무는 기업·상업 세무, 국경 간 M&A, 부동산 세무 및 국제 이동 근로자 세무입니다. 개별 업무 범위와 수임 여부는 공식 문의를 통해 확인해 주세요.</p>
               <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm underline underline-offset-4">
                 <Link to="/about">윤유리 소개</Link>
                 <Ext href={PROFILE_URL}>Brabners 공식 프로필 ↗</Ext>

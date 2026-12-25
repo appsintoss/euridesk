@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, Building, Building2, ClipboardCheck, Globe2, Home as HomeIcon, Landmark, ListChecks, Wallet, Youtube, type LucideIcon } from "lucide-react";
 import { Wrap, Section, Ext, cardLink } from "@/components/site";
 import { salary, gbp } from "@/lib/calc";
-import { COLUMNS, TOOLS, KOREA_DESK, B, YOUTUBE, PUBLISHED, PRACTICE_AREAS, TRUST_STATS, TRUST_MEDIA, SPEAKER_ACTIVITY, SPEAKING_TOPICS, KOREA_DESK_LD, pageHead } from "@/lib/content";
+import { COLUMNS, TOOLS, KOREA_DESK, B, YOUTUBE, PUBLISHED, LAWYER, HERO_LEAD, HERO_TAGLINE_EN, PRACTICE_AREAS, EXTRA_AREAS, EXTRA_AREAS_OTHER, KOREA_DESK_POINTS, TRUST_STATS, TRUST_MEDIA, SPEAKER_ACTIVITY, SPEAKING_TOPICS, KOREA_DESK_LD, pageHead } from "@/lib/content";
 import euriPortrait from "@/assets/euri-yoon.webp";
 import euriHeroBg from "@/assets/euri-hero-bg.webp";
 import euriHeroBg640 from "@/assets/euri-hero-bg-640.webp";
@@ -11,7 +11,7 @@ import colResidency from "@/assets/col-residency.webp";
 import colSdlt from "@/assets/col-sdlt.webp";
 
 export const Route = createFileRoute("/")({
-  head: () => pageHead("윤유리 | 영국 변호사 · 한영 국제 법률·세무", "영국 로펌 Brabners의 Solicitor·Tax Partner 윤유리. 한국 기업의 영국 진출, 주재원 세무, 영국 부동산 SDLT, HMRC 대응을 한국어로 안내합니다.", "/", [KOREA_DESK_LD]),
+  head: () => pageHead("윤유리 | 영국 변호사 · 한영 국제 법률·세무", "영국 로펌 Brabners의 세무 파트너(Tax Partner), 코리아데스크 헤드 윤유리. 한국 기업의 영국 진출, 주재원 세무, 영국 부동산 SDLT, HMRC 대응을 한국어로 안내합니다.", "/", [KOREA_DESK_LD]),
   component: Home,
 });
 
@@ -124,10 +124,10 @@ function Home() {
         />
         <div className="hero-veil" aria-hidden="true" />
         <div className="hero-content mx-auto w-full max-w-[1120px] px-5">
-          <p className="hero-eyebrow">Brabners · Solicitor · Korea Desk</p>
+          <p className="hero-eyebrow">Brabners · {LAWYER.titleEn}</p>
           <h1 className="hero-title">한국과 영국을 잇는<br />법률·세무 파트너</h1>
-          <p className="hero-sub" lang="en">Connecting Korea and the UK. Enabling International Business.</p>
-          <p className="hero-lead">법률·세무·회계를 함께 보는 관점으로, 기업과 개인의 국경 간 비즈니스를 지원하는 영국 변호사 윤유리입니다.</p>
+          <p className="hero-sub" lang="en">{HERO_TAGLINE_EN}</p>
+          <p className="hero-lead">{HERO_LEAD[0]}<br />{HERO_LEAD[1]}</p>
           <div className="hero-actions">
             <Link to="/contact" className="hero-btn hero-btn-primary">문의하기 <ArrowRight size={17} aria-hidden="true" /></Link>
             <Link to="/insights" className="hero-link">전문 칼럼 보기 <ArrowRight size={15} aria-hidden="true" /></Link>
@@ -152,7 +152,7 @@ function Home() {
             </div>
             <div className="trust-media" aria-label="기관·매체">
               <span className="text-xs tracking-[0.22em] text-muted-foreground">기관·매체</span>
-              {TRUST_MEDIA.map((name) => <span key={name}>{name}</span>)}
+              {TRUST_MEDIA.map((m) => <span key={m.name}>{m.name}<small> {m.relation}</small></span>)}
             </div>
             <div className="speaking-box">
               <div>
@@ -170,19 +170,27 @@ function Home() {
 
       <Wrap>
         <div className="reveal" data-reveal>
-          <Section eyebrow="Practice Areas" title="전문 분야" lead="영국 진출부터 세무, 부동산, 국경 간 자문까지. 각 분야의 확인 항목을 정리했습니다.">
+          <Section eyebrow="Practice Areas" title="전문 분야" lead="영국 진출부터 세무, 부동산, 기업 인수·구조조정까지. 각 분야의 업무 범위를 정리했습니다.">
             <div className="grid gap-4 sm:grid-cols-2">
               {PRACTICE_AREAS.map((a) => {
                 const Icon = PRACTICE_ICONS[a.icon];
                 return (
                   <Link key={a.title} to={a.to} className={`${cardLink} practice-tile`}>
                     <span className="practice-icon" aria-hidden="true"><Icon size={22} strokeWidth={1.7} /></span>
-                    <h3 className="mb-1 text-lg font-semibold">{a.title}</h3>
+                    <h3 className="mb-2 text-lg font-semibold">{a.title}</h3>
                     <p className="text-sm text-muted-foreground">{a.summary}</p>
-                    <span className="more">자세히 <ArrowRight size={15} className="arrow" aria-hidden="true" /></span>
+                    {a.examples && <p className="mt-3 text-sm text-muted-foreground"><span className="font-semibold text-foreground">대표 업무</span> · {a.examples}</p>}
+                    <span className="more mt-4">자세히 <ArrowRight size={15} className="arrow" aria-hidden="true" /></span>
                   </Link>
                 );
               })}
+            </div>
+            <div className="mt-6 rounded-2xl border bg-card p-5">
+              <p className="text-sm font-semibold">그 밖의 자문 분야</p>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted-foreground">
+                {EXTRA_AREAS.map((area) => <li key={area}>{area}</li>)}
+                <li>{EXTRA_AREAS_OTHER}</li>
+              </ul>
             </div>
           </Section>
         </div>
@@ -267,9 +275,7 @@ function Home() {
                   <h2 className="kd-title">한국과 영국을 잇는<br />한국어 지원 창구</h2>
                   <p className="kd-lead">한국 기업·투자자·개인의 영국 진출과, 영국 기업의 한국 진출을 Brabners의 법률·세무·회계 전문성으로 연결합니다.</p>
                   <ul className="kd-points">
-                    <li>20년 이상 한국 기업·투자자 자문 경험</li>
-                    <li>한국어·영어 구사</li>
-                    <li>영국 법률·세무·회계 통합 자문</li>
+                    {KOREA_DESK_POINTS.map((point) => <li key={point}>{point}</li>)}
                   </ul>
                   <Ext href={KOREA_DESK} className="kd-btn">Korea Desk 공식 페이지 <ArrowRight size={15} aria-hidden="true" /></Ext>
                 </div>
@@ -280,7 +286,7 @@ function Home() {
                   </figure>
                   <div className="kd-badge">
                     <span className="kd-badge-dot" aria-hidden="true" />
-                    <span><strong>Euri Yoon</strong><small>Partner · Korea Desk</small></span>
+                    <span><strong>Euri Yoon</strong><small>{LAWYER.titleEn}</small></span>
                   </div>
                 </div>
               </div>

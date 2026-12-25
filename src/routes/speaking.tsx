@@ -3,10 +3,10 @@ import { useState } from "react";
 import { Check, Copy, Mic2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Wrap, Ext, Disclaimer } from "@/components/site";
-import { SPEAKING_TOPICS, SPEAKER_ACTIVITY, KOREA_DESK, B, pageHead, speakingOutline } from "@/lib/content";
+import { SPEAKING_TOPICS, SPEAKER_ACTIVITY, KOREA_DESK, B, LAWYER, pageHead, speakingOutline } from "@/lib/content";
 
 export const Route = createFileRoute("/speaking")({
-  head: () => pageHead("Speaking | 기관·VC·기업 강연 주제 – 윤유리", "윤유리 영국 변호사·Brabners 세무 파트너의 강연 주제: 영국 진출 구조, 주재원 이중과세, 상업용 부동산과 기업 인수 세무 실사. 강연 개요와 섭외 안내.", "/speaking"),
+  head: () => pageHead("Speaking | 기관·VC·기업 강연 주제 – 윤유리", "윤유리 · Brabners 세무 파트너, 코리아데스크 헤드의 강연 주제: 영국 진출 구조, 주재원 이중과세, 상업용 부동산과 기업 인수 세무 실사. 강연 개요와 섭외 안내.", "/speaking"),
   component: SpeakingPage,
 });
 
@@ -57,9 +57,10 @@ function SpeakingPage() {
       </div>
       <section className="mt-10 border-t py-8">
         <h2 className="mb-4 text-2xl font-bold">연사 소개 · 주요 활동</h2>
-        <h3 className="mb-2 text-lg font-semibold">윤유리 영국 변호사 · Brabners 세무 파트너</h3>
-        <p className="max-w-3xl text-muted-foreground">영국 로펌 Brabners의 Solicitor·Tax Partner로 한국 기업의 영국 진출, 한영 국제 세무, 주재원과 글로벌 모빌리티, 부동산 투자 및 기업 인수 관련 법률·세무를 다룹니다. 한국어와 영어로 기업과 개인을 지원합니다.</p>
+        <h3 className="mb-2 text-lg font-semibold">윤유리 · Brabners {LAWYER.titleKo}</h3>
+        <p className="max-w-3xl text-muted-foreground">영국 로펌 Brabners의 {LAWYER.team} 팀에서 세무 파트너(Tax Partner), 코리아데스크(Korea Desk) 헤드로 일하며, 한국 기업의 영국 진출, 한영 국제 세무, 주재원과 글로벌 모빌리티, 부동산 투자 및 기업 인수 관련 법률·세무를 다룹니다. 한국어와 영어로 기업과 개인을 지원합니다.</p>
         <ul className="mt-4 list-disc space-y-2 pl-5 text-sm">
+          <li>{LAWYER.titleShort} · {LAWYER.credentials}</li>
           <li>{SPEAKER_ACTIVITY}</li>
           <li>한국 기업 대상 강연·세미나 및 한영 비즈니스 자문</li>
           <li>Brabners Insights·Korea Weekly 영국 법률·세무 칼럼 집필</li>
