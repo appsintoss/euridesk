@@ -542,7 +542,7 @@
   .hero-portrait .hero-frame img { aspect-ratio: 3 / 2; object-position: 50% 20%; }
 }
 @media (min-width: 900px) {
-  .hero-visual { margin-right: calc(-1 * (max(0px, (100vw - 1120px) / 2) + 20px)); }
+  .hero-visual { margin-left: 0; margin-right: 0; }
   .hero-portrait { width: min(100%, 470px); }
 }
 @media (min-width: 900px) and (max-height: 780px) { .hero-portrait { width: min(100%, 400px); } }
