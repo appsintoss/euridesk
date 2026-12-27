@@ -195,11 +195,10 @@ function Home() {
                   decoding="async"
                 />
               </div>
-              <figcaption className="hero-chip">Solicitor · CTA · ACMA</figcaption>
             </figure>
           </div>
           <div className="hero-actions">
-            <Link to="/contact" className="hero-btn hero-btn-primary">문의하기 <ArrowRight size={17} aria-hidden="true" /></Link>
+            <Link to="/contact" className="hero-btn hero-btn-primary">영국 진출 상담 문의 <ArrowRight size={17} aria-hidden="true" /></Link>
             <Link to="/insights" className="hero-link">전문 칼럼 보기 <ArrowRight size={15} aria-hidden="true" /></Link>
             <Ext href={YOUTUBE} className="hero-link"><Youtube size={16} aria-hidden="true" /> 유튜브 채널</Ext>
           </div>

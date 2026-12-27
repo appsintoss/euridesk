@@ -59,7 +59,6 @@ export function Header() {
       <div className="mx-auto flex max-w-[1120px] items-center justify-between px-5 py-3">
         <Link to={english ? "/en" : "/"} className="font-serif text-xl font-bold tracking-wide" onClick={() => setOpen(false)}>
           Euri Yoon
-          <small className="block font-sans text-xs font-normal tracking-normal text-muted-foreground">{LAWYER.titleShort}</small>
         </Link>
         <nav className="hidden gap-6 md:flex" aria-label={english ? "Primary" : "주요 메뉴"}>
           {nav.map((n) => <Link key={n.to} to={n.to} className={linkCls} activeProps={{ className: `${linkCls} is-active` }}>{n.label}</Link>)}
@@ -234,7 +233,7 @@ export function StickyCta() {
   if (hidden) return null;
   return (
     <Link to="/contact" className={`sticky-cta${show ? " is-on" : ""}`} tabIndex={show ? 0 : -1} aria-hidden={!show}>
-      문의하기 <ArrowRight size={16} aria-hidden="true" />
+      영국 진출 상담 문의 <ArrowRight size={16} aria-hidden="true" />
     </Link>
   );
 }
