@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useCallback, useEffect, useState } from "react";
+import { Mail } from "lucide-react";
 import { Wrap, btn, btnGhost, field } from "@/components/site";
+import { DB_MAINTENANCE_MODE, DIRECT_CONTACT } from "@/lib/content";
 import { listInquiries, updateInquiry, type Inquiry, type InquiryStatus } from "@/lib/contact";
 import { fmtSavedAt, formatProfileSections, profileAdminGet, type ProfileSection } from "@/lib/profile";
 
@@ -28,6 +30,34 @@ function fmt(iso: string) {
 }
 
 function AdminPage() {
+  // 2026-12-27 임시: 서버 점검 중에는 어드민 화면을 열지 않는다(DB 호출·저장 없음).
+  // content.ts의 DB_MAINTENANCE_MODE를 false로 바꾸면 아래 AdminPageInner가 그대로 살아난다.
+  if (DB_MAINTENANCE_MODE) {
+    return (
+      <Wrap narrow>
+        <div className="py-14 md:py-20">
+          <div className="card contact-direct p-7 md:p-10">
+            <p className="eyebrow mb-2">Euri Desk · Admin</p>
+            <h1 className="text-2xl font-bold md:text-3xl">관리자·문의함 화면 점검 중</h1>
+            <p className="mt-4 text-[15px] leading-relaxed">
+              관리자·문의함 화면은 현재 서버 점검 중입니다(1월 10일 이후 재오픈 예정). 급한 문의 확인은{" "}
+              <a href={`mailto:${DIRECT_CONTACT.email}`} className="font-medium text-primary underline underline-offset-4">{DIRECT_CONTACT.email}</a>{" "}
+              메일함 또는 담당자에게 문의해 주세요.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              <a href={`mailto:${DIRECT_CONTACT.email}`} className={btn}>
+                <Mail size={16} aria-hidden="true" /> {DIRECT_CONTACT.email}
+              </a>
+            </div>
+          </div>
+        </div>
+      </Wrap>
+    );
+  }
+  return <AdminPageInner />;
+}
+
+function AdminPageInner() {
   const [token, setToken] = useState("");
   const [authed, setAuthed] = useState(false);
   const [items, setItems] = useState<Inquiry[]>([]);

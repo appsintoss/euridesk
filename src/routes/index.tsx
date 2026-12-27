@@ -1,12 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight, Building, Building2, ClipboardCheck, Globe2, Home as HomeIcon, Landmark, ListChecks, Wallet, Youtube, type LucideIcon } from "lucide-react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { ArrowRight, ArrowUp, ArrowUpRight, Building, Building2, ClipboardCheck, Globe2, Home as HomeIcon, Landmark, ListChecks, Wallet, Youtube, type LucideIcon } from "lucide-react";
 import { Wrap, Section, Ext, cardLink } from "@/components/site";
 import { salary, gbp } from "@/lib/calc";
 import { COLUMNS, TOOLS, KOREA_DESK, B, YOUTUBE, PUBLISHED, LAWYER, HERO_LEAD, HERO_TAGLINE_EN, PRACTICE_AREAS, EXTRA_AREAS, EXTRA_AREAS_OTHER, KOREA_DESK_POINTS, TRUST_STATS, TRUST_MEDIA, SPEAKER_ACTIVITY, SPEAKING_TOPICS, KOREA_DESK_LD, pageHead } from "@/lib/content";
 import euriPortrait from "@/assets/euri-yoon.webp";
-import euriHeroBg from "@/assets/euri-hero-bg.webp";
-import euriHeroBg640 from "@/assets/euri-hero-bg-640.webp";
 import colResidency from "@/assets/col-residency.webp";
 import colSdlt from "@/assets/col-sdlt.webp";
 
@@ -69,6 +67,75 @@ function CountUp({ value, suffix }: { value: number; suffix: string }) {
   return <span className="stat-num"><span ref={ref}>{value}</span><small>{suffix}</small></span>;
 }
 
+// 히어로 오른쪽의 섹션 진행 점(데스크톱 전용)이 가리키는 홈 섹션들.
+const RAIL_SECTIONS = [
+  { id: "about", label: "소개" },
+  { id: "practice", label: "전문분야" },
+  { id: "insights", label: "칼럼" },
+  { id: "tools", label: "도구" },
+] as const;
+
+function SectionRail() {
+  const [active, setActive] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
+    const nodes = RAIL_SECTIONS.map((s) => document.getElementById(s.id)).filter((el): el is HTMLElement => el !== null);
+    if (!nodes.length) return;
+    // 화면 중앙 부근(44%~50% 높이)을 지나는 섹션을 현재 섹션으로 표시한다.
+    const visible = new Set<string>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target.id);
+          else visible.delete(entry.target.id);
+        }
+        setActive(RAIL_SECTIONS.find((s) => visible.has(s.id))?.id ?? null);
+      },
+      { rootMargin: "-44% 0px -50% 0px", threshold: 0 },
+    );
+    nodes.forEach((node) => io.observe(node));
+    return () => io.disconnect();
+  }, []);
+
+  const jump = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
+    event.preventDefault();
+    const el = document.getElementById(id);
+    if (!el) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  };
+
+  const toTop = () => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  };
+
+  return (
+    <nav className="sec-rail" aria-label="섹션 바로가기">
+      <button type="button" className="sec-rail-item sec-rail-top" onClick={toTop} aria-label="맨 위로">
+        <ArrowUp size={13} aria-hidden="true" />
+        <span className="sec-rail-label">맨 위로</span>
+      </button>
+      <ul>
+        {RAIL_SECTIONS.map((section) => (
+          <li key={section.id}>
+            <a
+              href={`#${section.id}`}
+              className={`sec-rail-item${active === section.id ? " is-active" : ""}`}
+              aria-current={active === section.id ? "location" : undefined}
+              onClick={(event) => jump(event, section.id)}
+            >
+              <span className="sec-rail-dot" aria-hidden="true" />
+              <span className="sec-rail-label">{section.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
 function MiniSalary() {
   const [gross, setGross] = useState(60000);
   const r = salary(gross);
@@ -108,26 +175,29 @@ function Home() {
   const second = COLUMNS.sdlt;
   return (
     <>
-      <section id="hero" className="hero-bleed">
-        <img
-          id="heroBg"
-          className="hero-bg"
-          src={euriHeroBg}
-          srcSet={`${euriHeroBg640} 640w, ${euriHeroBg} 1276w`}
-          sizes="100vw"
-          alt=""
-          aria-hidden="true"
-          width={1276}
-          height={1233}
-          fetchPriority="high"
-          decoding="async"
-        />
-        <div className="hero-veil" aria-hidden="true" />
-        <div className="hero-content mx-auto w-full max-w-[1120px] px-5">
-          <p className="hero-eyebrow">Brabners · {LAWYER.titleEn}</p>
-          <h1 className="hero-title">한국과 영국을 잇는<br />법률·세무 파트너</h1>
-          <p className="hero-sub" lang="en">{HERO_TAGLINE_EN}</p>
-          <p className="hero-lead">{HERO_LEAD[0]}<br />{HERO_LEAD[1]}</p>
+      <section id="hero" className="hero-editorial">
+        <div className="hero-grid mx-auto w-full max-w-[1120px] px-5">
+          <div className="hero-copy">
+            <p className="hero-eyebrow">Brabners LLP | Tax Partner | Korea Desk</p>
+            <h1 className="hero-title">한국과 영국을 잇는<br />법률·세무 파트너</h1>
+            <p className="hero-sub" lang="en">{HERO_TAGLINE_EN}</p>
+            <p className="hero-lead">{HERO_LEAD}</p>
+          </div>
+          <div className="hero-visual">
+            <figure className="hero-portrait">
+              <div className="hero-frame">
+                <img
+                  src={euriPortrait}
+                  alt="윤유리 변호사 — Brabners 세무 파트너, Korea Desk 헤드"
+                  width={760}
+                  height={893}
+                  fetchPriority="high"
+                  decoding="async"
+                />
+              </div>
+              <figcaption className="hero-chip">Solicitor · CTA · ACMA</figcaption>
+            </figure>
+          </div>
           <div className="hero-actions">
             <Link to="/contact" className="hero-btn hero-btn-primary">문의하기 <ArrowRight size={17} aria-hidden="true" /></Link>
             <Link to="/insights" className="hero-link">전문 칼럼 보기 <ArrowRight size={15} aria-hidden="true" /></Link>
@@ -136,10 +206,10 @@ function Home() {
         </div>
       </section>
 
-      <section className="trust-band" aria-labelledby="trust-title">
+      <section id="about" className="trust-band" aria-labelledby="trust-title">
         <Wrap>
-          <div className="trust-inner">
-            <p className="eyebrow mb-5">Trust &amp; Experience</p>
+          <div className="trust-peek">
+            <p className="eyebrow">Trust &amp; Experience</p>
             <h2 id="trust-title" className="sr-only">신뢰 요소</h2>
             <div className="trust-stats">
               {TRUST_STATS.map((stat) => (
@@ -150,6 +220,8 @@ function Home() {
                 </div>
               ))}
             </div>
+          </div>
+          <div className="trust-inner">
             <div className="trust-media" aria-label="기관·매체">
               <span className="text-xs tracking-[0.22em] text-muted-foreground">기관·매체</span>
               {TRUST_MEDIA.map((m) => <span key={m.name}>{m.name}<small> {m.relation}</small></span>)}
@@ -170,7 +242,7 @@ function Home() {
 
       <Wrap>
         <div className="reveal" data-reveal>
-          <Section eyebrow="Practice Areas" title="전문 분야" lead="영국 진출부터 세무, 부동산, 기업 인수·구조조정까지. 각 분야의 업무 범위를 정리했습니다.">
+          <Section id="practice" eyebrow="Practice Areas" title="전문 분야" lead="영국 진출부터 세무, 부동산, 기업 인수·구조조정까지. 각 분야의 업무 범위를 정리했습니다.">
             <div className="grid gap-4 sm:grid-cols-2">
               {PRACTICE_AREAS.map((a) => {
                 const Icon = PRACTICE_ICONS[a.icon];
@@ -196,7 +268,7 @@ function Home() {
         </div>
 
         <div className="reveal" data-reveal>
-          <Section eyebrow="Insights" title="최근 칼럼" lead="영국 세무와 법률 이슈를 한국어로 풀어 씁니다.">
+          <Section id="insights" eyebrow="Insights" title="최근 칼럼" lead="영국 세무와 법률 이슈를 한국어로 풀어 씁니다.">
             <div className="grid gap-4 md:grid-cols-3">
               <Link to={featured.to} className={cardLink}>
                 <div className="mb-3 aspect-[16/9] overflow-hidden rounded-xl bg-soft">
@@ -236,7 +308,7 @@ function Home() {
         </div>
 
         <div className="reveal" data-reveal>
-          <Section eyebrow="Tools" title="직접 계산해 보세요" lead="입력값은 브라우저에서만 사용하며 저장되지 않습니다.">
+          <Section id="tools" eyebrow="Tools" title="직접 계산해 보세요" lead="입력값은 브라우저에서만 사용하며 저장되지 않습니다.">
             <MiniSalary />
             <div className="grid gap-4 sm:grid-cols-2">
               {TOOLS.map((t) => {
@@ -281,19 +353,24 @@ function Home() {
                 </div>
                 <div className="kd-stage">
                   <div className="kd-plate" aria-hidden="true" />
-                  <figure className="kd-photo">
-                    <img src={euriPortrait} alt="윤유리 변호사 — Brabners Korea Desk" width={760} height={893} loading="lazy" />
+                  <figure className="kd-card">
+                    <p className="kd-card-org">Brabners LLP</p>
+                    <p className="kd-card-title">Korea Desk</p>
+                    <span className="kd-card-rule" aria-hidden="true" />
+                    <p className="kd-card-ko">한국과 영국을 잇는<br />한국어 지원 창구</p>
+                    <figcaption className="kd-card-foot">
+                      <span className="kd-card-dot" aria-hidden="true" />
+                      <span><strong>Euri Yoon</strong><small>{LAWYER.titleEn}</small></span>
+                    </figcaption>
                   </figure>
-                  <div className="kd-badge">
-                    <span className="kd-badge-dot" aria-hidden="true" />
-                    <span><strong>Euri Yoon</strong><small>{LAWYER.titleEn}</small></span>
-                  </div>
                 </div>
               </div>
             </div>
           </section>
         </div>
       </Wrap>
+
+      <SectionRail />
     </>
   );
 }

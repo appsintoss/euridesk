@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
+import { Mail } from "lucide-react";
 import { Wrap, btn, btnGhost, field } from "@/components/site";
+import { DB_MAINTENANCE_MODE, DIRECT_CONTACT } from "@/lib/content";
 import {
   BRAND_OPTIONS,
   CONSENT_OPTIONS,
@@ -208,6 +210,35 @@ function SectionCard({ no, title, lead, children }: { no: string; title: string;
 type Phase = "loading" | "invalid" | "ready" | "error";
 
 function InfoPage() {
+  // 2026-12-27 임시: 서버 점검 중에는 정보 확인 양식을 닫고 안내 카드만 보여준다(DB 호출 없음).
+  // content.ts의 DB_MAINTENANCE_MODE를 false로 바꾸면 아래 InfoPageInner가 그대로 살아난다.
+  if (DB_MAINTENANCE_MODE) {
+    return (
+      <Wrap narrow>
+        <div className="py-14 md:py-20">
+          <div className="card contact-direct p-7 md:p-10">
+            <p className="eyebrow mb-2">Euri Desk · 정보 확인</p>
+            <h1 className="text-2xl font-bold md:text-3xl">정보 확인 양식 점검 중</h1>
+            <p className="mt-4 text-[15px] leading-relaxed">
+              정보 확인 양식은 현재 서버 점검 중으로 잠시 닫아 두었습니다(1월 10일 이후 재오픈 예정). 추가 수정·보완 사항은
+              카카오톡 또는 이메일(
+              <a href={`mailto:${DIRECT_CONTACT.email}`} className="font-medium text-primary underline underline-offset-4">{DIRECT_CONTACT.email}</a>
+              )로 편하게 전달해 주세요.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              <a href={`mailto:${DIRECT_CONTACT.email}`} className={btn}>
+                <Mail size={16} aria-hidden="true" /> 이메일로 전달하기
+              </a>
+            </div>
+          </div>
+        </div>
+      </Wrap>
+    );
+  }
+  return <InfoPageInner />;
+}
+
+function InfoPageInner() {
   const search = Route.useSearch();
   const searchK = search.k ?? null;
   // 첫 렌더(정적 HTML과 하이드레이션)는 항상 같은 '불러오는 중' 화면을 그려

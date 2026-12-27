@@ -1,15 +1,93 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Wrap, Ext, btn, field, label } from "@/components/site";
-import { KOREA_DESK, pageHead } from "@/lib/content";
+import { ArrowRight, Check, Copy, Mail, Phone } from "lucide-react";
+import { Wrap, Ext, btn, btnGhost, field, label } from "@/components/site";
+import { DB_MAINTENANCE_MODE, DIRECT_CONTACT, KOREA_DESK, pageHead } from "@/lib/content";
 import { submitInquiry, type InquiryTopic } from "@/lib/contact";
 
 export const Route = createFileRoute("/contact")({
-  head: () => pageHead("Contact | Brabners Korea Desk 문의 – 윤유리", "영국 법률·세무 자문 문의는 Brabners Korea Desk 공식 경로로 안내합니다. 강연, 인터뷰, 협업 문의는 아래 양식으로 보내주세요.", "/contact"),
+  head: () => pageHead("Contact | Brabners Korea Desk 문의 – 윤유리", "영국 법률·세무 자문 문의는 Brabners Korea Desk 공식 경로로 안내합니다. 윤유리 변호사에게 이메일·전화로 직접 문의할 수 있습니다.", "/contact"),
   component: Page,
 });
 
 const TOPICS: InquiryTopic[] = ["강연", "미디어", "협업", "기타"];
+
+async function copyText(text: string): Promise<boolean> {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // 아래 fallback으로 넘어간다.
+  }
+  try {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(area);
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
+function DirectContactCard() {
+  const [copied, setCopied] = useState<"idle" | "ok" | "fail">("idle");
+  const { email, phone, phoneHref } = DIRECT_CONTACT;
+
+  async function onCopy() {
+    const ok = await copyText(email);
+    setCopied(ok ? "ok" : "fail");
+    window.setTimeout(() => setCopied("idle"), 2400);
+  }
+
+  return (
+    <section className="contact-direct card p-6 md:p-8" aria-labelledby="direct-contact-title">
+      <p className="eyebrow mb-2">Direct contact</p>
+      <h2 id="direct-contact-title" className="text-xl font-bold md:text-2xl">윤유리 변호사에게 직접 문의하기</h2>
+      <p className="mt-2 text-[15px] text-muted-foreground">
+        현재 온라인 문의 폼 점검 중으로, 아래 이메일로 직접 연락해 주세요.
+      </p>
+
+      <div className="mt-5">
+        <a href={`mailto:${email}`} className="contact-direct-email">{email}</a>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <a href={`mailto:${email}`} className={btn}>
+            <Mail size={16} aria-hidden="true" /> 이메일 보내기
+          </a>
+          <button type="button" onClick={onCopy} className={btnGhost} aria-live="polite">
+            {copied === "ok" ? <><Check size={16} aria-hidden="true" /> 복사되었습니다</> : <><Copy size={16} aria-hidden="true" /> 이메일 주소 복사</>}
+          </button>
+        </div>
+        {copied === "fail" && (
+          <p className="mt-2 text-sm text-red-600" role="alert">
+            자동 복사가 안 되었습니다. 주소를 길게 눌러 복사해 주세요: {email}
+          </p>
+        )}
+      </div>
+
+      <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px]">
+        <span className="inline-flex items-center gap-1.5 font-semibold"><Phone size={15} aria-hidden="true" /> 전화</span>
+        <a href={phoneHref} className="font-semibold text-primary underline underline-offset-4">{phone}</a>
+      </p>
+
+      <p className="mt-5 text-sm text-muted-foreground" lang="en">
+        Our online inquiry form is temporarily unavailable. Please contact Euri Yoon directly at{" "}
+        <a href={`mailto:${email}`} className="font-medium text-foreground underline underline-offset-2">{email}</a>{" "}
+        or {phone}.
+      </p>
+      <p className="mt-3 text-xs text-muted-foreground">
+        온라인 문의 폼은 점검 후 다시 열 예정입니다. 보내주신 문의는 확인 후 순서대로 답변드립니다.
+      </p>
+    </section>
+  );
+}
 
 function InquiryForm() {
   const [name, setName] = useState("");
@@ -96,14 +174,17 @@ function Page() {
     <Wrap narrow>
       <div className="py-10">
         <h1 className="mb-4 text-4xl font-bold">Contact</h1>
-        <div className="card p-6">
+        {DB_MAINTENANCE_MODE && <DirectContactCard />}
+        <div className={`card p-6${DB_MAINTENANCE_MODE ? " mt-6" : ""}`}>
           <h2 className="text-xl font-bold">법률 · 세무 자문 문의</h2>
           <p className="mt-2 text-sm text-muted-foreground">영국 법률·세무 자문 문의는 Brabners Korea Desk의 공식 접수 경로로 안내합니다.</p>
-          <Ext href={KOREA_DESK} className={`${btn} mt-4`}>Korea Desk 문의</Ext>
+          <Ext href={KOREA_DESK} className={`${btn} mt-4`}>Korea Desk 공식 페이지 <ArrowRight size={16} aria-hidden="true" /></Ext>
         </div>
-        <div className="mt-6">
-          <InquiryForm />
-        </div>
+        {!DB_MAINTENANCE_MODE && (
+          <div className="mt-6">
+            <InquiryForm />
+          </div>
+        )}
       </div>
     </Wrap>
   );

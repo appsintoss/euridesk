@@ -244,26 +244,11 @@ export function SiteEffects() {
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     document.documentElement.classList.add("js");
-    const bg = document.getElementById("heroBg");
-    if (reduce && bg) bg.style.removeProperty("--hero-shift");
-    let raf = 0;
-    const onScroll = () => {
-      setShowTop(window.scrollY > 380);
-      if (bg && !reduce && !raf) {
-        raf = requestAnimationFrame(() => {
-          raf = 0;
-          bg.style.setProperty("--hero-shift", `${(Math.min(window.scrollY, 500) * 0.2).toFixed(1)}px`);
-        });
-      }
-    };
+    const onScroll = () => setShowTop(window.scrollY > 380);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      if (raf) cancelAnimationFrame(raf);
-    };
+    return () => window.removeEventListener("scroll", onScroll);
   }, [pathname]);
 
   useEffect(() => {

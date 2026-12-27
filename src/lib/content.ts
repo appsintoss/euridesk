@@ -45,12 +45,23 @@ export const LAWYER = {
   sraUrl: "https://www.sra.org.uk/solicitors-register",
 } as const;
 
-// 히어로 설명 3줄(한국어 2줄 + 영문 태그라인).
-export const HERO_LEAD = [
-  "한국과 영국을 연결하는 법률·세무·비즈니스 전략 전문가",
-  "법률, 세무, 회계 및 기업 경영을 아우르는 전문성을 바탕으로 한국 기업과 투자자의 성공적인 영국 진출과 지속적인 성장을 지원합니다.",
-] as const;
+// 히어로 설명 문장(2026-12-27 윤유리 변호사님 확인 최종 문구)과 영문 태그라인.
+export const HERO_LEAD =
+  "법률, 세무, 회계 및 기업 경영을 아우르는 전문성을 바탕으로 한국 기업과 투자자 및 개인의 성공적인 영국 진출과 국경 간 비즈니스를 지원하는 영국 변호사 윤유리입니다.";
 export const HERO_TAGLINE_EN = "Bridging Korea and the UK through integrated legal, tax and commercial expertise.";
+
+// 2026-12-27 임시: Supabase(문의 폼·정보 확인·어드민) 서버 점검으로 DB를 쓰는 화면을 닫아 둔다.
+// false로 되돌리면 /contact 문의 폼, /info, /admin이 한 번에 원래대로 돌아온다. (1월 10일 이후 재오픈 예정)
+export const DB_MAINTENANCE_MODE = true;
+
+// 2026-12-27 임시 직접 연락처 — Brabners 공식 프로필 페이지(brabners.com/people/euri-yoon) 기준.
+// 온라인 문의 폼 점검 중에만 /contact·/info·/admin에서 사용하며, 폼을 다시 열면 이 값은 쓰지 않는다.
+export const DIRECT_CONTACT = {
+  email: "euri.yoon@brabners.com",
+  phone: "0207 362 5900",
+  phoneHref: "tel:+442073625900",
+  profile: B + "/people/euri-yoon",
+} as const;
 
 // 홈 「전문 분야」 카드 4개. 이름·업무 범위·대표 업무는 윤 변호사님이 입력한 값.
 // property 분야명은 입력이 비어 있어 기존 이름을 유지한다.
