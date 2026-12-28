@@ -1,5 +1,5 @@
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { COLUMNS, DISCLAIMER_EN, DISCLAIMER_KO, ENTRY, EXTRA_AREAS, EXTRA_AREAS_OTHER, FAQ, KOREA_DESK, KOREA_DESK_POINTS, KOREA_ENTRY, LAWYER, PRACTICE_AREAS, SITE_URL, SPEAKER_ACTIVITY, SPEAKING_TOPICS, TOOLS, TRUST_MEDIA, TRUST_STATS, languageAlternates, siteUrl } from "../src/lib/content";
+import { AUDIENCES_KO, COLUMNS, DISCLAIMER_EN, DISCLAIMER_KO, ENTRY, EXTRA_AREAS, EXTRA_AREAS_OTHER, FAQ, KOREA_DESK, KOREA_DESK_POINTS, KOREA_ENTRY, LAWYER, PRACTICE_AREAS, PROCESS_STEPS, SITE_URL, SPEAKER_ACTIVITY, SPEAKING_TOPICS, TOOLS, TRUST_MEDIA, TRUST_STATS, languageAlternates, siteUrl } from "../src/lib/content";
 import { salary, sdltNonResidential } from "../src/lib/calc";
 import { AS_OF_LABEL, QUESTIONS, GRADES, COSTS, FLAG_DISPLAY_ORDER } from "../src/features/uk-entry-check/data";
 
@@ -69,6 +69,8 @@ const markdown = [
   "## 신뢰 요소 · 기관·매체 · 강연",
   "",
   `- ${TRUST_STATS.map((s) => `${s.value}${s.suffix} ${s.label}`).join("; ")}.`,
+  `- 이런 분께 도움이 됩니다: ${AUDIENCES_KO.map((a) => `${a.title} — ${a.body}`).join(" / ")}`,
+  `- 상담 진행 방식: ${PROCESS_STEPS.map((s) => `${s.num} ${s.title} — ${s.body}`).join(" → ")}`,
   `- 기관·매체: ${TRUST_MEDIA.map((m) => `${m.name}(${m.relation})`).join(", ")}.`,
   `- SRA 번호: ${LAWYER.sraId}.`,
   `- Korea Desk 소개 문구: ${KOREA_DESK_POINTS.join("; ")}.`,

@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
-import { ArrowRight, ArrowUp, ArrowUpRight, Building, Building2, ClipboardCheck, Globe2, Home as HomeIcon, Landmark, ListChecks, Wallet, Youtube, type LucideIcon } from "lucide-react";
+import { ArrowRight, ArrowUp, ArrowUpRight, Building, Building2, ClipboardCheck, Globe2, Home as HomeIcon, Landmark, ListChecks, Users, Wallet, Youtube, type LucideIcon } from "lucide-react";
 import { Wrap, Section, Ext, cardLink } from "@/components/site";
 import { salary, gbp } from "@/lib/calc";
-import { COLUMNS, TOOLS, KOREA_DESK, B, YOUTUBE, PUBLISHED, LAWYER, HERO_LEAD, HERO_TAGLINE_EN, PRACTICE_AREAS, EXTRA_AREAS, EXTRA_AREAS_OTHER, KOREA_DESK_POINTS, TRUST_STATS, TRUST_MEDIA, SPEAKER_ACTIVITY, SPEAKING_TOPICS, KOREA_DESK_LD, pageHead } from "@/lib/content";
+import { COLUMNS, TOOLS, KOREA_DESK, B, YOUTUBE, PUBLISHED, LAWYER, HERO_LEAD, HERO_TAGLINE_EN, PRACTICE_AREAS, EXTRA_AREAS, EXTRA_AREAS_OTHER, KOREA_DESK_POINTS, TRUST_STATS, TRUST_MEDIA, SPEAKER_ACTIVITY, SPEAKING_TOPICS, AUDIENCES_KO, PROCESS_STEPS, CTA_BAND, KOREA_DESK_LD, pageHead } from "@/lib/content";
 import euriPortrait from "@/assets/euri-yoon.webp";
 import colResidency from "@/assets/col-residency.webp";
 import colSdlt from "@/assets/col-sdlt.webp";
@@ -25,6 +25,12 @@ const TOOL_ICONS: Record<(typeof TOOLS)[number]["icon"], LucideIcon> = {
   sdlt: Building,
   residency: ClipboardCheck,
   checklist: ListChecks,
+};
+
+const AUDIENCE_ICONS: Record<(typeof AUDIENCES_KO)[number]["icon"], LucideIcon> = {
+  building: Building2,
+  people: Users,
+  property: HomeIcon,
 };
 
 function CountUp({ value, suffix }: { value: number; suffix: string }) {
@@ -70,7 +76,9 @@ function CountUp({ value, suffix }: { value: number; suffix: string }) {
 // 히어로 오른쪽의 섹션 진행 점(데스크톱 전용)이 가리키는 홈 섹션들.
 const RAIL_SECTIONS = [
   { id: "about", label: "소개" },
+  { id: "who", label: "대상" },
   { id: "practice", label: "전문분야" },
+  { id: "process", label: "상담 절차" },
   { id: "insights", label: "칼럼" },
   { id: "tools", label: "도구" },
 ] as const;
@@ -241,6 +249,24 @@ function Home() {
 
       <Wrap>
         <div className="reveal" data-reveal>
+          <Section id="who" eyebrow="Who It Helps" title="이런 분께 도움이 됩니다" lead="영국에서 첫 결정을 앞둔 기업과 개인을 돕습니다.">
+            <div className="grid gap-4 md:grid-cols-3">
+              {AUDIENCES_KO.map((audience) => {
+                const Icon = AUDIENCE_ICONS[audience.icon];
+                return (
+                  <Link key={audience.title} to={audience.to} className={`${cardLink} p-5`}>
+                    <span className="practice-icon" aria-hidden="true"><Icon size={22} strokeWidth={1.7} /></span>
+                    <h3 className="mb-1.5 text-base font-semibold">{audience.title}</h3>
+                    <p className="text-sm text-muted-foreground">{audience.body}</p>
+                    <span className="more mt-4">{audience.linkLabel} <ArrowRight size={15} className="arrow" aria-hidden="true" /></span>
+                  </Link>
+                );
+              })}
+            </div>
+          </Section>
+        </div>
+
+        <div className="reveal" data-reveal>
           <Section id="practice" eyebrow="Practice Areas" title="전문 분야" lead="영국 진출부터 세무, 부동산, 기업 인수·구조조정까지. 각 분야의 업무 범위를 정리했습니다.">
             <div className="grid gap-4 sm:grid-cols-2">
               {PRACTICE_AREAS.map((a) => {
@@ -263,6 +289,26 @@ function Home() {
                 <li>{EXTRA_AREAS_OTHER}</li>
               </ul>
             </div>
+          </Section>
+        </div>
+
+        <div className="reveal" data-reveal>
+          <Section id="process" eyebrow="How It Works" title="상담 진행 방식" lead="문의부터 자문 방향 안내까지, 네 단계로 진행합니다.">
+            <ol className="process-grid">
+              {PROCESS_STEPS.map((step) => (
+                <li key={step.num} className="card process-card">
+                  <div className="process-num-row">
+                    <span className="process-num">{step.num}</span>
+                    <span className="process-kicker">{step.kicker}</span>
+                  </div>
+                  <h3>{step.title}</h3>
+                  <p>{step.body}</p>
+                  {"cta" in step && (
+                    <Link to={step.cta.to} className="process-btn">{step.cta.label} <ArrowRight size={15} aria-hidden="true" /></Link>
+                  )}
+                </li>
+              ))}
+            </ol>
           </Section>
         </div>
 
@@ -363,6 +409,22 @@ function Home() {
                     </figcaption>
                   </figure>
                 </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </Wrap>
+
+      <Wrap>
+        <div className="reveal" data-reveal>
+          <section className="cta-band-wrap" aria-labelledby="cta-band-title">
+            <div className="cta-band">
+              <p className="cta-band-eyebrow">Contact</p>
+              <h2 id="cta-band-title" className="cta-band-title">{CTA_BAND.title}</h2>
+              <p className="cta-band-body">{CTA_BAND.body}</p>
+              <div className="cta-band-actions">
+                <Link to="/contact" className="cta-band-btn">{CTA_BAND.primary} <ArrowRight size={16} aria-hidden="true" /></Link>
+                <Ext href={YOUTUBE} className="cta-band-btn cta-band-btn-ghost"><Youtube size={17} aria-hidden="true" /> {CTA_BAND.secondary}</Ext>
               </div>
             </div>
           </section>

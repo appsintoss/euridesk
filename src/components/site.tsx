@@ -89,7 +89,7 @@ export function Header() {
             {nav.map((n) => (
               <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="mobile-link" activeProps={{ className: "mobile-link is-active" }}>{n.label}</Link>
             ))}
-            <Link to="/contact" onClick={() => setOpen(false)} className="mobile-link is-cta">문의하기 <ArrowRight size={16} aria-hidden="true" /></Link>
+            <Link to="/contact" onClick={() => setOpen(false)} className="mobile-link is-cta">{english ? "Contact" : "문의하기"} <ArrowRight size={16} aria-hidden="true" /></Link>
           </nav>
         </div>
       )}
@@ -102,7 +102,7 @@ export function Footer() {
   const slots = english ? PROFILE_SLOTS_EN : PROFILE_SLOTS;
   return (
     <footer className="mt-16 border-t bg-card">
-      <div className="mx-auto max-w-[1120px] px-5 py-10 text-sm text-muted-foreground">
+      <div className="mx-auto max-w-[1120px] px-5 pb-28 pt-10 text-sm text-muted-foreground md:py-10">
         <p>{english ? "This site provides general information, not legal or tax advice. Consult a professional about your individual circumstances." : "본 사이트의 내용은 일반적인 정보 제공 목적이며 법률·세무 자문이 아닙니다. 개별 사안은 전문가와 상담하세요."}</p>
         {slots.length > 0 && <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1">{slots.map((slot) => <li key={slot}>{slot}</li>)}</ul>}
         <p className="mt-3">© 2026 Euri Yoon · <Ext href={KOREA_DESK} className="underline">Brabners Korea Desk</Ext> · {english ? "Updated" : "최종 업데이트"} {PUBLISHED}</p>
@@ -208,6 +208,7 @@ export const label = "mt-4 block text-sm font-medium first:mt-0";
 
 export function StickyCta() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const english = pathname === "/en" || pathname.startsWith("/en/");
   const hidden = pathname === "/contact" || pathname.startsWith("/contact/") || pathname.startsWith("/admin") || pathname.startsWith("/info");
   const [show, setShow] = useState(false);
 
@@ -233,7 +234,7 @@ export function StickyCta() {
   if (hidden) return null;
   return (
     <Link to="/contact" className={`sticky-cta${show ? " is-on" : ""}`} tabIndex={show ? 0 : -1} aria-hidden={!show}>
-      영국 진출 상담 문의 <ArrowRight size={16} aria-hidden="true" />
+      {english ? "UK entry enquiry" : "영국 진출 상담 문의"} <ArrowRight size={16} aria-hidden="true" />
     </Link>
   );
 }

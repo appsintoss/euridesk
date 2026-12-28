@@ -287,9 +287,95 @@ export const breadcrumbLd = (items: [string, string][]) => ({
 /** 사실 확인이 필요한 수치·기관·강연 정보. 사이트와 Brabners 공식 Korea Desk 페이지에 있는 값만 둔다. */
 export const TRUST_STATS = [
   { value: 20, suffix: "+년", label: "한국 기업·투자자 자문 경험", note: "Brabners Korea Desk 공식 페이지 기준" },
-  { value: 4, suffix: "개", label: "무료 계산·점검 도구", note: "브라우저에서만 계산" },
-  { value: 3, suffix: "개", label: "기관·VC·기업 강연 주제", note: "주제 A·B·C" },
+  { value: 3, suffix: "개 자격", label: "영국 변호사·CTA·ACMA", note: "영국 공인 변호사·세무사(CTA)·관리회계사(ACMA)" },
+  { value: 4, suffix: "개", label: "무료 계산·점검 도구", note: "브라우저에서만 계산·저장 안 함" },
+  { value: 2, suffix: "개 언어", label: "한국어·영어 상담", note: "상담·안내 지원" },
 ] as const;
+
+export const TRUST_STATS_EN = [
+  { value: 20, suffix: "+ years", label: "Advising Korean businesses and investors", note: "Based on the Brabners Korea Desk page" },
+  { value: 3, suffix: "qualifications", label: "UK solicitor, CTA and ACMA", note: "Solicitor, Chartered Tax Adviser and Chartered Management Accountant" },
+  { value: 4, suffix: "free tools", label: "Calculators and checklists", note: "Runs in your browser; nothing is stored" },
+  { value: 2, suffix: "languages", label: "Korean and English", note: "Support in either language" },
+] as const;
+
+// 홈 「이런 분께 도움이 됩니다」 3카드. 각 카드의 링크는 이미 공개된 안내 페이지로만 연결한다.
+export const AUDIENCES_KO = [
+  {
+    icon: "building",
+    title: "영국 법인·지사 설립을 준비하는 한국 기업",
+    body: "법인과 지사 중 어떤 형태가 맞는지, 설립 전에 세무·지배구조부터 점검합니다.",
+    to: "/tools/uk-entry-checklist",
+    linkLabel: "영국 진출 체크리스트 보기",
+  },
+  {
+    icon: "people",
+    title: "영국에 파견되는 주재원·원격근무자와 가족",
+    body: "세무 거주자 판단과 한영 이중과세 문제를 파견 전에 함께 검토합니다.",
+    to: "/insights/uk-tax-residency-for-korean-expats",
+    linkLabel: "세무 거주자 판단 기준 보기",
+  },
+  {
+    icon: "property",
+    title: "영국 부동산에 투자하는 개인·기업",
+    body: "상업용·주거용 부동산의 매입부터 보유, 매각까지 세금 문제를 함께 검토합니다.",
+    to: "/insights/uk-commercial-property-sdlt",
+    linkLabel: "SDLT 세율과 계산 예시 보기",
+  },
+] as const;
+
+export const AUDIENCES_EN = [
+  {
+    icon: "building",
+    title: "Korean companies setting up a UK company or branch",
+    body: "Review the choice between a company and a branch, and the tax and governance points to settle before incorporation.",
+    to: "/en/korea-entry-checklist",
+    linkLabel: "Korea entry checklist",
+  },
+  {
+    icon: "people",
+    title: "Seconded and remote employees moving to the UK with family",
+    body: "Review UK tax residency and Korea–UK double taxation before the move.",
+    to: "/contact",
+    linkLabel: "Ask about UK tax residency",
+  },
+  {
+    icon: "property",
+    title: "Individuals and companies investing in UK property",
+    body: "Review the tax issues across buying, holding and selling commercial or residential property.",
+    to: "/contact",
+    linkLabel: "Discuss a property investment",
+  },
+] as const;
+
+// 홈 「상담 진행 방식」 4단계.
+export const PROCESS_STEPS = [
+  { num: "01", kicker: "문의", title: "문의 남기기", body: "상담 문의 페이지에서 상황을 간단히 적어 보내 주세요.", cta: { label: "상담 문의 페이지", to: "/contact" } },
+  { num: "02", kicker: "검토", title: "사전 검토", body: "보내 주신 상황과 자료를 먼저 확인합니다." },
+  { num: "03", kicker: "상담", title: "상담 (한국어·영어)", body: "한국어 또는 영어로 상담을 진행합니다." },
+  { num: "04", kicker: "안내", title: "자문 범위와 진행 방향 안내", body: "필요한 자문의 범위와 다음 단계를 정리해 안내합니다." },
+] as const;
+
+export const PROCESS_STEPS_EN = [
+  { num: "01", kicker: "Enquiry", title: "Get in touch", body: "Use the contact page to send a brief outline of your situation.", cta: { label: "Contact page", to: "/contact" } },
+  { num: "02", kicker: "Review", title: "Initial review", body: "We first review the circumstances and documents you send." },
+  { num: "03", kicker: "Consultation", title: "Consultation (Korean or English)", body: "The consultation is held in Korean or English." },
+  { num: "04", kicker: "Next steps", title: "Scope and next steps", body: "We set out the scope of advice needed and the direction for the next steps." },
+] as const;
+
+export const CTA_BAND = {
+  title: "영국 진출, 첫 단추부터 함께 점검하세요.",
+  body: "한국어 또는 영어로 상담합니다. 법인 설립, 세무 거주자, 부동산, M&A까지 한 자리에서 검토합니다.",
+  primary: "영국 진출 상담 문의",
+  secondary: "유튜브 채널",
+} as const;
+
+export const CTA_BAND_EN = {
+  title: "Start your UK plans with a first review.",
+  body: "Consultations are available in Korean or English — company setup, tax residency, property and M&A can be reviewed together.",
+  primary: "Enquire about the UK",
+  secondary: "YouTube channel",
+} as const;
 // 기관·매체 6곳(윤 변호사님 확인). 로고는 쓰지 않고 이름만 글자로 표기한다(KOCHAM은 로고 사용 '확인 필요').
 export const TRUST_MEDIA = [
   { name: "KOCHAM", relation: "강연" },
