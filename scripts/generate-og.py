@@ -63,7 +63,7 @@ def default_html() -> str:
     <div class="name">윤유리</div>
     <div class="role">영국 변호사 · Brabners Korea Desk<small>Euri Yoon · Solicitor, Tax Partner</small></div>
   </div>
-  <div class="foot"><span>한국과 영국을 잇는 법률·세무 파트너</span><span>appsintoss.github.io/euridesk</span></div>
+  <div class="foot"><span>한국과 영국을 잇는 법률·세무 파트너</span><span>euriyoon.com</span></div>
 </div></body></html>"""
 
 
@@ -85,7 +85,7 @@ h1 {{ font-size:64px; line-height:1.34; max-width:960px; }}
   </div>
   <div class="foot">
     <div class="author"><img src="{PORTRAIT}" alt=""><div><div style="color:#fff;font-size:22px;font-weight:600">윤유리 Solicitor, Brabners</div><div style="font-size:18px">Brabners Korea Desk · 2026/27 기준</div></div></div>
-    <span>appsintoss.github.io/euridesk</span>
+    <span>euriyoon.com</span>
   </div>
 </div></body></html>"""
 

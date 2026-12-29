@@ -4,7 +4,7 @@ import { salary, sdltNonResidential } from "../src/lib/calc";
 import { AS_OF_LABEL, QUESTIONS, GRADES, COSTS, FLAG_DISPLAY_ORDER } from "../src/features/uk-entry-check/data";
 
 // Build-time utility only: static public assets require no runtime server.
-// Internal links are always absolute (https://…/euridesk/…) because the site is served from a sub-path.
+// Internal links are always absolute (https://euriyoon.com/…).
 const paths = readdirSync("src/routes")
   .filter((file) => /\.tsx?$/.test(file) && file !== "__root.tsx")
   .flatMap((file) => {

@@ -6,7 +6,7 @@ const ENV_SITE_URL =
   (typeof import.meta !== "undefined" && (import.meta as unknown as { env?: Record<string, string | undefined> }).env?.["VITE_SITE_URL"]) ||
   (typeof process !== "undefined" ? process.env?.["SITE_URL"] : undefined) ||
   "";
-export const SITE_URL = (ENV_SITE_URL || "https://appsintoss.github.io/euridesk").replace(/\/+$/, "");
+export const SITE_URL = (ENV_SITE_URL || "https://euriyoon.com").replace(/\/+$/, "");
 export const siteUrl = (path: string) => {
   const p = path.startsWith("/") ? path : `/${path}`;
   return SITE_URL + (p.endsWith("/") ? p : `${p}/`);

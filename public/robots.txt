@@ -37,4 +37,4 @@ Disallow: /admin
 Disallow: /info
 
 # English pages /en and /en/korea-entry-checklist are included in Allow: / above.
-Sitemap: https://appsintoss.github.io/euridesk/sitemap.xml
+Sitemap: https://euriyoon.com/sitemap.xml
