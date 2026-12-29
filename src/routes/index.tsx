@@ -9,7 +9,7 @@ import colResidency from "@/assets/col-residency.webp";
 import colSdlt from "@/assets/col-sdlt.webp";
 
 export const Route = createFileRoute("/")({
-  head: () => pageHead("윤유리 | 영국 변호사 · 한영 국제 법률·세무", "영국 로펌 Brabners의 세무 파트너(Tax Partner), 코리아데스크 헤드 윤유리. 한국 기업의 영국 진출, 주재원 세무, 영국 부동산 SDLT, HMRC 대응을 한국어로 안내합니다.", "/", [KOREA_DESK_LD]),
+  head: () => pageHead("윤유리 | 영국 변호사 · 한영 국제 법률·세무", "영국 로펌 Brabners 세무 파트너 윤유리 변호사. 영국 거주자 세무·SDLT·HMRC 대응을 한국어로 안내합니다.", "/", [KOREA_DESK_LD]),
   component: Home,
 });
 
