@@ -1,5 +1,5 @@
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { AUDIENCES_KO, COLUMNS, DISCLAIMER_EN, DISCLAIMER_KO, ENTRY, EXTRA_AREAS, EXTRA_AREAS_OTHER, FAQ, KOREA_DESK, KOREA_DESK_POINTS, KOREA_ENTRY, LAWYER, PRACTICE_AREAS, PROCESS_STEPS, SITE_URL, SPEAKER_ACTIVITY, SPEAKING_TOPICS, TOOLS, TRUST_MEDIA, TRUST_STATS, languageAlternates, siteUrl } from "../src/lib/content";
+import { AUDIENCES_KO, COLUMNS, DISCLAIMER_EN, DISCLAIMER_KO, ENTRY, EXTRA_AREAS, EXTRA_AREAS_OTHER, FAQ, KOREA_DESK, KOREA_DESK_POINTS, KOREA_ENTRY, LAWYER, PRACTICE_AREAS, PROCESS_STEPS, SPEAKER_ACTIVITY, SPEAKING_TOPICS, TOOLS, TRUST_MEDIA, TRUST_STATS, getPageLastmod, languageAlternates, siteUrl } from "../src/lib/content";
 import { salary, sdltNonResidential } from "../src/lib/calc";
 import { AS_OF_LABEL, QUESTIONS, GRADES, COSTS, FLAG_DISPLAY_ORDER } from "../src/features/uk-entry-check/data";
 
@@ -15,7 +15,7 @@ const paths = readdirSync("src/routes")
   });
 const unique = [...new Set(paths)].sort();
 const abs = (path: string) => siteUrl(path);
-const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${unique.map((path) => `  <url><loc>${SITE_URL}${path}</loc>${languageAlternates(path).map(([lang, alternate]) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${SITE_URL}${alternate}"/>`).join("")}</url>`).join("\n")}\n</urlset>\n`;
+const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${unique.map((path) => `  <url><loc>${siteUrl(path)}</loc><lastmod>${getPageLastmod(path)}</lastmod>${languageAlternates(path).map(([lang, alternate]) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${siteUrl(alternate)}"/>`).join("")}</url>`).join("\n")}\n</urlset>\n`;
 writeFileSync("public/sitemap.xml", xml);
 
 const money = (value: number) => `£${value.toLocaleString("en-GB", { maximumFractionDigits: 2 })}`;

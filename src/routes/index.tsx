@@ -171,7 +171,7 @@ function MiniSalary() {
           <p className="text-xs text-muted-foreground">2026/27 연 실수령액(추정)</p>
           <p className="font-serif text-3xl font-bold text-primary">{gbp(r.net)}</p>
           <p className="text-xs text-muted-foreground">월 약 {gbp(r.monthly)} · 소득세+NI {gbp(r.tax + r.ni)}</p>
-          <Link to="/tools/salary" className="more mt-2 md:justify-end">자세히 계산하기 <ArrowRight size={15} className="arrow" aria-hidden="true" /></Link>
+          <Link to="/tools/salary/" className="more mt-2 md:justify-end">자세히 계산하기 <ArrowRight size={15} className="arrow" aria-hidden="true" /></Link>
         </div>
       </div>
     </div>
@@ -206,8 +206,8 @@ function Home() {
             </figure>
           </div>
           <div className="hero-actions">
-            <Link to="/contact" className="hero-btn hero-btn-primary">영국 진출 상담 문의 <ArrowRight size={17} aria-hidden="true" /></Link>
-            <Link to="/insights" className="hero-link">전문 칼럼 보기 <ArrowRight size={15} aria-hidden="true" /></Link>
+            <Link to="/contact/" className="hero-btn hero-btn-primary">영국 진출 상담 문의 <ArrowRight size={17} aria-hidden="true" /></Link>
+            <Link to="/insights/" className="hero-link">전문 칼럼 보기 <ArrowRight size={15} aria-hidden="true" /></Link>
             <Ext href={YOUTUBE} className="hero-link"><Youtube size={16} aria-hidden="true" /> 유튜브 채널</Ext>
           </div>
         </div>
@@ -239,7 +239,7 @@ function Home() {
                 <p className="mt-1 text-[15px] font-medium">{SPEAKER_ACTIVITY}</p>
                 <p className="mt-0.5 text-sm text-muted-foreground">{SPEAKING_TOPICS.map((topic) => topic.title).join(" · ")}</p>
               </div>
-              <Link to="/speaking" className="inline-flex min-h-11 shrink-0 items-center gap-1 text-[15px] font-semibold text-primary underline underline-offset-4">
+              <Link to="/speaking/" className="inline-flex min-h-11 shrink-0 items-center gap-1 text-[15px] font-semibold text-primary underline underline-offset-4">
                 강연 주제 보기 <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </div>
@@ -342,7 +342,7 @@ function Home() {
               <Ext href={B + "/insights/corporate/cross-border-executive-appointments-key-uk-tax-corporate-considerations"} className={cardLink}>
                 <div className="mb-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                   <span className="chip chip-soft">Brabners</span>
-                  <time>2026.3.16</time>
+                  <time dateTime="2026-03-16">2026.3.16</time>
                 </div>
                 <h3 className="mb-1 text-base font-semibold">Cross-Border Executive Appointments</h3>
                 <p className="text-sm text-muted-foreground">국제 임원 선임 시 영국 세무·기업법 고려사항</p>
@@ -423,7 +423,7 @@ function Home() {
               <h2 id="cta-band-title" className="cta-band-title">{CTA_BAND.title}</h2>
               <p className="cta-band-body">{CTA_BAND.body}</p>
               <div className="cta-band-actions">
-                <Link to="/contact" className="cta-band-btn">{CTA_BAND.primary} <ArrowRight size={16} aria-hidden="true" /></Link>
+                <Link to="/contact/" className="cta-band-btn">{CTA_BAND.primary} <ArrowRight size={16} aria-hidden="true" /></Link>
                 <Ext href={YOUTUBE} className="cta-band-btn cta-band-btn-ghost"><Youtube size={17} aria-hidden="true" /> {CTA_BAND.secondary}</Ext>
               </div>
             </div>

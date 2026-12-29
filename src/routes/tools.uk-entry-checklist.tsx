@@ -13,7 +13,7 @@ function Page() {
   const [shown, setShown] = useState(false);
   const todo = ENTRY.filter((_, i) => !on.includes(i));
   return (
-    <ToolShell title="영국 진출 체크리스트" sub="준비를 마친 항목에 체크하세요" related={{ to: "/faq", label: "영국 법률·세무 자주 묻는 질문 8가지" }}>
+    <ToolShell title="영국 진출 체크리스트" sub="준비를 마친 항목에 체크하세요" related={{ to: "/faq/", label: "영국 법률·세무 자주 묻는 질문 8가지" }}>
       <div className="space-y-2">
         {ENTRY.map(([t], i) => (
           <label key={t} className="flex cursor-pointer items-start gap-3 rounded-md border p-3 hover:bg-soft">
@@ -34,7 +34,7 @@ function Page() {
             </ul>
           ) : <p>모든 항목을 준비했습니다.</p>}
           <h3 className="mt-4 text-lg font-bold">Further Information</h3>
-          <p className="text-sm"><Link to="/faq" className="underline">자주 묻는 질문</Link> · <Ext href={KOREA_DESK} className="underline">Korea Desk</Ext></p>
+          <p className="text-sm"><Link to="/faq/" className="underline">자주 묻는 질문</Link> · <Ext href={KOREA_DESK} className="underline">Korea Desk</Ext></p>
         </div>
       )}
       {shown && <Cta text="체크하지 못한 항목이 있으신가요?" label="Korea Desk 원스톱 사전 상담 받기" />}

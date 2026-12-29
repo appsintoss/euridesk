@@ -92,7 +92,7 @@ function Page() {
   return (
     <Wrap narrow>
       <div className="py-10">
-        <Crumb to="/tools" label="Tools" current="세무 거주자 자가진단" />
+        <Crumb to="/tools/" label="Tools" current="세무 거주자 자가진단" />
         <h1 className="mb-2 text-3xl font-bold">영국 세무 거주자 자가진단</h1>
         <p className="mb-3 text-muted-foreground">HMRC RDR3의 3단계 테스트(자동 해외 거주 · 자동 영국 거주 · 충분한 유대 관계)를 질문으로 간이 점검합니다.</p>
         <p className="mb-6 inline-flex items-center gap-1.5 rounded-full bg-soft px-3 py-1 text-xs font-medium text-muted-foreground">입력한 답변은 저장되지 않습니다 · 이 화면에서만 사용</p>
@@ -167,7 +167,7 @@ function Page() {
               <Ext href={KOREA_DESK} className="inline-flex items-center rounded-md border px-4 py-2.5 text-[15px] font-medium hover:bg-soft">Brabners Korea Desk 문의</Ext>
             </div>
             <p className="mt-4 text-sm text-muted-foreground">
-              이 결과는 단순화된 간이 점검입니다. 실제 거주자 판정은 세부 요건과 개인 상황에 따라 달라질 수 있으니, <Link to="/insights/uk-tax-residency-for-korean-expats" className="underline underline-offset-2">관련 칼럼</Link>과 전문가 상담을 함께 확인해 주세요.
+              이 결과는 단순화된 간이 점검입니다. 실제 거주자 판정은 세부 요건과 개인 상황에 따라 달라질 수 있으니, <Link to="/insights/uk-tax-residency-for-korean-expats/" className="underline underline-offset-2">관련 칼럼</Link>과 전문가 상담을 함께 확인해 주세요.
             </p>
           </div>
         )}

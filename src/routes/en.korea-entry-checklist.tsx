@@ -12,7 +12,7 @@ function KoreaEntryGuide() {
   return (
     <Wrap narrow>
       <article className="py-10">
-        <Link to="/en" className="text-sm text-muted-foreground underline underline-offset-4">Euri Yoon / Korea entry</Link>
+        <Link to="/en/" className="text-sm text-muted-foreground underline underline-offset-4">Euri Yoon / Korea entry</Link>
         <h1 className="mb-4 mt-4 text-3xl font-bold md:text-4xl">Korea entry checklist</h1>
         <p className="mb-6 text-muted-foreground">An introductory planning guide for UK and global businesses considering Korea. These are topics for review with qualified Korean advisers, not legal advice, a complete compliance checklist or confirmation that your business meets any requirements.</p>
         <ol className="divide-y border-y">

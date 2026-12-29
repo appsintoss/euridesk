@@ -35,7 +35,7 @@ function EnglishHome() {
         <p className="mb-7 max-w-2xl text-muted-foreground">Euri is a Tax Partner and Head of Korea Desk in Brabners’ {LAWYER.team.toLowerCase()} team, a Solicitor (CTA, ACMA, MBA) and an expert in English tax law. She leads Brabners Korea Desk, connecting Korean and UK businesses.</p>
         <div className="flex flex-wrap gap-2">
           <Button asChild className="h-auto whitespace-normal py-3"><Ext href={KOREA_DESK}>Brabners Korea Desk enquiries ↗</Ext></Button>
-          <Button asChild variant="outline" className="h-auto whitespace-normal py-3"><Link to="/en/korea-entry-checklist">Korea entry checklist →</Link></Button>
+          <Button asChild variant="outline" className="h-auto whitespace-normal py-3"><Link to="/en/korea-entry-checklist/">Korea entry checklist →</Link></Button>
         </div>
       </section>
 
@@ -119,7 +119,7 @@ function EnglishHome() {
           <h2 id="en-cta-band-title" className="cta-band-title">{CTA_BAND_EN.title}</h2>
           <p className="cta-band-body">{CTA_BAND_EN.body}</p>
           <div className="cta-band-actions">
-            <Link to="/contact" className="cta-band-btn">{CTA_BAND_EN.primary} <ArrowRight size={16} aria-hidden="true" /></Link>
+            <Link to="/contact/" className="cta-band-btn">{CTA_BAND_EN.primary} <ArrowRight size={16} aria-hidden="true" /></Link>
             <Ext href={YOUTUBE} className="cta-band-btn cta-band-btn-ghost"><Youtube size={17} aria-hidden="true" /> {CTA_BAND_EN.secondary}</Ext>
           </div>
         </div>

@@ -63,7 +63,7 @@ export function Article({ c, children, cta }: { c: Column; children: ReactNode; 
     <Wrap narrow>
       <ReadingProgress />
       <article className="py-10">
-        <Crumb to="/insights" label="Insights" current={c.s} />
+        <Crumb to="/insights/" label="Insights" current={c.s} />
         <h1 className="mb-4 text-[clamp(26px,5vw,38px)] font-bold">{c.t}</h1>
         <div className="mb-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-muted-foreground">
           <span className="font-medium text-foreground">{LAWYER.nameKo} {LAWYER.titleShort}</span>
@@ -93,7 +93,7 @@ export function Article({ c, children, cta }: { c: Column; children: ReactNode; 
               <h2 className="mb-1 text-lg font-bold">윤유리 · Brabners {LAWYER.titleKo}</h2>
               <p className="text-sm text-muted-foreground">영국 로펌 Brabners의 세무 파트너(Tax Partner), 코리아데스크(Korea Desk) 헤드로, 한국 기업의 영국 진출, 국제 세무와 주재원, 부동산·상업 세무를 다룹니다. Brabners 공식 프로필에 소개된 업무는 기업·상업 세무, 국경 간 M&A, 부동산 세무 및 국제 이동 근로자 세무입니다. 개별 업무 범위와 수임 여부는 공식 문의를 통해 확인해 주세요.</p>
               <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm underline underline-offset-4">
-                <Link to="/about">윤유리 소개</Link>
+                <Link to="/about/">윤유리 소개</Link>
                 <Ext href={PROFILE_URL}>Brabners 공식 프로필 ↗</Ext>
                 <Ext href={LINKEDIN}>LinkedIn ↗</Ext>
                 <Ext href={KOREA_DESK}>Brabners Korea Desk 공식 문의 ↗</Ext>

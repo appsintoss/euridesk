@@ -2,6 +2,34 @@ export const B = "https://www.brabners.com";
 export const KOREA_DESK = B + "/services/legal-solutions-for-expanding-international-businesses/korea-desk";
 export const PUBLISHED = "2026.11.16";
 export const PUBLISHED_ISO = "2026-11-16";
+
+// 각 페이지의 실제 콘텐츠 수정 커밋 날짜. 공통 레이아웃·메타 변경은 포함하지 않는다.
+export const PAGE_LASTMOD: Record<string, string> = {
+  "/": "2026-12-29",
+  "/about": "2026-12-25",
+  "/admin": "2026-12-27",
+  "/contact": "2026-12-27",
+  "/en": "2026-12-28",
+  "/en/korea-entry-checklist": "2026-12-23",
+  "/faq": "2026-11-16",
+  "/info": "2026-12-27",
+  "/insights": "2026-12-23",
+  "/insights/uk-commercial-property-sdlt": "2026-11-16",
+  "/insights/uk-tax-residency-for-korean-expats": "2026-11-16",
+  "/speaking": "2026-12-25",
+  "/tools": "2026-12-23",
+  "/tools/residency": "2026-12-23",
+  "/tools/salary": "2026-12-23",
+  "/tools/sdlt": "2026-12-23",
+  "/tools/uk-entry-checklist": "2026-12-23",
+  "/uk-entry-check": "2026-12-23",
+};
+
+export function getPageLastmod(pathname: string): string {
+  const path = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
+  return PAGE_LASTMOD[path] ?? PUBLISHED_ISO;
+}
+
 const ENV_SITE_URL =
   (typeof import.meta !== "undefined" && (import.meta as unknown as { env?: Record<string, string | undefined> }).env?.["VITE_SITE_URL"]) ||
   (typeof process !== "undefined" ? process.env?.["SITE_URL"] : undefined) ||
@@ -72,7 +100,7 @@ export const PRACTICE_AREAS = [
     en: "UK market entry and business investment",
     summary: "한국 기업의 영국 시장 진출, 투자 및 사업 확장에 필요한 법률·세무 전략과 최적의 사업 및 지배구조 설계를 자문합니다. 브라브너스의 각 분야 전문 변호사들과 협력하여 법인 설립부터 사업 운영 및 성장에 이르기까지 종합적인 법률 서비스를 제공합니다.",
     examples: "",
-    to: "/tools/uk-entry-checklist",
+    to: "/tools/uk-entry-checklist/",
   },
   {
     icon: "tax",
@@ -80,7 +108,7 @@ export const PRACTICE_AREAS = [
     en: "UK tax and international tax",
     summary: "다국적 기업과 개인 고객을 대상으로 영국 법인세, 소득세, 부가가치세 및 국제조세 관련 절세 전략과 세무 리스크 관리에 대한 자문을 제공합니다. 한영 이중과세방지협정, 해외 주재원·출장자 및 경영진의 세무, 사회보장세와 국제 자산 관련 세무 문제를 종합적으로 자문합니다.",
     examples: "국제조세 및 이중과세방지협정, 주재원·출장자 세무, 기업 및 개인 절세 전략",
-    to: "/insights/uk-tax-residency-for-korean-expats",
+    to: "/insights/uk-tax-residency-for-korean-expats/",
   },
   {
     icon: "property",
@@ -88,7 +116,7 @@ export const PRACTICE_AREAS = [
     en: "UK property law and tax",
     summary: "영국 상업용 및 주거용 부동산의 투자, 개발, 보유 및 매각에 따른 법률·세무 문제를 자문하고 세무 효율적인 투자구조를 설계합니다. 부동산 거래세(SDLT), 부가가치세(VAT), 자본이득세(CGT) 및 자본공제(Capital Allowances)를 종합적으로 고려하여 투자자의 세무 부담을 최적화합니다.",
     examples: "부동산 투자·개발 구조 설계, SDLT 및 VAT 자문, 부동산 보유·매각 관련 절세 전략",
-    to: "/insights/uk-commercial-property-sdlt",
+    to: "/insights/uk-commercial-property-sdlt/",
   },
   {
     icon: "globe",
@@ -96,7 +124,7 @@ export const PRACTICE_AREAS = [
     en: "M&A and corporate restructuring",
     summary: "영국 및 국제 기업 인수합병, 사모펀드 투자, 기업 구조조정, 기업 분할 및 지분 거래와 관련하여 세무 효율적인 거래구조를 설계하고 자문합니다. 세무 실사, 거래계약상 세무 리스크 관리, 경영진 및 임직원 주식보상제도 등 거래 전반에 걸쳐 전략적인 세무 자문을 제공합니다.",
     examples: "M&A 거래구조 및 세무 실사, 기업 구조조정 및 지분 거래, 주식보상제도 및 경영진 인센티브",
-    to: "/contact",
+    to: "/contact/",
   },
 ] as const;
 
@@ -186,15 +214,15 @@ export const ENTRY: [string, string][] = [
 ];
 
 export const TOOLS = [
-  { to: "/tools/salary", icon: "salary", t: "영국 급여 실수령액 계산기", d: "연봉에서 소득세와 NI를 뺀 대략적인 실수령액", time: "약 1분", action: "계산하기", detail: "세전 연봉만 넣으면 2026/27 소득세, National Insurance, Personal Allowance를 반영한 연·월 실수령액을 추정합니다.", related: "/insights/uk-tax-residency-for-korean-expats", relatedLabel: "영국 주재원 세무 거주자 판단 기준" },
-  { to: "/tools/sdlt", icon: "sdlt", t: "상업용 부동산 SDLT 계산기", d: "매매가 기준 SDLT 세액 추정", time: "약 1분", action: "계산하기", detail: "매매가(£)로 잉글랜드·북아일랜드 비주거용 부동산 SDLT 세액과 실효세율을 추정합니다.", related: "/insights/uk-commercial-property-sdlt", relatedLabel: "영국 상업용 부동산 SDLT 세율과 계산 예시" },
-  { to: "/tools/residency", icon: "residency", t: "영국 세무 거주자 자가진단 (SRT)", d: "자동 해외 거주·자동 영국 거주·유대 관계 3단계 점검", time: "약 3분", action: "진단하기", detail: "HMRC RDR3의 3단계 테스트를 질문으로 간이 점검합니다. 답변은 브라우저에서만 사용하며 저장하지 않습니다.", related: "/insights/uk-tax-residency-for-korean-expats", relatedLabel: "영국 주재원 세무 거주자 판단 기준" },
-  { to: "/tools/uk-entry-checklist", icon: "checklist", t: "영국 진출 체크리스트", d: "준비 항목 점검과 추가 확인 사항", time: "약 2분", action: "점검하기", detail: "진출 형태, 법인 설립, 법인세·VAT, 고용, 파견 직원 세무 등 8개 항목을 점검하고 남은 확인 사항을 정리합니다.", related: "/faq", relatedLabel: "자주 묻는 질문" },
+  { to: "/tools/salary/", icon: "salary", t: "영국 급여 실수령액 계산기", d: "연봉에서 소득세와 NI를 뺀 대략적인 실수령액", time: "약 1분", action: "계산하기", detail: "세전 연봉만 넣으면 2026/27 소득세, National Insurance, Personal Allowance를 반영한 연·월 실수령액을 추정합니다.", related: "/insights/uk-tax-residency-for-korean-expats/", relatedLabel: "영국 주재원 세무 거주자 판단 기준" },
+  { to: "/tools/sdlt/", icon: "sdlt", t: "상업용 부동산 SDLT 계산기", d: "매매가 기준 SDLT 세액 추정", time: "약 1분", action: "계산하기", detail: "매매가(£)로 잉글랜드·북아일랜드 비주거용 부동산 SDLT 세액과 실효세율을 추정합니다.", related: "/insights/uk-commercial-property-sdlt/", relatedLabel: "영국 상업용 부동산 SDLT 세율과 계산 예시" },
+  { to: "/tools/residency/", icon: "residency", t: "영국 세무 거주자 자가진단 (SRT)", d: "자동 해외 거주·자동 영국 거주·유대 관계 3단계 점검", time: "약 3분", action: "진단하기", detail: "HMRC RDR3의 3단계 테스트를 질문으로 간이 점검합니다. 답변은 브라우저에서만 사용하며 저장하지 않습니다.", related: "/insights/uk-tax-residency-for-korean-expats/", relatedLabel: "영국 주재원 세무 거주자 판단 기준" },
+  { to: "/tools/uk-entry-checklist/", icon: "checklist", t: "영국 진출 체크리스트", d: "준비 항목 점검과 추가 확인 사항", time: "약 2분", action: "점검하기", detail: "진출 형태, 법인 설립, 법인세·VAT, 고용, 파견 직원 세무 등 8개 항목을 점검하고 남은 확인 사항을 정리합니다.", related: "/faq/", relatedLabel: "자주 묻는 질문" },
 ] as const;
 
 export const COLUMNS = {
   residency: {
-    to: "/insights/uk-tax-residency-for-korean-expats" as const,
+    to: "/insights/uk-tax-residency-for-korean-expats/" as const,
     t: "영국 주재원은 영국에서 세금을 내야 하나요? 세무 거주자 판단 기준",
     s: "주재원 · 글로벌 모빌리티",
     chip: "주재원 · 글로벌 모빌리티",
@@ -215,7 +243,7 @@ export const COLUMNS = {
     ] as [string, string][],
   },
   sdlt: {
-    to: "/insights/uk-commercial-property-sdlt" as const,
+    to: "/insights/uk-commercial-property-sdlt/" as const,
     t: "영국 상업용 부동산을 사면 SDLT는 얼마인가요? 세율과 계산 예시",
     s: "부동산 · 세금",
     chip: "부동산 · 세금",
@@ -252,6 +280,13 @@ export const PERSON_LD = {
   url: siteUrl("/"),
   image: assetUrl("/og/profile.jpg"),
   jobTitle: LAWYER.titleEn,
+  description: "Euri Yoon is a Solicitor and Tax Partner at Brabners and Head of Korea Desk, advising on UK–Korea legal and tax matters.",
+  hasCredential: [
+    { "@type": "EducationalOccupationalCredential", name: "Solicitor" },
+    { "@type": "EducationalOccupationalCredential", name: "CTA" },
+    { "@type": "EducationalOccupationalCredential", name: "ACMA" },
+    { "@type": "EducationalOccupationalCredential", name: "MBA" },
+  ],
   memberOf: [
     { "@type": "Organization", name: "The Law Society of England and Wales" },
     { "@type": "Organization", name: "Chartered Institute of Taxation (CIOT)" },
@@ -260,7 +295,13 @@ export const PERSON_LD = {
   knowsLanguage: ["ko", "en"],
   knowsAbout: ["UK tax", "Statutory Residence Test", "SDLT", "UK market entry", "Korea–UK double taxation", "UK corporate tax"],
   worksFor: { "@type": "Organization", name: "Brabners", url: B },
-  sameAs: [B + "/people/euri-yoon", "https://uk.linkedin.com/in/euri-yoon-bba2b740", "https://www.instagram.com/euriyoon/", "https://www.youtube.com/@solicitoreuriyoon9135"],
+  sameAs: [
+    B + "/people/euri-yoon",
+    "https://uk.linkedin.com/in/euri-yoon-bba2b740",
+    "https://www.instagram.com/euriyoon/",
+    "https://www.youtube.com/@solicitoreuriyoon9135",
+    "https://www.sra.org.uk/consumers/register/person/?sraNumber=355297",
+  ],
 };
 
 // Brabners Korea Desk 공식 페이지(brabners.com)에 게시된 값만 사용한다.
@@ -305,21 +346,21 @@ export const AUDIENCES_KO = [
     icon: "building",
     title: "영국 법인·지사 설립을 준비하는 한국 기업",
     body: "법인과 지사 중 어떤 형태가 맞는지, 설립 전에 세무·지배구조부터 점검합니다.",
-    to: "/tools/uk-entry-checklist",
+    to: "/tools/uk-entry-checklist/",
     linkLabel: "영국 진출 체크리스트 보기",
   },
   {
     icon: "people",
     title: "영국에 파견되는 주재원·원격근무자와 가족",
     body: "세무 거주자 판단과 한영 이중과세 문제를 파견 전에 함께 검토합니다.",
-    to: "/insights/uk-tax-residency-for-korean-expats",
+    to: "/insights/uk-tax-residency-for-korean-expats/",
     linkLabel: "세무 거주자 판단 기준 보기",
   },
   {
     icon: "property",
     title: "영국 부동산에 투자하는 개인·기업",
     body: "상업용·주거용 부동산의 매입부터 보유, 매각까지 세금 문제를 함께 검토합니다.",
-    to: "/insights/uk-commercial-property-sdlt",
+    to: "/insights/uk-commercial-property-sdlt/",
     linkLabel: "SDLT 세율과 계산 예시 보기",
   },
 ] as const;
@@ -329,35 +370,35 @@ export const AUDIENCES_EN = [
     icon: "building",
     title: "Korean companies setting up a UK company or branch",
     body: "Review the choice between a company and a branch, and the tax and governance points to settle before incorporation.",
-    to: "/en/korea-entry-checklist",
+    to: "/en/korea-entry-checklist/",
     linkLabel: "Korea entry checklist",
   },
   {
     icon: "people",
     title: "Seconded and remote employees moving to the UK with family",
     body: "Review UK tax residency and Korea–UK double taxation before the move.",
-    to: "/contact",
+    to: "/contact/",
     linkLabel: "Ask about UK tax residency",
   },
   {
     icon: "property",
     title: "Individuals and companies investing in UK property",
     body: "Review the tax issues across buying, holding and selling commercial or residential property.",
-    to: "/contact",
+    to: "/contact/",
     linkLabel: "Discuss a property investment",
   },
 ] as const;
 
 // 홈 「상담 진행 방식」 4단계.
 export const PROCESS_STEPS = [
-  { num: "01", kicker: "문의", title: "문의 남기기", body: "상담 문의 페이지에서 상황을 간단히 적어 보내 주세요.", cta: { label: "상담 문의 페이지", to: "/contact" } },
+  { num: "01", kicker: "문의", title: "문의 남기기", body: "상담 문의 페이지에서 상황을 간단히 적어 보내 주세요.", cta: { label: "상담 문의 페이지", to: "/contact/" } },
   { num: "02", kicker: "검토", title: "사전 검토", body: "보내 주신 상황과 자료를 먼저 확인합니다." },
   { num: "03", kicker: "상담", title: "상담 (한국어·영어)", body: "한국어 또는 영어로 상담을 진행합니다." },
   { num: "04", kicker: "안내", title: "자문 범위와 진행 방향 안내", body: "필요한 자문의 범위와 다음 단계를 정리해 안내합니다." },
 ] as const;
 
 export const PROCESS_STEPS_EN = [
-  { num: "01", kicker: "Enquiry", title: "Get in touch", body: "Use the contact page to send a brief outline of your situation.", cta: { label: "Contact page", to: "/contact" } },
+  { num: "01", kicker: "Enquiry", title: "Get in touch", body: "Use the contact page to send a brief outline of your situation.", cta: { label: "Contact page", to: "/contact/" } },
   { num: "02", kicker: "Review", title: "Initial review", body: "We first review the circumstances and documents you send." },
   { num: "03", kicker: "Consultation", title: "Consultation (Korean or English)", body: "The consultation is held in Korean or English." },
   { num: "04", kicker: "Next steps", title: "Scope and next steps", body: "We set out the scope of advice needed and the direction for the next steps." },

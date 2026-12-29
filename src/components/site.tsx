@@ -1,16 +1,16 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Menu, X, ArrowRight, ArrowUp, ShieldCheck } from "lucide-react";
-import { KOREA_DESK, LAWYER, PUBLISHED, PROFILE_SLOTS, PROFILE_SLOTS_EN, DISCLAIMER_KO, DISCLAIMER_EN, type QA } from "@/lib/content";
+import { KOREA_DESK, LAWYER, getPageLastmod, PROFILE_SLOTS, PROFILE_SLOTS_EN, DISCLAIMER_KO, DISCLAIMER_EN, type QA } from "@/lib/content";
 import { Button } from "@/components/ui/button";
 
 const NAV = [
-  { to: "/about", label: "소개" },
-  { to: "/insights", label: "Insights" },
-  { to: "/faq", label: "FAQ" },
-  { to: "/tools", label: "Tools" },
-  { to: "/speaking", label: "Speaking" },
-  { to: "/contact", label: "Contact" },
+  { to: "/about/", label: "소개" },
+  { to: "/insights/", label: "Insights" },
+  { to: "/faq/", label: "FAQ" },
+  { to: "/tools/", label: "Tools" },
+  { to: "/speaking/", label: "Speaking" },
+  { to: "/contact/", label: "Contact" },
 ] as const;
 
 export function Ext({ href, children, className }: { href: string; children: ReactNode; className?: string }) {
@@ -24,7 +24,7 @@ export function Header() {
   const sheetRef = useRef<HTMLDivElement>(null);
   const english = useRouterState({ select: (state) => state.location.pathname === "/en" || state.location.pathname.startsWith("/en/") });
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const nav = english ? [{ to: "/en", label: "About" }, { to: "/en/korea-entry-checklist", label: "Korea entry" }] as const : NAV;
+  const nav = english ? [{ to: "/en/", label: "About" }, { to: "/en/korea-entry-checklist/", label: "Korea entry" }] as const : NAV;
   const linkCls = "nav-link text-sm text-muted-foreground hover:text-foreground";
 
   useEffect(() => {
@@ -57,7 +57,7 @@ export function Header() {
   return (
     <header className={`site-header sticky top-0 z-30 border-b bg-card${scrolled ? " is-scrolled" : ""}`}>
       <div className="mx-auto flex max-w-[1120px] items-center justify-between px-5 py-3">
-        <Link to={english ? "/en" : "/"} className="font-serif text-xl font-bold tracking-wide" onClick={() => setOpen(false)}>
+        <Link to={english ? "/en/" : "/"} className="font-serif text-xl font-bold tracking-wide" onClick={() => setOpen(false)}>
           Euri Yoon
         </Link>
         <nav className="hidden gap-6 md:flex" aria-label={english ? "Primary" : "주요 메뉴"}>
@@ -67,7 +67,7 @@ export function Header() {
           <nav aria-label={english ? "Language" : "언어 선택"} className="flex items-center gap-0.5">
             <Button asChild size="sm" variant={english ? "ghost" : "secondary"}><Link to="/" lang="ko" aria-current={!english ? "page" : undefined}>KO</Link></Button>
             <span className="text-muted-foreground" aria-hidden="true">/</span>
-            <Button asChild size="sm" variant={english ? "secondary" : "ghost"}><Link to="/en" lang="en" aria-current={english ? "page" : undefined}>EN</Link></Button>
+            <Button asChild size="sm" variant={english ? "secondary" : "ghost"}><Link to="/en/" lang="en" aria-current={english ? "page" : undefined}>EN</Link></Button>
           </nav>
           <Button
             ref={toggleRef}
@@ -89,7 +89,7 @@ export function Header() {
             {nav.map((n) => (
               <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="mobile-link" activeProps={{ className: "mobile-link is-active" }}>{n.label}</Link>
             ))}
-            <Link to="/contact" onClick={() => setOpen(false)} className="mobile-link is-cta">{english ? "Contact" : "문의하기"} <ArrowRight size={16} aria-hidden="true" /></Link>
+            <Link to="/contact/" onClick={() => setOpen(false)} className="mobile-link is-cta">{english ? "Contact" : "문의하기"} <ArrowRight size={16} aria-hidden="true" /></Link>
           </nav>
         </div>
       )}
@@ -98,14 +98,16 @@ export function Header() {
 }
 
 export function Footer() {
-  const english = useRouterState({ select: (state) => state.location.pathname === "/en" || state.location.pathname.startsWith("/en/") });
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const english = pathname === "/en" || pathname.startsWith("/en/");
+  const lastmod = getPageLastmod(pathname);
   const slots = english ? PROFILE_SLOTS_EN : PROFILE_SLOTS;
   return (
     <footer className="mt-16 border-t bg-card">
       <div className="mx-auto max-w-[1120px] px-5 pb-28 pt-10 text-sm text-muted-foreground md:py-10">
         <p>{english ? "This site provides general information, not legal or tax advice. Consult a professional about your individual circumstances." : "본 사이트의 내용은 일반적인 정보 제공 목적이며 법률·세무 자문이 아닙니다. 개별 사안은 전문가와 상담하세요."}</p>
         {slots.length > 0 && <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1">{slots.map((slot) => <li key={slot}>{slot}</li>)}</ul>}
-        <p className="mt-3">© 2026 Euri Yoon · <Ext href={KOREA_DESK} className="underline">Brabners Korea Desk</Ext> · {english ? "Updated" : "최종 업데이트"} {PUBLISHED}</p>
+        <p className="mt-3">© 2026 Euri Yoon · <Ext href={KOREA_DESK} className="underline">Brabners Korea Desk</Ext> · {english ? "Updated" : "최종 업데이트"} <time dateTime={lastmod}>{lastmod.replaceAll("-", ".")}</time></p>
         <p className="mt-1">
           <Ext href={LAWYER.sraUrl} className="underline">{english ? `SRA number ${LAWYER.sraId}` : `SRA 번호 ${LAWYER.sraId}`}</Ext>
         </p>
@@ -177,7 +179,7 @@ export function DraftBadge() {
   return <span className="inline-block rounded-full border px-3 py-0.5 text-xs font-medium text-muted-foreground">Brabners 세무 가이드 초안 (Proposed Draft)</span>;
 }
 
-export function Crumb({ to, label, current }: { to: "/tools" | "/insights"; label: string; current: string }) {
+export function Crumb({ to, label, current }: { to: "/tools/" | "/insights/"; label: string; current: string }) {
   return <div className="mb-3 text-sm text-muted-foreground"><Link to={to} className="underline">{label}</Link> / {current}</div>;
 }
 
@@ -185,7 +187,7 @@ export function ToolShell({ title, sub, note, related, children }: { title: stri
   return (
     <Wrap narrow>
       <div className="py-10 md:py-14">
-        <Crumb to="/tools" label="Tools" current={title} />
+        <Crumb to="/tools/" label="Tools" current={title} />
         <h1 className="mb-2 text-3xl font-bold md:text-4xl">{title}</h1>
         <p className="mb-3 text-muted-foreground">{sub}</p>
         <p className="mb-6 inline-flex items-center gap-1.5 rounded-full bg-soft px-3 py-1 text-xs font-medium text-muted-foreground">
@@ -233,7 +235,7 @@ export function StickyCta() {
 
   if (hidden) return null;
   return (
-    <Link to="/contact" className={`sticky-cta${show ? " is-on" : ""}`} tabIndex={show ? 0 : -1} aria-hidden={!show}>
+    <Link to="/contact/" className={`sticky-cta${show ? " is-on" : ""}`} tabIndex={show ? 0 : -1} aria-hidden={!show}>
       {english ? "UK entry enquiry" : "영국 진출 상담 문의"} <ArrowRight size={16} aria-hidden="true" />
     </Link>
   );
