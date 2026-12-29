@@ -87,6 +87,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "윤유리 | 영국 변호사 · 한영 국제 법률·세무" },
       { name: "description", content: "영국 변호사(Solicitor) 윤유리. 한국 기업의 영국 진출, 주재원 세무, 영국 부동산, 한영 국경 간 법률·세무를 안내합니다." },
       { name: "author", content: "Euri Yoon" },
+      { name: "naver-site-verification", content: "c220a6aa40d1f35a06adcc65b2f01e61a2aaf885" },
       { property: "og:site_name", content: "Euri Yoon · Solicitor" },
       { property: "og:type", content: "website" },
     ],
