@@ -782,7 +782,7 @@ function InfoPageInner() {
         <SectionCard
           no="06"
           title="개인 도메인"
-          lead="지금 주소(appsintoss.github.io/euridesk)는 검색엔진·AI 노출과 신뢰도 면에서 불리해서 개인 도메인 연결을 권장합니다. 예시 형식: euriyoon.com, euriyoon.co.uk, euriyoon.kr (구입 가능 여부는 별도 확인)"
+          lead="개인 도메인 euriyoon.com 연결이 완료되어 지금은 euriyoon.com 주소로 운영 중입니다. 아래 항목은 추가 도메인에 대해 남겨 주신 의견을 적는 칸입니다. (예: euriyoon.co.uk, euriyoon.kr)"
         >
           <TextInput
             id="domain-existing"

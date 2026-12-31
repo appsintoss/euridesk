@@ -13,7 +13,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { Header, Footer, SiteEffects, StickyCta } from "../components/site";
-import { PERSON_LD } from "../lib/content";
+import { PERSON_LD, WEBSITE_LD } from "../lib/content";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -98,6 +98,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "icon", href: `${import.meta.env.BASE_URL}favicon.ico?v=ey1`, type: "image/x-icon" },
       { rel: "icon", href: `${import.meta.env.BASE_URL}favicon.svg?v=ey1`, type: "image/svg+xml" },
+      { rel: "icon", href: `${import.meta.env.BASE_URL}favicon-96x96.png?v=ey1`, type: "image/png", sizes: "96x96" },
+      { rel: "icon", href: `${import.meta.env.BASE_URL}favicon-144x144.png?v=ey1`, type: "image/png", sizes: "144x144" },
       { rel: "apple-touch-icon", href: `${import.meta.env.BASE_URL}apple-touch-icon.png?v=ey1` },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
@@ -107,6 +109,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     scripts: [
       { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", ...PERSON_LD }) },
+      { type: "application/ld+json", children: JSON.stringify(WEBSITE_LD) },
     ],
   }),
   shellComponent: RootShell,

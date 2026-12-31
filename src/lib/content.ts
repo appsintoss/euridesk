@@ -1,5 +1,6 @@
 export const B = "https://www.brabners.com";
-export const KOREA_DESK = B + "/services/legal-solutions-for-expanding-international-businesses/korea-desk";
+// Brabners가 이 페이지에 거는 canonical 주소(2026-12-31 확인).
+export const KOREA_DESK = B + "/services/tax/korea-desk";
 export const PUBLISHED = "2026.11.16";
 export const PUBLISHED_ISO = "2026-11-16";
 
@@ -54,6 +55,9 @@ export const ACTIVITY_NOTICE = "한영 비즈니스·세무 강연 및 자문 �
 export const SPEAKER_ACTIVITY = "2026년 12월 3일 한영 세미나에서 강연 — 강연 뒤 상담 문의가 이어졌습니다";
 export const PROFILE_URL = B + "/people/euri-yoon";
 export const YOUTUBE = "https://www.youtube.com/@solicitoreuriyoon9135";
+export const LINKEDIN = "https://uk.linkedin.com/in/euri-yoon-bba2b740";
+export const INSTAGRAM = "https://www.instagram.com/euriyoon/";
+export const SRA_REGISTER = "https://www.sra.org.uk/consumers/register/person/?sraNumber=355297";
 // 값이 확인되기 전까지는 빈 값으로 두고, 렌더링하지 않는다(수정 지시서 P0-1).
 export const PROFILE_SLOTS: string[] = [];
 export const PROFILE_SLOTS_EN: string[] = [];
@@ -72,6 +76,15 @@ export const LAWYER = {
   sraId: "355297",
   sraUrl: "https://www.sra.org.uk/solicitors-register",
 } as const;
+
+// 공식 프로필 링크 — PERSON_LD.sameAs와 llms.txt가 함께 쓴다.
+export const PROFILE_LINKS = [
+  { label: "Brabners 공식 프로필", url: PROFILE_URL, desc: "Brabners 공식 약력과 전문 분야." },
+  { label: "LinkedIn", url: LINKEDIN, desc: "윤유리의 LinkedIn 프로필." },
+  { label: "Instagram", url: INSTAGRAM, desc: "윤유리의 Instagram(@euriyoon)." },
+  { label: "YouTube", url: YOUTUBE, desc: "윤유리의 YouTube 강연·세미나 채널." },
+  { label: "SRA 솔리시터 등록부", url: SRA_REGISTER, desc: `영국 변호사 규제기관(SRA) 등록 정보, SRA 번호 ${LAWYER.sraId}.` },
+] as const;
 
 // 히어로 설명 문장(2026-12-27 윤유리 변호사님 확인 최종 문구)과 영문 태그라인.
 export const HERO_LEAD =
@@ -272,11 +285,31 @@ export const BRABNERS_POSTS = [
 ];
 
 export const PERSON_ID = assetUrl("/#person");
+export const WEBSITE_ID = assetUrl("/#website");
+export const SITE_NAME = "윤유리 | 영국 변호사 · 한영 국제 법률·세무";
+// Brabners 공식 사이트(brabners.com)가 배포하는 B 마크(512×512 PNG, 2026-12-31 200 확인).
+export const BRABNERS_LOGO = B + "/meta/default/web-app-manifest-512x512.png";
+export const BRABNERS_SAME_AS = [
+  "https://www.linkedin.com/company/brabners",
+  "https://twitter.com/BrabnersLLP",
+  "https://www.instagram.com/brabners/",
+  "https://www.youtube.com/@BrabnersLLP",
+];
+export const WEBSITE_LD = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": WEBSITE_ID,
+  url: siteUrl("/"),
+  name: SITE_NAME,
+  inLanguage: ["ko", "en"],
+  publisher: { "@id": PERSON_ID },
+};
 export const PERSON_LD = {
   "@type": "Person",
   "@id": PERSON_ID,
   name: "Euri Yoon",
-  alternateName: "윤유리",
+  alternateName: ["윤유리", "윤유리 변호사", "Yuri Yoon"],
+  identifier: { "@type": "PropertyValue", propertyID: "SRA Number", value: LAWYER.sraId },
   url: siteUrl("/"),
   image: assetUrl("/og/profile.jpg"),
   jobTitle: LAWYER.titleEn,
@@ -295,13 +328,7 @@ export const PERSON_LD = {
   knowsLanguage: ["ko", "en"],
   knowsAbout: ["UK tax", "Statutory Residence Test", "SDLT", "UK market entry", "Korea–UK double taxation", "UK corporate tax"],
   worksFor: { "@type": "Organization", name: "Brabners", url: B },
-  sameAs: [
-    B + "/people/euri-yoon",
-    "https://uk.linkedin.com/in/euri-yoon-bba2b740",
-    "https://www.instagram.com/euriyoon/",
-    "https://www.youtube.com/@solicitoreuriyoon9135",
-    "https://www.sra.org.uk/consumers/register/person/?sraNumber=355297",
-  ],
+  sameAs: [B + "/people/euri-yoon", LINKEDIN, INSTAGRAM, YOUTUBE, SRA_REGISTER],
 };
 
 // Brabners Korea Desk 공식 페이지(brabners.com)에 게시된 값만 사용한다.

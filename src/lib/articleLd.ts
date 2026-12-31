@@ -1,4 +1,18 @@
-import { B, PERSON_ID, PUBLISHED_ISO, assetUrl, breadcrumbLd, faqLd, pageHead, siteUrl, type Column } from "./content";
+import {
+  B,
+  BRABNERS_LOGO,
+  BRABNERS_SAME_AS,
+  PERSON_ID,
+  PUBLISHED_ISO,
+  SITE_NAME,
+  WEBSITE_ID,
+  assetUrl,
+  breadcrumbLd,
+  faqLd,
+  pageHead,
+  siteUrl,
+  type Column,
+} from "./content";
 
 export const articleHead = (c: Column) => {
   const h = pageHead(
@@ -15,8 +29,15 @@ export const articleHead = (c: Column) => {
         datePublished: PUBLISHED_ISO,
         dateModified: PUBLISHED_ISO,
         inLanguage: "ko",
-        author: { "@id": PERSON_ID },
-        publisher: { "@type": "Organization", name: "Brabners", url: B },
+        author: { "@type": "Person", "@id": PERSON_ID, name: "Euri Yoon", alternateName: "윤유리", url: siteUrl("/") },
+        publisher: {
+          "@type": "Organization",
+          name: "Brabners",
+          url: B,
+          logo: { "@type": "ImageObject", url: BRABNERS_LOGO, width: 512, height: 512 },
+          sameAs: BRABNERS_SAME_AS,
+        },
+        isPartOf: { "@type": "WebSite", "@id": WEBSITE_ID, url: siteUrl("/"), name: SITE_NAME },
         mainEntityOfPage: { "@type": "WebPage", "@id": siteUrl(c.to) },
       },
       faqLd(c.faq),
